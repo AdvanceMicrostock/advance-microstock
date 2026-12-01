@@ -433,8 +433,10 @@ footer .footer-mark{color:var(--gold-bright)}
   }
 
   function getVersion(name) {
-    const match = name.match(/\b(\d+(?:[._]\d+)+)\b/);
-    return match ? match[1].replace(/_/g, ".").split(".").map(Number) : [0];
+    const match = name.match(/\b(\d+(?:\.\d+)+)\b/) ||
+      name.match(/(?:^|[^0-9])(\d+(?:_\d+)+)(?=[^0-9]|$)/);
+    const value = match ? (match[1] || match[2]) : "";
+    return value ? value.replace(/_/g, ".").split(".").map(Number) : [0];
   }
 
   function compareVersions(a, b) {
@@ -454,7 +456,7 @@ footer .footer-mark{color:var(--gold-bright)}
 
     return base
       .replace(/\b(update|updated|new|latest|final|version|ver)\b/g, " ")
-      .replace(/\b\d+(?:[._]\d+)+\b/g, " ")
+      .replace(/(?:^|[^0-9])\d+(?:[._]\d+)+(?=[^0-9]|$)/g, " ")
       .replace(/[^a-z]+/g, " ")
       .trim()
       .replace(/\s+/g, "-") || base;
@@ -483,8 +485,8 @@ footer .footer-mark{color:var(--gold-bright)}
 
   function describeTool(name) {
     const family = getFamily(name);
-    const versionMatch = name.match(/\b(\d+(?:[._]\d+)+)\b/);
-    const version = versionMatch ? versionMatch[1].replace(/_/g, ".") : "";
+    const versionParts = getVersion(name);
+    const version = versionParts.length > 1 ? versionParts.join(".") : "";
 
     if (family === "pro-metadata") {
       return {
@@ -492,7 +494,7 @@ footer .footer-mark{color:var(--gold-bright)}
         description: "Professional metadata workspace" + (version ? " · Version " + version : "")
       };
     }
-    if (/master[\\s_-]*prompt/.test(name.replace(/\\.html?$/i, "").toLowerCase())) {
+    if (family.includes("master-prompt")) {
       return {
         title: "Advance Microstock Master Prompt PRO",
         description: "Creative prompt workflow" + (version ? " · Version " + version : "")
