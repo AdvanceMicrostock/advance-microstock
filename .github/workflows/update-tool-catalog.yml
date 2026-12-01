@@ -1,5 +1,9 @@
 name: Refresh tool catalog
 
+concurrency:
+  group: refresh-tool-catalog-main
+  cancel-in-progress: false
+
 on:
   push:
     branches:
@@ -32,6 +36,13 @@ jobs:
           import json
           import zipfile
           from pathlib import Path
+
+          # Use a fixed timestamp so unchanged source files produce identical ZIPs.
+          def add_stable_file(archive, source, arcname):
+              info = zipfile.ZipInfo(str(arcname), date_time=(2020, 1, 1, 0, 0, 0))
+              info.compress_type = zipfile.ZIP_DEFLATED
+              info.external_attr = (0o100644 & 0xFFFF) << 16
+              archive.writestr(info, source.read_bytes())
 
           # Refresh the list of HTML tools for the homepage.
           files = sorted(
@@ -72,8 +83,8 @@ jobs:
           with zipfile.ZipFile(zip_path, "w", compression=zipfile.ZIP_DEFLATED) as archive:
               for path in sorted(extension_dir.iterdir()):
                   if path.is_file():
-                      archive.write(path, arcname=path.name)
-              archive.write(guide, arcname="INSTALLATION GUIDE.txt")
+                      add_stable_file(archive, path, path.name)
+              add_stable_file(archive, guide, "INSTALLATION GUIDE.txt")
 
           # Package the complete Windows Metadata Embedder folder, including README.txt.
           embedder_dir = Path("Advance Microstock Metadata Embedder")
@@ -84,7 +95,7 @@ jobs:
           with zipfile.ZipFile(embedder_zip, "w", compression=zipfile.ZIP_DEFLATED) as archive:
               for path in sorted(embedder_dir.rglob("*")):
                   if path.is_file():
-                      archive.write(path, arcname=path.relative_to(embedder_dir.parent))
+                      add_stable_file(archive, path, path.relative_to(embedder_dir.parent))
 
           # Package Advance Microstock PRO Image to Prompt Extension V3.
           v3_dir = Path("advance-microstock-extension-v3")
@@ -204,8 +215,8 @@ jobs:
           with zipfile.ZipFile(v3_zip, "w", compression=zipfile.ZIP_DEFLATED) as archive:
               for path in sorted(v3_dir.rglob("*")):
                   if path.is_file():
-                      archive.write(path, arcname=path.relative_to(v3_dir))
-              archive.write(v3_guide, arcname="INSTALLATION GUIDE.txt")
+                      add_stable_file(archive, path, path.relative_to(v3_dir))
+              add_stable_file(archive, v3_guide, "INSTALLATION GUIDE.txt")
 
           # Remove the earlier version-specific package and guide.
           Path("Advance Microstock Whisk Flow Automation 5.3.0.zip").unlink(missing_ok=True)
