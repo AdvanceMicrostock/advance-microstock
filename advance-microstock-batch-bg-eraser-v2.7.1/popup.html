@@ -1,0 +1,56 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  * { box-sizing: border-box; font-family: Inter, system-ui, -apple-system, "Segoe UI", "Noto Sans Bengali", sans-serif; }
+  body { margin: 0; width: 280px; padding: 12px; color: #f6f3ec;
+    background: radial-gradient(120% 80% at 100% 0%, rgba(214,168,90,.14), transparent 55%), #070b13; }
+  .brand { display: flex; align-items: center; gap: 11px; padding-bottom: 10px; margin-bottom: 10px; border-bottom: 1px solid rgba(214,168,90,.25); }
+  .brand img { width: 34px; height: 34px; border-radius: 50%; flex: none; box-shadow: 0 0 0 1px rgba(214,168,90,.5), 0 4px 14px rgba(0,0,0,.5); }
+  .bt { flex: 1; min-width: 0; line-height: 1.15; }
+  .l1 { font: 900 16px "Space Grotesk", Inter, sans-serif; white-space: nowrap; }
+  .l1 b { background: linear-gradient(90deg,#f0cf8e,#d6a85a); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+  .l2 { display: flex; align-items: center; gap: 6px; margin-top: 4px; font-size: 10px; font-weight: 800; letter-spacing: .12em; color: #aab4c9; text-transform: uppercase; white-space: nowrap; }
+  .trk { font-size: 8.5px; font-weight: 900; letter-spacing: .14em; border: 1px solid #d6a85a; color: #f0cf8e; background: rgba(214,168,90,.14); border-radius: 6px; padding: 1px 6px; }
+  #lang { border: 1px solid #35446b; background: #141c2c; color: #e3e8f1; border-radius: 8px; padding: 5px 10px; cursor: pointer; font-size: 12px; font-weight: 700; flex: none; }
+  #lang:hover { border-color: #f0cf8e; }
+  p { font-size: 11.5px; color: #aab4c9; margin: 0 0 9px; }
+  .site { position: relative; display: flex; align-items: center; gap: 13px; width: 100%; border: 1px solid #2a3858; background: linear-gradient(180deg,#101829,#0b1120);
+    color: #f6f3ec; border-radius: 14px; padding: 9px 12px; margin-bottom: 8px; cursor: pointer; text-align: left; transition: .16s; overflow: hidden; }
+  .site::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--c); }
+  .site:hover { transform: translateY(-1px); border-color: var(--c); box-shadow: 0 6px 20px rgba(0,0,0,.4), 0 0 0 1px var(--c) inset; }
+  .logo { position: relative; width: 34px; height: 34px; border-radius: 12px; flex: none; display: grid; place-items: center; overflow: hidden;
+    background: var(--g); color: #fff; font: 900 20px Inter, sans-serif; box-shadow: 0 4px 12px rgba(0,0,0,.4); }
+  .logo img { position: absolute; inset: 0; width: 100%; height: 100%; padding: 7px; background: #fff; object-fit: contain; display: none; }
+  .logo.ok img { display: block; }
+  .t1 { font-size: 15px; font-weight: 800; }
+  .t2 { margin-top: 2px; font-size: 11px; font-weight: 500; color: #8793ad; }
+  .best { font-size: 9px; font-weight: 900; letter-spacing: .04em; color: #1a1204; background: linear-gradient(120deg,#f6dca0,#d6a85a); border-radius: 99px; padding: 1px 7px; margin-left: 4px; vertical-align: 2px; }
+  .go { margin-left: auto; font-size: 18px; color: var(--c); font-weight: 900; }
+  .pr { --c: #8b5cf6; --g: linear-gradient(135deg,#9b5cff,#6d28d9); }
+  .cv { --c: #00c4cc; --g: linear-gradient(135deg,#00d4d8,#7d2ae8); }
+</style>
+</head>
+<body>
+  <div class="brand">
+    <img src="icons/icon48.png" alt="">
+    <div class="bt">
+      <div class="l1">Advance <b>Microstock</b></div>
+      <div class="l2">Batch BG Eraser</div>
+    </div>
+  </div>
+  <p id="sub"></p>
+  <button class="site pr" data-url="https://www.photoroom.com/tools/background-remover" data-fav="https://www.photoroom.com/">
+    <span class="logo"><span>P</span><img alt=""></span>
+    <span><div class="t1">Photoroom <span class="best">★ Best</span></div><div class="t2">Background Remover</div></span>
+    <span class="go">›</span>
+  </button>
+  <button class="site cv" data-url="https://www.canva.com/features/background-remover/" data-fav="https://www.canva.com/">
+    <span class="logo"><span>C</span><img alt=""></span>
+    <span><div class="t1">Canva</div><div class="t2">Background Remover</div></span>
+    <span class="go">›</span>
+  </button>
+  <script src="popup.js"></script>
+</body>
+</html>
