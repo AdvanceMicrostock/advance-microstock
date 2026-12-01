@@ -3,313 +3,348 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#070b13">
-<title>Advance Microstock</title>
+<meta name="theme-color" content="#070a12">
+<meta name="description" content="Advance Microstock — a creator workspace for stock metadata, AI prompts, workflow automation and productivity tools.">
+<title>Advance Microstock — Creator Workspace</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
 <style>
 :root{
   color-scheme:dark;
-  --bg:#070a12;
-  --panel:#0e1421;
-  --panel-2:#121b2c;
-  --panel-3:#0a101c;
-  --line:rgba(164,184,218,.13);
-  --line-hi:rgba(88,207,235,.38);
-  --text:#f4f7fc;
-  --muted:#9aa9bf;
-  --soft:#c5d0e1;
-  --cyan:#68d9ed;
-  --cyan-2:#2caacb;
-  --violet:#9b8cff;
-  --gold:#e0bd84;
-  --green:#73dfb3;
+  --bg:#070a12;--panel:#0d1422;--panel-2:#111c2e;--panel-3:#0a101c;
+  --line:rgba(157,181,218,.14);--line2:rgba(111,210,234,.28);
+  --text:#f4f7fc;--muted:#9aa9bf;--soft:#c8d4e5;
+  --cyan:#69dced;--cyan2:#3eafd0;--violet:#a396ff;--green:#78e0b7;
   --shadow:0 24px 70px rgba(0,0,0,.38);
 }
 *{box-sizing:border-box}
-html{min-width:320px;scroll-behavior:smooth}
+html{min-width:320px;scroll-behavior:smooth;scroll-padding-top:92px}
 body{
-  position:relative;min-height:100vh;margin:0;padding:36px 22px 30px;overflow-x:hidden;
-  color:var(--text);
+  position:relative;min-height:100vh;margin:0;padding:0 22px 30px;overflow-x:hidden;color:var(--text);
   background:
-    radial-gradient(760px 520px at 85% -12%,rgba(52,178,211,.16),transparent 68%),
-    radial-gradient(680px 510px at -13% 38%,rgba(115,94,225,.13),transparent 70%),
-    radial-gradient(640px 420px at 75% 105%,rgba(43,143,190,.08),transparent 72%),var(--bg);
-  font:14px/1.6 "DM Sans",Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    radial-gradient(900px 600px at 82% -10%,rgba(53,174,211,.14),transparent 66%),
+    radial-gradient(720px 560px at -12% 32%,rgba(115,94,225,.12),transparent 70%),
+    radial-gradient(680px 500px at 75% 100%,rgba(35,131,181,.07),transparent 72%),var(--bg);
+  font:14px/1.6 Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
 }
 body:before{
-  content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.12;
+  content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.1;
   background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);
-  background-size:54px 54px;mask-image:linear-gradient(to bottom,black,transparent 86%);
+  background-size:56px 56px;mask-image:linear-gradient(to bottom,black,transparent 84%);
 }
-body:after{
-  content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.18;
-  background:linear-gradient(115deg,transparent 35%,rgba(110,211,237,.025) 50%,transparent 65%);
+a{color:inherit}
+button,input{font:inherit}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+.site-shell{width:min(1200px,100%);margin:0 auto}
+.topbar{
+  position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:20px;
+  min-height:76px;margin:0 -22px 32px;padding:0 max(22px,calc((100vw - 1200px)/2));
+  border-bottom:1px solid rgba(157,181,218,.1);
+  background:rgba(7,10,18,.84);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)
 }
-main{width:min(1180px,100%);margin:0 auto}
+.brand-lockup{display:flex;align-items:center;gap:12px;min-width:0;text-decoration:none}
+.logo{
+  display:block;width:42px;height:42px;flex:none;object-fit:cover;border:1px solid rgba(130,222,239,.55);border-radius:13px;
+  box-shadow:0 0 0 4px rgba(105,220,237,.06),0 8px 20px rgba(0,0,0,.25)
+}
+.brand-name{display:flex;flex-direction:column;line-height:1.15}
+.brand-name strong{font:700 14px "Space Grotesk",Inter,sans-serif;letter-spacing:-.02em}
+.brand-name small{margin-top:4px;color:#8292a8;font-size:8px;font-weight:900;letter-spacing:.18em;text-transform:uppercase}
+.nav-links{display:flex;align-items:center;gap:7px}
+.nav-links a{
+  padding:9px 12px;border:1px solid transparent;border-radius:9px;color:#9eacc0;text-decoration:none;
+  font-size:10px;font-weight:800;letter-spacing:.04em;transition:color .18s ease,background .18s ease,border-color .18s ease
+}
+.nav-links a:hover{color:#e8faff;border-color:var(--line);background:rgba(255,255,255,.045)}
+.nav-status{display:inline-flex;align-items:center;gap:8px;padding:8px 11px;border:1px solid rgba(120,224,183,.18);border-radius:999px;color:#b9e9d7;background:rgba(120,224,183,.045);font-size:9px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap}
+.status-dot{width:6px;height:6px;flex:none;border-radius:50%;background:var(--green);box-shadow:0 0 11px rgba(120,224,183,.65)}
 .hero{
-  position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(270px,.75fr);
-  align-items:center;gap:28px;min-height:270px;margin:0 0 54px;padding:38px 42px;overflow:hidden;
+  position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,1.12fr) minmax(330px,.88fr);
+  align-items:center;gap:22px;min-height:390px;margin-bottom:25px;padding:50px 50px 44px;overflow:hidden;
   border:1px solid rgba(111,190,220,.22);border-radius:30px;
   background:
-    radial-gradient(ellipse at 82% 45%,rgba(78,176,211,.15),transparent 39%),
-    linear-gradient(125deg,rgba(18,29,49,.98),rgba(9,15,27,.98) 70%);
-  box-shadow:var(--shadow),inset 0 1px 0 rgba(255,255,255,.055);
+    radial-gradient(ellipse at 82% 43%,rgba(70,183,215,.16),transparent 40%),
+    radial-gradient(ellipse at 5% 100%,rgba(135,112,255,.09),transparent 45%),
+    linear-gradient(125deg,rgba(17,29,49,.98),rgba(8,14,26,.98) 72%);
+  box-shadow:var(--shadow),inset 0 1px 0 rgba(255,255,255,.06)
 }
 .hero:before{
-  content:"";position:absolute;z-index:-1;width:520px;height:520px;right:-190px;top:-300px;border-radius:50%;
-  background:radial-gradient(circle,rgba(104,217,237,.22),rgba(104,217,237,.04) 48%,transparent 70%);
+  content:"";position:absolute;z-index:-1;width:560px;height:560px;right:-180px;top:-310px;border-radius:50%;
+  background:radial-gradient(circle,rgba(105,220,237,.2),rgba(105,220,237,.035) 48%,transparent 70%)
 }
-.hero:after{
-  content:"";position:absolute;inset:0 auto 0 0;width:3px;
-  background:linear-gradient(180deg,transparent,var(--cyan),var(--violet),transparent);
-}
-.hero-brand{position:relative;z-index:2;display:flex;align-items:flex-start;gap:21px;min-width:0}
-.logo{
-  display:block;width:70px;height:70px;flex:none;object-fit:cover;
-  border:1px solid rgba(158,225,240,.8);border-radius:22px;
-  box-shadow:0 0 0 7px rgba(104,217,237,.07),0 14px 32px rgba(0,0,0,.3);
-}
-.brand{min-width:0}
-.eyebrow,.section-kicker{
-  color:var(--cyan);font-size:10px;font-weight:900;letter-spacing:.2em;text-transform:uppercase;
-}
-h1{
-  margin:9px 0 0;font:800 clamp(32px,4.5vw,48px)/1.04 "Space Grotesk",Inter,sans-serif;
-  letter-spacing:-.055em;
-}
+.hero:after{content:"";position:absolute;inset:0 auto 0 0;width:3px;background:linear-gradient(180deg,transparent,var(--cyan),var(--violet),transparent)}
+.hero-copy{position:relative;z-index:2;max-width:650px}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;color:var(--cyan);font-size:9px;font-weight:900;letter-spacing:.2em;text-transform:uppercase}
+.eyebrow:before{content:"";width:22px;height:1px;background:var(--cyan);box-shadow:0 0 9px var(--cyan)}
+h1{margin:18px 0 0;font:800 clamp(39px,5.4vw,66px)/.99 "Space Grotesk",Inter,sans-serif;letter-spacing:-.065em}
 h1 span{
-  color:#a8ecf5;background:linear-gradient(100deg,#e4fbff 0%,#72dceb 48%,#a99bff 100%);
-  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+  display:block;margin-top:6px;color:#a7edf7;background:linear-gradient(100deg,#eefeff 0%,#70deec 45%,#a99aff 100%);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent
 }
-.hero-subtitle{max-width:590px;margin:15px 0 0;color:#a8b5c9;font-size:13.5px;line-height:1.8}
-.hero-actions{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-top:23px}
-.hero-link{
-  display:inline-flex;align-items:center;gap:9px;min-height:41px;padding:9px 15px;
-  border:1px solid rgba(104,217,237,.32);border-radius:11px;color:#06131b;
-  background:linear-gradient(110deg,#a7f0f6,#69d9ed 58%,#9b8cff);
-  box-shadow:0 9px 24px rgba(63,189,217,.16);font-size:11px;font-weight:900;text-decoration:none;
-  transition:transform .2s ease,filter .2s ease;
+.hero-subtitle{max-width:565px;margin:20px 0 0;color:#a9b7cb;font-size:13px;line-height:1.9}
+.hero-actions{display:flex;align-items:center;flex-wrap:wrap;gap:11px;margin-top:27px}
+.primary-cta,.secondary-cta{
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:46px;padding:11px 16px;
+  border-radius:11px;text-decoration:none;font-size:10px;font-weight:900;letter-spacing:.035em;
+  transition:transform .2s ease,filter .2s ease,border-color .2s ease
 }
-.hero-link:hover{transform:translateY(-2px);filter:brightness(1.08)}
-.hero-note{color:#8292aa;font-size:10px;font-weight:700;letter-spacing:.04em}
-.hero-side{position:relative;z-index:1;display:flex;justify-content:center;align-items:center;min-height:190px}
-.orbit-stage{position:relative;display:grid;place-items:center;width:260px;height:220px}
-.orbit-ring{position:absolute;width:194px;height:194px;border:1px solid rgba(104,217,237,.2);border-radius:50%;transform:rotate(-28deg) scaleX(1.3)}
-.orbit-ring.ring-two{width:150px;height:150px;border-color:rgba(155,140,255,.28);transform:rotate(53deg) scaleX(1.35)}
-.orbit-ring:after{content:"";position:absolute;left:16%;top:13%;width:7px;height:7px;border-radius:50%;background:var(--cyan);box-shadow:0 0 18px var(--cyan)}
-.orbit-core{
-  display:grid;place-items:center;width:90px;height:90px;border:1px solid rgba(140,225,240,.5);border-radius:28px;
-  color:#d8faff;background:linear-gradient(145deg,rgba(87,203,225,.2),rgba(127,108,220,.18));
-  box-shadow:0 0 0 10px rgba(104,217,237,.035),0 0 55px rgba(76,192,220,.17),inset 0 1px 0 rgba(255,255,255,.16);
-  font:800 35px "Space Grotesk",sans-serif;
+.primary-cta{border:1px solid rgba(166,245,250,.4);color:#07151d;background:linear-gradient(110deg,#b9f5f7,#65d8e9 56%,#a597ff);box-shadow:0 10px 28px rgba(72,190,216,.16)}
+.secondary-cta{border:1px solid rgba(174,194,222,.2);color:#c5d2e4;background:rgba(255,255,255,.035)}
+.primary-cta:hover,.secondary-cta:hover{transform:translateY(-2px);filter:brightness(1.07)}
+.hero-proof{display:flex;align-items:center;flex-wrap:wrap;gap:17px;margin-top:24px;color:#8292a9;font-size:9px;font-weight:800;letter-spacing:.07em;text-transform:uppercase}
+.hero-proof span{display:inline-flex;align-items:center;gap:7px}
+.proof-check{color:var(--green);font-size:12px}
+.hero-visual{position:relative;display:flex;align-items:center;justify-content:center;min-height:285px}
+.visual-glow{position:absolute;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(77,191,220,.13),rgba(77,191,220,.02) 52%,transparent 72%);filter:blur(2px)}
+.visual-orbit{position:absolute;width:260px;height:210px;border:1px solid rgba(105,220,237,.18);border-radius:50%;transform:rotate(-25deg) scaleX(1.2)}
+.visual-orbit.orbit-b{width:210px;height:250px;border-color:rgba(163,150,255,.18);transform:rotate(54deg) scaleX(1.1)}
+.visual-orbit:after{content:"";position:absolute;top:13%;left:14%;width:7px;height:7px;border-radius:50%;background:var(--cyan);box-shadow:0 0 16px var(--cyan)}
+.visual-panel{
+  position:relative;z-index:2;width:min(340px,100%);padding:17px;border:1px solid rgba(142,205,225,.25);border-radius:20px;
+  background:linear-gradient(145deg,rgba(18,33,53,.92),rgba(9,17,30,.94));box-shadow:0 25px 65px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.08);
+  transform:rotate(2deg)
 }
-.float-chip{
-  position:absolute;padding:7px 10px;border:1px solid rgba(142,194,218,.18);border-radius:9px;
-  color:#c6d5e6;background:rgba(9,17,30,.82);box-shadow:0 10px 25px rgba(0,0,0,.22);
-  font-size:9px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;backdrop-filter:blur(9px)
+.visual-panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:2px 2px 13px;border-bottom:1px solid rgba(157,181,218,.11)}
+.visual-panel-title{color:#dce8f7;font-size:9px;font-weight:900;letter-spacing:.13em;text-transform:uppercase}
+.visual-panel-state{display:flex;align-items:center;gap:6px;color:#93a5bc;font-size:8px;font-weight:800}
+.visual-row{display:flex;align-items:center;gap:11px;margin-top:12px;padding:10px;border:1px solid rgba(157,181,218,.1);border-radius:12px;background:rgba(255,255,255,.025)}
+.visual-icon{display:grid;place-items:center;width:31px;height:31px;flex:none;border:1px solid rgba(105,220,237,.22);border-radius:9px;color:var(--cyan);background:rgba(105,220,237,.07);font-size:15px}
+.visual-copy{flex:1;min-width:0}
+.visual-copy b{display:block;color:#dce7f5;font-size:9px;font-weight:800}
+.visual-copy small{display:block;margin-top:3px;color:#8293aa;font-size:8px}
+.visual-arrow{color:#8498b3;font-size:14px}
+.visual-footer{display:flex;justify-content:space-between;gap:10px;margin-top:13px;color:#7e91a9;font-size:8px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.visual-footer strong{color:var(--green)}
+.float-label{position:absolute;z-index:3;padding:7px 10px;border:1px solid rgba(143,201,223,.2);border-radius:9px;color:#c8d9e9;background:rgba(8,16,29,.88);box-shadow:0 9px 25px rgba(0,0,0,.25);font-size:8px;font-weight:900;letter-spacing:.09em;text-transform:uppercase;backdrop-filter:blur(10px)}
+.float-a{top:11px;right:5px}.float-b{bottom:13px;left:0}
+.metrics{
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;margin:0 0 55px;overflow:hidden;
+  border:1px solid var(--line);border-radius:17px;background:rgba(157,181,218,.09);box-shadow:0 12px 30px rgba(0,0,0,.14)
 }
-.chip-top{right:3px;top:18px}.chip-bottom{left:2px;bottom:23px}
-.hero-status{position:absolute;right:0;bottom:0;display:inline-flex;align-items:center;gap:7px;color:#90a1b7;font-size:9px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
-.status-dot,.live-dot{width:7px;height:7px;flex:none;border-radius:50%;background:var(--green);box-shadow:0 0 12px rgba(115,223,179,.7)}
-.section-heading{
-  display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin:0 0 20px;
-}
-.section-title{margin:6px 0 4px;font:700 27px/1.15 "Space Grotesk",Inter,sans-serif;letter-spacing:-.035em}
-.section-description{margin:0;color:var(--muted);font-size:12.5px}
+.metric{display:flex;align-items:center;gap:13px;min-height:84px;padding:16px 20px;background:rgba(10,16,28,.9)}
+.metric-symbol{display:grid;place-items:center;width:36px;height:36px;flex:none;border:1px solid rgba(105,220,237,.2);border-radius:11px;color:var(--cyan);background:rgba(105,220,237,.06);font-size:15px}
+.metric-copy strong{display:block;color:#edf6ff;font:700 19px/1 "Space Grotesk",Inter,sans-serif}
+.metric-copy span{display:block;margin-top:5px;color:#8595ab;font-size:8px;font-weight:800;letter-spacing:.11em;text-transform:uppercase}
+.section{margin-top:0}
+.section-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin:0 0 19px}
+.section-kicker{color:var(--cyan);font-size:9px;font-weight:900;letter-spacing:.18em;text-transform:uppercase}
+.section-title{margin:6px 0 4px;font:700 27px/1.14 "Space Grotesk",Inter,sans-serif;letter-spacing:-.04em}
+.section-description{margin:0;color:var(--muted);font-size:12px}
 .live-pill,.count-pill{
-  display:inline-flex;align-items:center;gap:9px;margin-bottom:4px;padding:8px 12px;
-  border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.035);
-  color:#b5c5d8;font-size:9px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;
+  display:inline-flex;align-items:center;gap:8px;margin-bottom:3px;padding:8px 11px;border:1px solid var(--line);
+  border-radius:999px;color:#b6c7dc;background:rgba(255,255,255,.035);font-size:8px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap
 }
-.live-pill{border-color:rgba(115,223,179,.2);color:#b9e9d7}
-.apps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.live-pill{border-color:rgba(120,224,183,.2);color:#b9e9d7}
+.live-pill .status-dot{width:6px;height:6px}
+.catalog-toolbar{display:flex;align-items:center;justify-content:space-between;gap:13px;margin:0 0 17px}
+.search-wrap{position:relative;flex:1;max-width:410px}
+.search-icon{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:#7f91aa;font-size:15px;pointer-events:none}
+.tool-search{
+  width:100%;height:43px;padding:0 48px 0 39px;border:1px solid rgba(157,181,218,.16);border-radius:11px;
+  color:var(--text);background:rgba(12,20,34,.88);font-size:11px;outline:none;transition:border-color .18s ease,box-shadow .18s ease
+}
+.tool-search::placeholder{color:#74859d}
+.tool-search:focus{border-color:rgba(105,220,237,.48);box-shadow:0 0 0 3px rgba(105,220,237,.07)}
+.shortcut{position:absolute;right:10px;top:50%;transform:translateY(-50%);padding:3px 6px;border:1px solid rgba(157,181,218,.15);border-radius:5px;color:#72839b;background:rgba(255,255,255,.025);font-size:8px;font-weight:800}
+.filter-group{display:flex;align-items:center;gap:5px;padding:4px;border:1px solid rgba(157,181,218,.13);border-radius:11px;background:rgba(12,20,34,.72)}
+.filter-btn{min-height:31px;padding:6px 11px;border:1px solid transparent;border-radius:7px;color:#8798ae;background:transparent;font-size:9px;font-weight:800;cursor:pointer;transition:all .18s ease}
+.filter-btn:hover{color:#dce8f7;background:rgba(255,255,255,.04)}
+.filter-btn[aria-pressed="true"]{border-color:rgba(105,220,237,.2);color:#c8f7fb;background:rgba(105,220,237,.1);box-shadow:inset 0 1px 0 rgba(255,255,255,.035)}
+.apps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px}
 .app{
-  position:relative;isolation:isolate;display:flex;flex-direction:column;min-height:258px;padding:24px 25px 23px;
-  overflow:hidden;border:1px solid var(--line);border-radius:21px;
-  background:linear-gradient(145deg,rgba(18,29,47,.97),rgba(10,16,28,.98) 78%);
-  box-shadow:0 16px 38px rgba(0,0,0,.23),inset 0 1px 0 rgba(255,255,255,.035);
-  transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease;
+  position:relative;isolation:isolate;display:flex;flex-direction:column;min-height:250px;padding:23px 24px 21px;overflow:hidden;
+  border:1px solid var(--line);border-radius:19px;background:linear-gradient(145deg,rgba(17,29,47,.97),rgba(9,15,27,.98) 78%);
+  box-shadow:0 14px 34px rgba(0,0,0,.2),inset 0 1px 0 rgba(255,255,255,.035);
+  transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease
 }
-.app:before{
-  content:"";position:absolute;inset:0 0 auto;height:2px;
-  background:linear-gradient(90deg,transparent,var(--cyan),var(--violet),transparent);opacity:.72;
-}
-.app:after{
-  content:"";position:absolute;z-index:-1;width:240px;height:240px;right:-130px;top:-145px;border-radius:50%;
-  background:radial-gradient(circle,rgba(104,217,237,.11),transparent 70%);pointer-events:none;
-}
-.app:hover{transform:translateY(-5px);border-color:var(--line-hi);box-shadow:0 25px 50px rgba(0,0,0,.32),0 0 0 1px rgba(104,217,237,.035)}
+.app:before{content:"";position:absolute;inset:0 0 auto;height:2px;background:linear-gradient(90deg,transparent,var(--cyan),var(--violet),transparent);opacity:.72}
+.app:after{content:"";position:absolute;z-index:-1;width:220px;height:220px;right:-125px;top:-140px;border-radius:50%;background:radial-gradient(circle,rgba(105,220,237,.1),transparent 70%);pointer-events:none}
+.app:hover{transform:translateY(-4px);border-color:var(--line2);box-shadow:0 23px 46px rgba(0,0,0,.3)}
+.app[hidden]{display:none}
 .app-topline{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.tag{
-  display:inline-flex;align-items:center;gap:8px;width:max-content;padding:6px 10px;
-  border:1px solid rgba(104,217,237,.22);border-radius:8px;color:#a5eaf3;background:rgba(104,217,237,.07);
-  font-size:9px;font-weight:900;letter-spacing:.14em;
+.tag{display:inline-flex;align-items:center;gap:7px;width:max-content;padding:6px 9px;border:1px solid rgba(105,220,237,.21);border-radius:7px;color:#a8eaf3;background:rgba(105,220,237,.065);font-size:8px;font-weight:900;letter-spacing:.13em}
+.tag:before{content:"";width:5px;height:5px;border-radius:50%;background:var(--cyan);box-shadow:0 0 8px var(--cyan)}
+.app-status{display:inline-flex;align-items:center;gap:6px;color:#8192a9;font-size:8px;font-weight:800;letter-spacing:.07em;text-transform:uppercase}
+.app-status .status-dot{width:5px;height:5px}
+.app-identity{display:flex;align-items:center;gap:11px;margin-top:19px}
+.app-icon{display:grid;place-items:center;width:42px;height:42px;flex:none;border:1px solid rgba(163,150,255,.24);border-radius:12px;color:#d9d2ff;background:linear-gradient(145deg,rgba(105,220,237,.12),rgba(163,150,255,.13));font:700 21px "Space Grotesk",sans-serif}
+.app-category{color:#8192aa;font-size:8px;font-weight:900;letter-spacing:.14em;text-transform:uppercase}
+.app h3{max-width:95%;margin:13px 0 7px;color:var(--text);font:700 clamp(19px,2.2vw,23px)/1.2 "Space Grotesk",Inter,sans-serif;letter-spacing:-.03em}
+.desc{max-width:480px;margin:0 0 21px;color:var(--muted);font-size:11.5px;line-height:1.75}
+.app-launch{
+  display:inline-flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:42px;margin-top:auto;padding:10px 13px;
+  border:1px solid rgba(148,232,244,.3);border-radius:10px;color:#07151d;
+  background:linear-gradient(110deg,#b6f3f7 0%,#6bd9e9 57%,#a69aff 100%);
+  box-shadow:0 8px 22px rgba(69,188,215,.11),inset 0 1px 0 rgba(255,255,255,.4);
+  text-decoration:none;font-size:10px;font-weight:900;transition:filter .18s ease,transform .18s ease
 }
-.tag:before{content:"";width:5px;height:5px;border-radius:50%;background:var(--cyan);box-shadow:0 0 9px var(--cyan)}
-.app-status{display:inline-flex;align-items:center;gap:7px;color:#8192a9;font-size:9px;font-weight:800;letter-spacing:.07em;text-transform:uppercase}
-.app-status .status-dot{width:6px;height:6px}
-.app-identity{display:flex;align-items:center;gap:12px;margin-top:20px}
-.app-icon{
-  display:grid;place-items:center;width:43px;height:43px;flex:none;border:1px solid rgba(155,140,255,.25);border-radius:13px;
-  color:#d7d0ff;background:linear-gradient(145deg,rgba(104,217,237,.13),rgba(155,140,255,.13));
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.06);font:700 22px "Space Grotesk",sans-serif;
-}
-.app-category{color:#8293ad;font-size:9px;font-weight:900;letter-spacing:.16em;text-transform:uppercase}
-.app h2{max-width:95%;margin:13px 0 8px;color:var(--text);font:700 clamp(20px,2.5vw,24px)/1.22 "Space Grotesk",Inter,sans-serif;letter-spacing:-.03em}
-.desc{max-width:480px;margin:0 0 23px;color:var(--muted);font-size:12.5px;line-height:1.75}
-.app a,.download-button{
-  display:inline-flex;align-items:center;justify-content:space-between;gap:12px;min-height:45px;margin-top:auto;padding:11px 15px;
-  border:1px solid rgba(148,232,244,.32);border-radius:11px;color:#05151d;
-  background:linear-gradient(110deg,#b2f3f7 0%,#68d9ed 57%,#a59aff 100%);
-  box-shadow:0 9px 24px rgba(69,188,215,.12),inset 0 1px 0 rgba(255,255,255,.45);
-  text-decoration:none;font-size:11px;font-weight:900;transition:filter .18s ease,transform .18s ease,box-shadow .18s ease;
-}
-.app a{width:100%}
-.app a:hover,.download-button:hover{filter:brightness(1.08);transform:translateY(-2px);box-shadow:0 13px 30px rgba(69,188,215,.2)}
-a:focus-visible{outline:2px solid var(--cyan);outline-offset:4px}
-.downloads-section{margin-top:53px}
-.downloads-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.app-launch:hover{filter:brightness(1.08);transform:translateY(-2px)}
+.empty-results{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:190px;padding:28px;border:1px dashed rgba(157,181,218,.22);border-radius:17px;color:#9aabc2;background:rgba(12,20,34,.45);text-align:center}
+.empty-results[hidden]{display:none}
+.empty-results strong{margin-bottom:5px;color:#d9e7f5;font:700 16px "Space Grotesk",Inter,sans-serif}
+.empty-results span{font-size:11px}
+.downloads-section{margin-top:56px}
+.downloads-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px}
 .download-panel{
-  position:relative;isolation:isolate;display:flex;flex-direction:column;align-items:stretch;min-height:265px;margin:0;padding:22px;
-  overflow:hidden;border:1px solid var(--line);border-radius:20px;
-  background:linear-gradient(145deg,rgba(17,28,46,.97),rgba(9,15,27,.98));
-  box-shadow:0 15px 34px rgba(0,0,0,.2),inset 0 1px 0 rgba(255,255,255,.035);
-  transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease;
+  position:relative;isolation:isolate;display:flex;flex-direction:column;align-items:stretch;min-height:252px;margin:0;padding:21px;
+  overflow:hidden;border:1px solid var(--line);border-radius:19px;background:linear-gradient(145deg,rgba(16,28,46,.97),rgba(8,14,26,.98));
+  box-shadow:0 14px 32px rgba(0,0,0,.19);transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease
 }
-.download-panel:before{
-  content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background:linear-gradient(180deg,transparent,var(--cyan),var(--violet),transparent);opacity:.75
-}
-.download-panel:after{
-  content:"";position:absolute;z-index:-1;right:-105px;top:-135px;width:230px;height:230px;border-radius:50%;
-  background:radial-gradient(circle,rgba(155,140,255,.1),transparent 72%);pointer-events:none
-}
-.download-panel:hover{transform:translateY(-4px);border-color:rgba(155,140,255,.3);box-shadow:0 22px 42px rgba(0,0,0,.28)}
-.download-card-head{position:relative;z-index:1;display:flex;align-items:center;gap:11px;margin-bottom:18px}
-.download-icon{
-  display:grid;place-items:center;width:40px;height:40px;flex:none;border:1px solid rgba(104,217,237,.25);border-radius:13px;
-  color:var(--cyan);background:linear-gradient(145deg,rgba(104,217,237,.14),rgba(155,140,255,.1));
-  font:700 20px "Space Grotesk",Inter,sans-serif;box-shadow:inset 0 1px 0 rgba(255,255,255,.07)
-}
-.download-tag{color:#9fe5ef;font-size:9px;font-weight:900;letter-spacing:.12em;text-transform:uppercase}
-.platform-label{
-  margin-left:auto;padding:5px 8px;border:1px solid var(--line);border-radius:7px;
-  color:#aabbd0;background:rgba(255,255,255,.025);font-size:8px;font-weight:900;letter-spacing:.07em;text-transform:uppercase
-}
+.download-panel:before{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background:linear-gradient(180deg,transparent,var(--cyan),var(--violet),transparent);opacity:.72}
+.download-panel:hover{transform:translateY(-3px);border-color:rgba(163,150,255,.3);box-shadow:0 20px 40px rgba(0,0,0,.27)}
+.download-card-head{position:relative;z-index:1;display:flex;align-items:center;gap:10px;margin-bottom:16px}
+.download-icon{display:grid;place-items:center;width:38px;height:38px;flex:none;border:1px solid rgba(105,220,237,.22);border-radius:12px;color:var(--cyan);background:rgba(105,220,237,.08);font:700 19px "Space Grotesk",Inter,sans-serif}
+.download-tag{color:#9ee6ef;font-size:8px;font-weight:900;letter-spacing:.11em;text-transform:uppercase}
+.platform-label{margin-left:auto;padding:5px 7px;border:1px solid var(--line);border-radius:6px;color:#aabbd0;background:rgba(255,255,255,.025);font-size:8px;font-weight:900;letter-spacing:.06em;text-transform:uppercase}
 .download-info{position:relative;z-index:1;min-width:0;flex:1}
-.download-info h3{margin:0 0 8px;color:var(--text);font:700 18px/1.25 "Space Grotesk",Inter,sans-serif;letter-spacing:-.025em}
-.download-info p{max-width:470px;margin:0 0 18px;color:var(--muted);font-size:11.5px;line-height:1.75}
-.download-actions{position:relative;z-index:1;display:grid;grid-template-columns:1fr auto;align-items:center;gap:11px;margin-top:auto}
-.download-actions .download-button{width:100%;min-height:42px;margin:0;padding:10px 12px;font-size:10.5px;white-space:nowrap}
-.download-actions .guide-button{
-  display:inline-flex;align-items:center;justify-content:center;min-height:40px;margin:0;padding:8px 3px;
-  border:0;border-radius:8px;background:transparent;box-shadow:none;color:#b7adff;text-decoration:none;
-  font-size:10.5px;font-weight:800;white-space:nowrap;transition:color .18s ease,transform .18s ease
+.download-info h3{margin:0 0 7px;color:var(--text);font:700 17px/1.25 "Space Grotesk",Inter,sans-serif;letter-spacing:-.025em}
+.download-info p{max-width:470px;margin:0 0 17px;color:var(--muted);font-size:11px;line-height:1.7}
+.download-actions{position:relative;z-index:1;display:grid;grid-template-columns:1fr auto;align-items:center;gap:10px;margin-top:auto}
+.download-actions .download-button{
+  display:inline-flex;align-items:center;justify-content:center;width:100%;min-height:41px;margin:0;padding:9px 11px;
+  border:1px solid rgba(148,232,244,.3);border-radius:10px;color:#07151d;background:linear-gradient(110deg,#b6f3f7,#69d9e9 57%,#a69aff);
+  box-shadow:0 8px 20px rgba(69,188,215,.1);text-decoration:none;font-size:9px;font-weight:900;white-space:nowrap;transition:filter .18s ease,transform .18s ease
 }
-.download-actions .guide-button:hover{color:#fff;transform:translateY(-1px);text-decoration:underline}
-.intro{margin:13px 2px 0;color:#8d9db2;font-size:11px;line-height:1.7}
-footer{
-  display:flex;align-items:center;justify-content:space-between;gap:15px;margin-top:42px;padding:19px 3px 0;
-  border-top:1px solid var(--line);color:#74849b;font-size:9px;font-weight:800;letter-spacing:.13em;text-transform:uppercase
-}
+.download-actions .download-button:hover{filter:brightness(1.08);transform:translateY(-2px)}
+.download-actions .guide-button{display:inline-flex;align-items:center;justify-content:center;min-height:38px;margin:0;padding:7px 2px;border:0;border-radius:8px;color:#b9b0ff;background:transparent;text-decoration:none;font-size:9px;font-weight:800;white-space:nowrap}
+.download-actions .guide-button:hover{color:#fff;text-decoration:underline}
+.workflow-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:52px}
+.workflow-card{display:flex;gap:13px;padding:17px;border:1px solid var(--line);border-radius:15px;background:rgba(13,21,35,.72)}
+.workflow-icon{display:grid;place-items:center;width:34px;height:34px;flex:none;border:1px solid rgba(105,220,237,.18);border-radius:10px;color:var(--cyan);background:rgba(105,220,237,.06);font-size:15px}
+.workflow-card strong{display:block;color:#dbe7f5;font:700 11px "Space Grotesk",Inter,sans-serif}
+.workflow-card p{margin:4px 0 0;color:#899ab0;font-size:9px;line-height:1.6}
+footer{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:42px;padding:19px 3px 0;border-top:1px solid var(--line);color:#74849b;font-size:8px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
 footer .footer-mark{color:var(--cyan)}
-@media(max-width:850px){
-  body{padding:25px 17px 26px}
-  .hero{grid-template-columns:1fr minmax(220px,.7fr);gap:12px;padding:30px 28px}
-  .orbit-stage{transform:scale(.9)}
+.footer-links{display:flex;gap:15px}
+.footer-links a{color:#8e9eb4;text-decoration:none}
+.footer-links a:hover{color:#dffaff}
+@media(max-width:900px){
+  body{padding:0 17px 26px}
+  .topbar{margin:0 -17px 25px;padding:0 17px}
+  .hero{grid-template-columns:minmax(0,1fr) minmax(260px,.8fr);padding:38px 30px;min-height:350px}
+  .hero-visual{transform:scale(.9)}
+  .metric{padding:14px}
 }
 @media(max-width:700px){
-  .hero{grid-template-columns:1fr;min-height:0;margin-bottom:42px;padding:27px 25px}
-  .hero-side{display:none}
+  .topbar{min-height:68px;gap:10px}
+  .nav-links{gap:2px}
+  .nav-links a{padding:8px 9px;font-size:9px}
+  .nav-status{display:none}
+  .hero{grid-template-columns:1fr;min-height:0;padding:31px 26px;margin-bottom:17px}
+  .hero-visual{display:none}
+  .hero-copy{max-width:100%}
+  .metrics{grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:43px}
+  .metric{min-height:72px}
   .apps,.downloads-grid{grid-template-columns:1fr}
-  .app{min-height:238px}
-  .downloads-section{margin-top:42px}
-  .download-panel{min-height:240px}
+  .catalog-toolbar{align-items:stretch;flex-direction:column}
+  .search-wrap{max-width:none}
+  .filter-group{width:100%;justify-content:space-between}
+  .filter-btn{flex:1;padding-inline:6px}
+  .workflow-strip{grid-template-columns:1fr;gap:9px;margin-top:38px}
 }
 @media(max-width:480px){
-  body{padding:15px 11px 21px}
-  .hero{padding:22px 17px;border-radius:21px;margin-bottom:34px}
-  .hero-brand{gap:13px}
-  .logo{width:49px;height:49px;border-radius:15px}
-  h1{font-size:clamp(26px,8vw,34px);margin-top:6px}
-  .eyebrow{font-size:8px;letter-spacing:.13em}
-  .hero-subtitle{font-size:11.5px;line-height:1.65;margin-top:11px}
-  .hero-actions{margin-top:17px}
-  .hero-note{font-size:9px}
-  .section-heading{align-items:flex-start;flex-direction:column;gap:10px;margin-bottom:15px}
+  body{padding:0 11px 22px}
+  .topbar{margin:0 -11px 17px;padding:0 11px;min-height:62px}
+  .logo{width:36px;height:36px;border-radius:11px}
+  .brand-name strong{font-size:12px}
+  .brand-name small{font-size:7px}
+  .nav-links a{padding:7px 7px;font-size:8px}
+  .hero{padding:26px 18px;border-radius:21px}
+  h1{font-size:clamp(35px,10vw,48px)}
+  .hero-subtitle{font-size:11.5px;line-height:1.75;margin-top:15px}
+  .hero-actions{margin-top:20px}
+  .hero-proof{gap:10px 14px;margin-top:18px;font-size:8px}
+  .section-heading{align-items:flex-start;flex-direction:column;gap:9px;margin-bottom:15px}
   .section-title{font-size:23px}
-  .live-pill{margin:0}
-  .app{min-height:230px;padding:20px 18px;border-radius:17px}
-  .app h2{font-size:21px}
-  .app-status{font-size:8px}
-  .download-panel{padding:19px 17px;border-radius:17px}
-  .download-info h3{font-size:17px}
-  .download-actions{grid-template-columns:1fr;gap:6px}
-  .download-actions .guide-button{justify-self:center;min-height:32px}
-  footer{align-items:flex-start;flex-direction:column;gap:6px;margin-top:32px}
+  .live-pill,.count-pill{margin:0}
+  .app{min-height:220px;padding:20px 18px;border-radius:16px}
+  .app h3{font-size:20px}
+  .app-status{font-size:7px}
+  .download-panel{padding:18px 16px;border-radius:16px}
+  .download-info h3{font-size:16px}
+  .download-actions{grid-template-columns:1fr;gap:5px}
+  .download-actions .guide-button{justify-self:center;min-height:30px}
+  footer{align-items:flex-start;flex-direction:column;gap:9px;margin-top:31px}
 }
-@media(prefers-reduced-motion:reduce){
-  *,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
-}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 </style>
 </head>
-
 <body>
 <main class="site-shell">
-  <header class="hero">
-    <div class="hero-brand">
+  <nav class="topbar" aria-label="Main navigation">
+    <a class="brand-lockup" href="/advance-microstock/" aria-label="Advance Microstock home">
       <img class="logo" alt="Advance Microstock logo" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAHAAAABwCAYAAADG4PRLAABgA0lEQVR42uW9d3xcV5n//z7nlikaddmSZbn3bsdOL3Z6QkJIQhRCZ+kLLBB26QvGLB2WurD0kkAAm1BCerUT20nc7dhyL5JlW71Nve2c3x/3ajSSzS7Lwn739/1OXhPJmtHo3Pucp3+ezxH8L31oreX69evl+vXr1Zo1a1Tpaxv3d5cPth+e6vjuLN8LZnuBP10pPRlEbaCCKhAphEgK0EIKDCGFUiqPICsFg1rTI4Q4aRnWcWnLw3ERP9gwc9bxFTNqBscsQzzzzDPGqlWrlBBCA/p/230S/5sWs3r1agnINWvW+KU/f2TDtgkDA/3LXde5RAXB8sD35wITTNOypGGitEYpRaA0SivQ4Z0WCBAivEgR/ltKgRThVyEEKvBxXTcwDXnGsqxDhmHsMKXcbFVXb7tt5QUnR6/vGRPO3lD/zwtw7dq1xjpg3Z13BgBCwKNPb1nY0997o+s4N3iet8IwzQoQ+L6H53koFSAR2rJMFY/ZxGxTxOMxbMsUMdvCtCyEkAg0gVJ4XoDr+biuq/N5B9fztOO6+L4SSmspDRPbsrBsG7TCcZycYVo7DTv+WKos8eCdN121U2tV3GgLFiwQd0br/X9WgGvXrjXuvPNONWya1j7x3OR03+ArC4X8ncrzL7BjMel5Lk6hADpQcctUFamEqKupEONqKkVdbZWoriynrCyBEbNCySPCj9PRx2pA6/C14e81eK5LvuAwmM7S1zdIZ8+A7u5Lq/6hnM67vkBIIxaLE4vZuI6DZdk7k6nU/eWVyXW3X3vFoT91Df9PCHDsRd/7uydWZdLpt+VzuZcbllXuFBzyhRyWgV+dSohJE2rl9MkTxMQJ46moKgcJfi5H/8AgvX399A8MMZDOkcu7OJ7C9RRBoAiCAK0VQoBpSExDErdNUmVJqipTVFeVU11dRXVVObFEDAKfgf4h2k/3cqy9S5/qGlRDmbz2A8xEMkFZMoHv+wU7Hn/YtpM/fPOrbnxEKVV6TcH/1QKMfBzDPuSe3z328qHB9Accx1kFkMlkUL4fVKViYnpTnVg0d7KYOnkCImaR7h+kte00x1vbOX2mh4HBLAUvQAsTacYQpoU0oqeUCClDHxiqHVortNZopUAFKOWjfA+hAywDUkmbCeOrmTZ5AtMmTaCyphoVaNrP9LH/yEmOtXao/qGc0kKYqVQZWki0EC/EE8lv/f1rb10rhPDRiNWf0mLNGqH+LxOgFqtXf8oYDk6++dPf3ujm8x8JVHBF4PuksxltGUJNbqiWKxbOEAvnTsZIWnSePM3Olw5y8HAbPX1ZAkzseBmxRBLLthFSgoZAh35OBRql9airGglgKAY0w0GMlDKKeBW+6+E6eQLPwTI09TXlzJrRxLw5M2horEf5AQcPtbJl5yF9/FSPcpUWqWRS2rEYGrHDTiS/8P6/a143rI3Nzc3Dkev/vwXYvHatMRycfPNHv1oylM592vf9W4IgIJvNKduSeu7U8cYVF8xl2uzJOOkM23buZcv2fZw8M4AwE5RVVBKLJxBCEAQKP1BhtKl0aIOLvk8gZEnkiQhfGklN0JFGhr5QF6NVw5BYpoFpmgg0nudSyGUQvkNdVYKFc6dy/rL5lFeV03biDM9tO8SBE13K83ydLCszTMtGSPOpsrKyT77vzc2b/6fM6t9SgGLt2rXyzjvvDO557LGyjuM9H08Ppe9WQRDPZDJKCvSsSXXG9ZfNY/qcJjraO3jq2R3s3d9GITBJVlYRS5ShlcJ1PTzPD2MRKUMTKcJ0YJSEACHksCxLLk+P+lL6D6119Bz5mRSEArUspBT4rkNuqB8ZFJg9rZ6rLl3ClBmT6Tw9wNMv7GfvkTPK8wNdVp4yNDKIJ1L/XjllyiffdfPl/eEGblbwt9FG8bfydWvWrNGA/ur377uqUCh8w3X9hYOD/XieHzSNrzJedsV8Fi1ooqOtnbUPbmbfsR7ssioqqmswTQPXcfE8L7yxQoZaJQRiWMsizRFCFHM8hrVRiP+sSlAUoo7+Xcwbi4INfSZaY5gG8ZiNFJAdGsLLDTBrUhXXr1rBtLkzaW/t4ZENuznU2hUgpCyvrBSBFifsWOL9//ye1/2h5J6o//UCHDYbWmvjc1/70Zq843zc81yy2ayfSsaNK1fMFNddNofBvl5+8/BGNu8+iZWqo6auDqU0hYKDUgopJVKGqqSLiw2FJyKTGX4Ro/wb/McC1PpcilCqocNBTyherQGlUDpACkEiHse2TfKZIZx0L3Om1HHztRcyceoUdu46wsPP7aOjJ+MnErYpLQstjG8naid/aM07bsmtXr3aHFuk+F8lwOEFfv7ffzI1N5j7iR/oVZmhAe35gV40c4J89Q1LqU4Z/PaR53j8+cOoWC1VtbUEvk8h76AhDCxEaCKHn6VyEdFrRdfHiAaKsYKLhDqicMM+kGJeOOpXNEUfqTVopYomtqiVKkxL4vEYMdsinx3CGerh/PlNNL/8ckzDYt3ju9i4p00JgU6WJQ2l5Y7K8uo3fPIDb9r31xai+GsL76Of/frVrqfuCfygMZsZ8uMxy3z5FfO59uKZ7N65l589sJnuQpy6+ibQAflcIRKcUQxGQi2TkY8jMp3R10grGZFr0bQOC1IzIpiiUdRF0aFHWVJRchP0iKDP8RwxtVHJDh1ppEV/VwdWMMjt1yxj5aVL2bHvNL9+6iUG03m/rCxpCsMatK34mz//8Xf/duXK1eaGDWuCv0by/9cQoGheu1auu/PO4MOf/sZbcwXn3z23YOZyOb9xXIX5tlsvYOo4mx/+6nEe39FOZf10UmVJ8pkMgVJIwwzTgUiDhBytfQJCgSIgMp+yVCtLap5naaUeHbnoMS5w+OWxZlVHUarWgB7RQl2ixaE8FSoIEBLKkmUEvkv3qRMsnV7N2191NYGM8+MHtnGgtTtIxGzDsuPYdvJDX/zke77c3NxsrFu37r9dwfnvCVBr0XznOrlu3Z3Bh//lW58sOIU12fSQzhccvWx2vfz7Oy6k+3Q7X/7Jw5zOl9PQNAXfyeM4LkIaRXNYKjQZadmwwGSpySwRYPFnJf8rLVqPXKA+KwAd9m9oEX0dFZeOEViJRkb/Df9bqejnUWHAsixSqRS9XR3Eg37e0XwlC+fN5OeP7OS53a3KlJJURaU0TPPrX/7k++9evXq1/NSnPqX/O/mi8d/SvJYWuW7dmuADq7/2Fdf1PpYe6g8KBUesWj5dvqf5fDZueoFPffdh3OQUasfVkxkawPN8EEZ4A/TIHholkHPsLoFGFIU0rB0jN7REnSLt0CXOb3S4ovWIBo02k6GPC7VOFQWktEIzHJWOmOfh1xGgEfieRyGfo7KqmkAmefK5LVja4dU3XYRpGGLvsQ6cQj6Q0rjkgsuvmfaVz67+ndZabtiw4X9cA0Vz81q5bt2dwbs/+oVva8W70kP9vh8Exi2XzRF3Xb+Ae3/5IPc8to+GGYuxDEE+m0VIEy1kMV8TUaRpjMrtiFo9EkNGbZ8o4oyytGLqwChNY8RfivDzRjS1RFM0UftpODgRo8zmSDQz0v5TOqrwDPtbUdxKBH6A67pIKQlUQOD7aOUTj8exLIvu9iNctWQCb3/NTTz70il++tB2gkD5yWTKRItffO+rn3z9nXfeKdeuXfsXVW6MvzRg+c533hO866Nf/LLvB+9LD/Z7juNad127WNxx9Vy+/v11/Hr9cSbPXorv5snn8iAMFCU3rRhVDvu7EZ8mBZhSYGiflHSJGQohBGbRhOpII8ObLAEhNKYUmIbEtkxSySSV5SmSyTiWIdDKj7oSUadCK4TQ4RONFAoDjRQaQ2pU4OM5Dr7rIYTENMNbZRgGlmlgSIEhBPV1VSxbOIuhoTSZXIFAaQKlcRwX3/eorGtgz8E29u7dQ/O1y2kaV8n2A6dlwXU92zKXPvjkc9Pu/eG3f9vS0mK0tLT87TVwONp8ywc+/Qmt+XQ+O+i5jmu99oZl3Hb5TD75tXt55qV+ZsxZSD4zgK80SAOtx/i4SOsMKZFGqC1SRCUtQ2LisXjmOK68Yhme6/Pc5j0caO3F8cFXJeYrdI4YMrzJMdtkfE05zbe9jOqqKoSAoaFBfvmbh+jqHcLz/bDxGyg0uhilDt8IKcCQgoa6ClZeMJ3KqhSPPnuA1jNpTMvE930MCZMb61mxdD5LF81DoPjUl75H78AQnh92QiDUeCk0qYpyOtpPML06YM37Xs3+k2n+/bdbURovWVZmCWl84/v/uvr9K1evNjf8F1OM/5IAh//Am9+3+s2er35UyA35juuar7t+Gc1Xz+UjX/gRG/anmTlnAbnBfgIESGO06RFhYCKN0IQOm08pJZYpEVphG1CbMnj/6y+lujyJKKtkcCDLkaOncQOBr0GpALQACVqFZsywTDxPs+9QB+946+sR0gChCXyP7//oPhbPn4IlwXcLWLaFIU20CrVNBT5aBQgU8ZjJioVTsZMm+w6d5sENh2ntyhKPx5g2aQIXr1jMnNnTScYTGKbJ3n0tfPXff4FC4HgewXBRPUwm0dqjvLycvu7TTK3w+fTdr2Nf6wDfuf9FtNZ+PJE0hRAf+fG3PvfF/6oQ/2wT2tzcbDz8ne8Eb//Hf7mi4Di/cfIZnc5kjVuvmCde/7KlfPzLP+KpPf3MmD2fzGAfgQqNm9ZnlySHo8kRfyWIxyxQinFVKeK2xHPyrJhq07p3Ozh5LFPQ19tHwoa4EVAWE8QMH9PLUZ2Ai5ZPY/rC6UyujfPc8/s5b9lievv6yGYzxG3B889v4VW3XMLshXOYMbUakelDuTkqkgZlpsJSBUwdPiUB2/cc4ce/3sCDz+xDmDYXLl/ELdev5PqrL6WutoZsNs/Q0BD9/X2caD3F5q17wg3kBwTF4CcKgDQU8jkqqmo43Ztj987dvOami6iuSPLivjahgiCQQl634tKrXvrdF/9lX3PzWqOlZZ3+62ng6tWSNWv0O+7+TGPOzW/znHzDwNCQWrl0qvzIG1fyxe/cx6/Wn2D2vEXkhvpRSBBhYh4GJ1FVRIxoW9jOMZBGWGe0DM2cKY28uvkmfvaL+zl46DAzxyuuO68BJSzWPXGQ1k6XsvIEtmngOwWmNtVx/VXLmdpUR3/fAAePdXDkZC+dfXne8Ia7iMfiCKEJ3AL33vcbaquSzJ41ibmzJlGVinH04DGeeO4l2rvTeIGg4PooDa7nIYRg+rSpXHbJCi44fxnjx9WiFPQNDJHLFairqeLp9RuYOnUK23a2cP9D60mVp/CCINTq0shWR/5a+VRUlNPVcYolE23+5QNv4Lcb9vOrJ19SqWQcYZjZWCx10U++tablz62dij834pw/f58+eCr3lEavGhwcCOZNqTO++J6X8dO1f+Q7v9vNrPlLyAz2o6JIUYswuhzO8YaFKSN/FfpBA9syiVsGl6xYwGvveDmxuMk/f+abdHR00tfXi/YyeL5Am0lqqspIJmIoz+Wmq8/jlhuWs2/fYf742HYOn+il4INhmqSSCYh8mQAMaYAIKOTzBJ5HPGYwddI4rrl0IbOn1vPohn08uvkgQko832P+nBnccO1VzJg2CdOyGRxK43k+pmnhuD61NZXs2bWL5zZv5c7m2/j52j+yceteysrKwr7kmBSFUUIMqKgMfeLK+bV86F2v4Xu/fZ6ndpwIypNJww/8vU3V0y6oqBhyhhsC/y0TGlYM1gTjpp23JlD6jUND/X51yjY//fbreH7rDr7w0/VMnbskDFgChUZGTVWJFiV/vaQcFn2DlAKtFJMba7n7XW/EtmMU8nk2PL+T3oE0wjBwtQlWgkQiTlkihgoUb37V5Vy+opGvfO3X/Oz+F+gc8BF2AiOeIJaIYVkm06dOoq62iqaJE7BicXKOg51MIc0YnoLTHX0898IeTrSe5FU3LqdhXA3bD5xGqYDKyhQ33XgNybJK8rk0Qkhi8RhBoEilyjh29DAPP/w4ZakU8+fN4pGnNjGYyWEYEqXCtEMrhVZ6JFdVw+ZU4BTyVNWOZ9eB4wT5Ad54+5XsOdgmT/cM+THbbujP9dV99xtf/uPKlavN1tYN6i8WYFTuCV799o9c7HneT3O5jPJcx/jg664QRpDhfV/4JeMmz0P7Lq7nhUIrScp1iZ6LKFocTh2Iok6lFQ3jarj84vMAgR8onnpuCwND2WKN1LJtylNJgiDgrXdcwsIpSe7++L3sPJqmvKoaKxZHWDaGHSNVFicZs3j1HbcgDcn0aZNoaBjP4RPtEKsg5wsCYaENm0QiwYkzvWx4fg+3rVpI4/gqdh7q5ExHFy9u2cKsGdOorx+HFGHFJhGP4ReyPPrwY/T2D9FQX099/TgefOI5vECBEMUiglIqKrlptNIj30eVIN91qKodz+ate5jRWMn1Vyxnw/ZDwvGCwDbNCxaff9nOh377hf3Nzc1GS0vLn9RC+Z+Z17vv/teE5zk/UIEvM5kcN182TyyeVsuHvnwfsmISlinJ5fMoLUactwovIKxghFWPUWZFqWKlXymF53kj2gnh5yCQ0kQaNol4At9zueHSuZw3o5L3f+pXtA1CdU0l0rIRZgwMG8OKIw2LpgkNzJk9E9/30cAFK5ZRU1WLF2gKWuBg4hgJCkaSytp60kGMD311HeMSHtcvbyQej9Pbm+ZHP7kXx3ExDIFlSCwTnn36CQyhiMVsKirKGBgYZGAwHSb8gYrwqaoEq6qi+6FHrl1r/EDhFApUNkznSz9+ABHkeO2Ny0UuX5CBUtpznG+/5e7VNfPnz9dEWKL/kgCbm5vlunXrgmM9rR8LAr1gKD3kT2moMN508/l842d/5HCPZty4OoaG0mgEwbBAoshLFVsyww49NCmqpEWjlCLwA/zAD3dvVBEJd++ImXVdl4bqMpqvmsfnv/MQJ/sVVVUVGHYcw4qBYRQLbflcjmVLFiCkgee5OE6BZDLFovkzkUJjGiZExfNAWDjCJlFRRU4k+PK9zzCuTJAwFUJK7rjtZuKJJGiIJcrY/uLzHDl8GKFcUsk4qVSCnt5+Co6DiCo2pdc2LLiiIAMVmlilw5TDcbFMk4JZx+f/fS1XLJ3K8tn1cmAwqzSiqbuz6/Nr1qxRzS0LxH9JgKtXr5br1q1Tt7/xA3OV738wmx4MPNc13nbbRew/dIRfPdnC1GkzyQwNoABfqRBYpKMdOKqOGF1MtDvV8O6MSlqBCiL4X6R5KtylIsJ2ShTpoUFuuXQyT23YxoZdp6iuqgDDQppWlGeGlRzPK1BdUcbyZQsBcFyXQsEB4PxlC6hOJUjEbGKmSQgGtojH4hhWnKrqWgoiyU+fOED/YJZX3XY9y5efT+AWMGMJWo+0cGDvS0yfMQ3HdagoT5IqK+NY60mUGoFnKD1sXUILVHyqEMvjB0EkzAClBelMhpqaOrYd6uP3jz3LW26/lISNzGRygQr8t975xrsvWrfuzqC5udn4swXY0tIiAO15hS9qdCydyXDJosli6Yw6vvjDB6kYN4nAc/D8oCgkPbzbIk0bFsTw90qHFYoRIUbCDkItVFqHiGs9gufUSuEUHKaOizGl2uTeB7cRSyTQUSdDFXc9GFLiO3muvuJCUqlyQJHLZcnl8qigwIQJ41ixeA4JQ1GetEjFTZIxKyq92SQTSWrqxmPGEly76mJuvvllBF4OaZhkB7s5uv8lmiY3cfU1V3LdDdcRsyWJRIyT7R1IKUbqq0qXFMtLN3GInBvesEHRvEIum6GucQr3/GETeHleeeVCkcnmEULIvJP76urVq+X8+fP1nyXA4cDlltf8w5W+H9ySTqeDZMw03nr7xfz6wY3sP+1QVZEim8uhgUCpYid7VIul1BdG5kSXtmoiTQxUgBf4+EGA47jRewNUEGAIcAt5Lp0/juOn+2nvzRNPxFBIAkUofBWWrTy3QOP4Gi6/eDn9PZ2gPVzHpZB3yKWHSA/0cPlFS6kqi2EJjdBB0T8bUhCzY1iGwbL5M3jd6+5CBSGYTBiKlj07OdXZw8SmSXz1q9/mySfXc/nll5DPF+jo6kEKSRCoMQIbbUJV0f9HLkKNBDWu52NIQZYU37/vIW64ZC4zJ1YYQ+lsoNEX7z7SfceaNWvUubTwLAGuWzdfa62FW8h9JvA90ukML798LmaQ50e/f4GGiZPJ5bJF4Wkd1SUjszG2NXP2c1hTw98JlMb3fAI/oOA4BEGAUkHoU1RA0gxYMncauw52hbMLlg2IkSqHCkArcpk0V19xIRLNwEB/8SYFgc/QYD8nTxynsjLJisWzKeSyoUnzA7QCgYEQmknjUrzhta8inihDBR6GZbBr24u8uGUX02fOZvMLO9i0cSv33buOhx56gvJUGT09fQgpRvn2UfdhFCxjBBUwbLW0UoAgl8tRVTOeZ3Yc58Cho9x5zVIcx8VxHJ3NZVe//e3fsyItFH9SgCtXrjRhjbrpzndfj5SXZLK5oL46Ydx25QLu+d2zZCjHlOBG0d0obRujfcUG6BhBjgpotA5xnn6A7/s4joPruvi+j1KKVMLkU++5lekzpnLppecxaUJtsR83rNlaaVwn1L6LVizmwMED5AsO0oiTy2bJ53KUp5J0dXbR23GKlZedT01lCs91CVwPrRRSaKpjAXfefjPj6ifiOTlMO8HhAy1s3rSF6bNm0z+Q4Xe/eYAlc6fymlfdwoMPPsZXv/EdHM8vBnFK6xHTWGJlSn2/1iXphVajrVXgYSTH8aN1T7FoxngWTKsxBtM5ZRjG/FPp3XeGWrhW/kkBrlq1SgG4bv6Dvu+Ty2W55Yp5DA0M8cDGg9TUjiNfyIGMok4iTaIk0tT6HLtPlfjKkVB7eH7B8/3wq+viOB6e65JO51g0pZIaK8MDv/oF9XaG8xdNJV9wooZqeGOE0GQzaa5ZdTFDA30cP3Yc05Ds2bWN3btb2LzpRXr7h5gxcxZnznQTsw1WXnwegZMnboAtISmyvOyay5g+eyG+m8GKxejpbOOFTc9TU1dPTW0d9923jnGVCd7yptt55wf+jmXnLeTw8VMEWiOGI+iSTaWLZlONFhrDG12VmNYw6i7kHVIVFew62sOWXS3cfvVSUJ7wPV+7heyHV69eba5b16zOKcDm5mZjzZo16tpXvutCBFfmclk1rsI2rrlgJj+9/xmyOokhAgIdlCxMj4T9xeiyZNEloNnh6GzEJwaRAFVRCz3Pw/VcCo6D0gH7Dx/j1JkO8p5P32CGQ8fai+iw4US1kC8wc2oTKxbP5vSpdmqqq0D5vPjidjo6Ozl2oo39LQeJ2wZlqXKy6RyXXricieOrENrDJs9FS+ew/JJVBF4Ww5TkM/1sXv8Mg0M5Zs6cwb0/X0sunaW5+WXMueA8dCZLRaqMyupaYrFYCLQabhRrVWIdRvJdXRKVhxFqFIlH/cPhKN1zXRIV4/nFgxuZMbGWedPGy6FMVgkhFm09eOZ6EDq0lH/CBwZ+/u+FECKbzamrzp9JemCQR7ccC7XPyYWLCIIxIfPZCK4RjSx14CUCDEIhDr/fDwJcL0Rgu16AZRq0tGf46cO7qKxr4N6Ht7O15RSWZYRRqlKgAwyhyQwNMjTQF/q61uNseOYZrrj8Aq6++jJuv/VGzjtvEZuff5HO0yfx3BwDA/04+RyGdmkcV8G1L3s5KvDQykeIgF0vbuLgoePMmz+Xtb95gL0tR6itq2HmrMlo3wcV9hEt00Ya4RxiCLlQxYhbqWC0X0SNskRKjQhbq6Copa7jUJYq5+DJIXbtPcgNl8wnUIHWGu0W3PeUWsoSAWqxbt264Kq73lsfBN5t2WyGhI1x9YVzeOCZ3RRkClMqfN8L85dh1S8JSIpJ7HDVoaiRI35w1A4dLjdFaYPnecUoNNBQ8APseJLn9nXzse+v57Ftp4jF46hhcK4OQCls06C1rZ2HHltPWTLBoSPH2bHrJR743e94xQ2Xc+Vly3j44UfZ13KIfS0HyKQz/Hrt7+np7kYELjfdfCPJVAVOLoMZi3F470s8v3kHc+fPZ+v2XTz61EaqamoJtMbJ5xARnFCgkIYR9hwRRSujSrVu1FQUo4I7pdWYzT7yDAKfWKqGh9ZvZeH0eqbUVxhDmSxB4F99ffM756xZs0YNT3qZYfCyytiwAd/wCncIw6oYyA36F81vMBOm4Mkth6iqGk+hkA0XNoLGDKudAoTWI/gvMYwpKW0CDhdDFULLUABKgZRRLhjgFArkHYeYbUXBAARARVUd5ZXVmEJimBYQQhlMCb7rooVBRXmKpze8wMwpDTieT8GFloMnyOT+SD5fYGgog0CTKk+xdec+nn1+OzFTcNstNzJ33gIGejpJVVTQe6ad9es3Ut80icF0ml/e/wg1dePCUbKow07gowMvjGCja9S6tOY5omWgSmZMR89iDIOHQ4yWHlUzdpwC5RVV7Dt+jK7ubi5dMk387MHtflkyYblu7jXA6vXr10tASYANG0KV9Dz3Lj/wtApcccV509nx0hE6hgJsU0ZzCqWR5pgdVJz6GZtKjNHQUtMaVSQC36PgOOTzTqjlSqG0iDoaBkJaSNNGGiaGlCRtwaTaBNdfvoSEAaZpks4WeHrTDqZPn46vNcmycg4eOk5X9wC+FqRzBcx4ioee2ExHRydLFs3j5puupuNUG6Ydo7erg43PbQIzRlVNNd/92W+IlZVjmDZIE6UhCHwIPJRfIAj80aWzYb8/HG0SpVgllqaIlNNnR+tqlAaGFtIhwTMv7GbZnIkkY0K6rosOgua3v/3t1oYNG4LQhK5eLWGNuuzWt872XefCXC5HXWVczmis5pmtBzET5QSeMwYHOdrvjZ7yGV6gGlMHVcXoS6vRNcMgCCgUHHL5Ao7rFiv5IUrbwDAspGEihUHcMkmZPrfceAXvfPe7ueXGy5EE1NTVsXf/YeKJFMuWLiaVSjFt2lQaGxuYOWMmK1dezmDGZ+++/cya3sS73vFGzrSfCv92boBNzz3LwFCOKZOb+Ml9v2co55FIliFMC2GYUaEe8DyU54RxgFJnVaKG+3+UVGKKUMfSdKLkXpb6wyASdqGQJ56s5PndR0nYkllNtTKbzWlgXms/KwDd3NxsmCvXIzeAwvVuQAgrlyv4F85uNAv5PC8d76YsMQ7Py48glUWEuBuGkUVDkiXgvMi0hPVJwWhMhdIgxQhsTwN+ECbxmVwez03CsB+RBpJoMgmJbVnEhMOlFyxm1bXXo4I8d7zqlfQPDvL7RzZix5P84cFHKY/b+IFX3ADydAe1tbUcaeugsjzJJz56N57nMDg4REN9DQ/8/g+kMw5z58/i9w89w95DbdTW1YEMJ341kkAphJAErovyvbAsGKjQJxcDFlXUJIqto9JZixHzyRjUuECPQoi7rksikeRUd55jbadZOmcSOw53BQhpOk7+5cDzXV3zhblqFWrDBggC7yahA7TyxJKZDew/0s5QHqqT4PlB1MPToCI0M+EcnlAaLXWxF1YqzBLge+QfdbFyI2ToI4ZLS4VCgWw2h+tWRNGpAi3RQkcDmAa28JjeWMXtd9wOWqOcLEiTv3vz62k/082zL+wi0LB06fwIU2rgB2Fo/sym7XT3DvGlz3yMpon1tLQcYNaMKTz26GMcPNzGylWXsfmFnTz81BZq6urQGAhpRmU7TdhfAd93CAI/gg8qlBgBEY9E3qWg47HWacyQzZgKzfCGL/YUjQTb9x7mykvOJ2kL4XkepmHcoLX+uBAikGvWrFHXNd9dg1IXOq5DRdKSTfWV7DzQjmEn8H13xCkrRi0CVbJINdq+M9bejzKzaiQFQYdmLJ8nm83juk6EEFPFixOAJRWmznPnnbeTqqrFd3JI02aorwe/kOXuf3gLkybUMdDXz0UXreC9H/h73vm21/Hm19/G4oXz6B/I8IbXvJIrr7yIHdt3MrGxnj179/HkMy8wf9EiOrp6uec3j5GqqEBIKwQhI4v1zCDQUSPWJfB9fD8YlesVr6e0rKj0qJyZkpQCXfq+ks8ZziEJi/uxRIp9R0+TiptMHFcuc/k8SgULb7zrHdMBLQGyhaHlUspKx/VU07hyYUrJkZO9WLEYvueNgaNzNhxdq1GOmeHKQ2QyS9839vd0lDPl83my2VwxlRi+IIIAy5C42QFuuuFK5i9ZRm6gDykNtFYkK6o43XqcuAmrP/o+YnGbj37iCzz79HP88r5f8fkvfpMPfuIrzJw+hXe8+S727NpDeXkZ3d09/OJXf2RcfT3JhM23fnAfhhUnHksiDTOst0b5ahAEkcDCPM3zffyiFpaWEUcqK2pMN2bYXzKmqT2qGqODUTVl33OxLJuO3hxDmQwzm+qEU3AChLRy2cyFxTwwcNyLERD4gZrWWMPAUIauIQfTCOHipTe91EFzliBLa6DhwkGdU+AjVfnwJhUKBbK5LK7rjJgkFWAYkkJukPMWz+HVr2mmr+MUpmVyuu0oj637KT2d7dQ1NnGwpYWmhlo+86mPkc7m+eJXv8eJUz08teklKior+ecPv4fDhw+RzWQwJHz3h78iky2wYP5M7vnlH+gbyFFVURn6zOGBmmgNKghCuGDg4zp5fC9MI4KSvuaw/2NsMUOdXdhGqVEbeFSHgtLgJkCgyXlwvL2LaRNrUSrQSgX4fnBJUYAqcFcEvodAiSkNlZw800MhCFmOhk3ZWCEML4KzuhAlgmKseRldShsWoB+EGpjLZsnn88VAQAqB8h0qy2K8/11vZLCnC9ct0Nfbwa9+8QuOHzvBPf/+TTraTzJuQhPbtrzA/JlNfOSD7+XgkVbWPvA0A5kcaz7xAZxClp6ePqqqyvnxvb/j4KHjLF82n02bt9FyqJWGceMwpSRmGViGRBJVSKJnWPLzcZwcnuviBwF+UAKZKGkVjSTzanSKQWkZrTQiH12hKb1Xge8hjBgHj5+hobaCuIV0HRcVBMsB5A03fCMWKG+e63vYJmJcdRntnf1oaYWDGpx72FGXTgaV2HIi9ohR/k+N5H1nt5vCXV4o5Mlms+Ry2bAbocMuQSGX4T1veRU1FXHOtJ8E7fOLe35BW3snDVNm4WqTf/385+np6qSmpoZnnnyMyy5YyPve81Z6+/r50PvfQXVFnBde2MqkyRP5w8Pr2bqjhfOWLaCzs5PHntxIKmYjtU9VmUW54WF7aQwVYEkQUbsqCIKQVy2fw3VdPF/hq5GO+wicZEx1hdG5oiq6HHW25dKjBYwO2TIM06ato4+4Jagpj4mC46KVmnlD89+Nk73ipSlaq4mu45CKG6IsYXO6J42UBkHgFYu0Z02rhk2tc+R/JRehzl4gpVWL4SQ2CMhlc+SyGQq5LL7nYgjo6+nllTddySUr5nHo0BHKK1I89OAjHD3WxpXXXk1Nw0TOu+gyklV1fPKTn6ZvYIjyyio2PPU01628gB986/NctGIhTz75DNOnT+Gppzfx+z8+zYxpk6iqTPDQo08zd+Zkvvr5u3nLXddiBQ4f+YdX8dlPvY25kyoxAFOGM/KB7+O5BQr5HL7nRn3LksClmP+dHcSVuhxK/SBn59CjLZjG9wMMw6BnIIvneYyrTArPcwFd62S9WVLizpBCJjzP01WpmAgCRddANuwy+/4YvzXGdhfNqS4xqdH3pV+L2jm28auKF+0U8uSyQ7hOAUNo+vr6WDhnCq++9Ur2vtSCbdts27qdHdt3UVdfz8DgEG95z8e57/5HWHH+CmKJFF/6yjcxYnHseJzNG59jxrQG1q/fwIQJDQwOZvjJvb+hsXE8M6ZP5I8PPUnctvn0B9/MeUtmc+RoK0ppnnhqE9Mm1fP+d96GofORhfEJfB/XccjnMniugx94kfkcCeLOGgYdZobSQfEelF77sPnkrDhiBLGnAh8hBEM5h6FMlnHVKQLfV1JIoWQwRyqlZgkhUEqpqvIEhYLDUMZBSEYt7qyOuxoR3vBiKNG40QIt4gqj16LR5WjnCkEYHDgFCrkMQ4NDpOIm733LKzly8CB+4HPm1EmeevpZMq6msqqa79/zB/qzPg8/9TwPPbmJhYsX4vman/z451RV15DN5vjtb/6A43qUJeKsXfcglRXlLF00m8efepbuvgwVZQkaa+M8/vCTPLNpF1oYPPzkVn7z8/upr7CoiBsErhuWzYIA3/PI5/J4jkPg+yPVGFXq44Zb7qqkIqVG/j0KNzOmc1Pi/0qrPKBxPUXfwBC1lUmIqPw8z58ttdZTh296ZVmcfMEh7wbhQOWY+XCtGZMuRDtNjTaNFKMtPapvOKrBW7L70BrHKVBfW86mrS/R2dXNO1//cvxCmlOnOxlfW8Gzz22m5fAppk6ZzPPb93GorYvq6mqqamp5dP1WjraeYdbsWRw80sqDDz3K1CmTkYZF47gqHn74SdrPdDJ3zix27z3A0dYzlKXKGBgcJJfuAxWghUHODbCTZWgJfd0d5DJDKOUR+H7Ys/R8CgUnnP0LxgiwdAMPt4dUSbmNsZE7o8ytVn+6IT5cGx5M56lMxRFi2CeraVJ5/uQQBaZFeVmcbMHBDcI5ubFz4cOTrmMLsiM//xPmQJ0djY6MQGtc16Wmqpz+wQw79h7hrldczfSmOrbveInp06eyafNWHn5yK7Nnz+RMZw9Pb9pFVWUFQppYdpyKykoefHwj+YLP1GnTWb9pOxuf38aKpfPZumMvW3cdZHz9eHp6utn04m7KylIIpbjx0gVUVVawd99BXE9R8HwcL+DIsTbKkgkuv2gh+VwG3/cjyIdLLlfAKTj4/kg0HeZvIZZnbFI+nA6Mau6WphdqdI7MWS4qTGMUknS2QDJuYUgpImRbkwwCrz5sjSjKYib5gkegxdm2/FxOdkzlZVRir/506lGMttTw0EdA+6nTbN97jEtWLOKGqy5i6/Y91DfUc+jQYe791cNMmz6FceOqeOjpLZSXl2MYBqZlYZoWlhUjnizjj48/S2VVNVOnz+TRZ7bwi988yvrn91I/YQLj66p5evN2YvE4gdLEbIOXr5zH6fbT7Nl3FCkljusRaMX+w6fI5j3Om14Tal8EPs7ncuTzDtmcQ8Hxz0oZGFWc+BMCG/b7jP6dUu42Sqwbw7OQQjCUK2CbEkNoETW1a2WggvIgCOcJTUNQcLyorjli03XpDHlxdryk66DPkQsy2kGPJiEYuRghoOD6PPPCPqoqy3ntHdezd99B4rEElilZe//DGLE4M6ZN4LePPIsWBvF4HGGYxfE0wzBIJJJIM8aDj2+gfnwdDRMaOdLWSao8xYzpTWza9hLCsInFYpimyVAh4MNf/wOn2k4wa2oDeSek9cpk8yya18SJ/bv5l+8+gBI2gfKJ25IyS5DOFMgWPAbSuRE4ydgq1FnByrlThlJSWl0ymz8qmY+KCSDJ5Z3iaHcQVoaqpFK6InxDyHaRd9wIVRW1dEaZPTVSxys2LPVZZpOxprV0sGNUdBbWOb1AkHcD3nD71XSePkNnZy81tVX84Q+P4geC85fNYeOWlzjTPUQqVYYwrGhuQoYCNE0M06QsVUagJU8++wKTmiZQ39DArJmT2b5rHz0DGcqSiYhPNOykdw4UOHzkJNnBIdAh4gAhKGQy7D/QSn8+HAlLZ3JMb6qlvrYKadr0px26B3IRoFf96TxZl0wonSOdGuGsKblHY3uoUSUMwHXciPdbhrASdEKCNoc/UAqBCkYPn+hR1IyjNXBUXbSkRaJH8bGMaamMEa6UkM5kueXqC6itTNJy4AiTJzfy+FMbONZ6iqWLZ3Oms4ddB05SXVUZCW+ER01E8xOGYSClpKysjILjs3X7bmY01dF+8jQnz/RSkSorzuWPWBhI5xwKrkvByaMDj3whS6HgkXcUSktAUShkWLl8Bp0dXVRXVnKorZucp0N4xagZQHUWtFKV1JBL76MuUYJRNdJR/VRVUgAIB2K0ChBCi3AAiKQM5/qHe3cjiC8YE/KWqHoxsEEVv6OUGIfRzEalJDrFYEiFjBC5bJ6FMxpZMW8SL27dTVNTI4eOHmfHzj0smD8TrTwe3/gSFeXlGKaFYRhFtkJKqEGkEJiGiWFIystS5PIOjz+9kRMnO6iprCBuW8QsE9OQIZGBAKUle1r7WD6nnovnjmMok+WC2eOZOr6S5w91Iw2Drt5+XnbZHKY1lHPoaBsKwXN7TmDbdhGVTilId5TWjbAFjxUQJaRCpV/PIiWCYolOCBEGNcOFAaUtMwSqEA2XBKM/WEc8DnqYzUGPIpIb9WfEyDuEjnqH+k/MAEdYyiBQpJI2N106j5179hOPxxjKZNi8+UVmz5zK1Enj+eUfn8e0bRJxG2laGIYZwfjUaAIgw0AgEdoIl5OIo1RAdXki1FgjJNELlI4GTDR2Is6+tkFyBR/HDSiLWwSB5qmX2jnWmSWfL3DDJbN5/cuWs37DVqZMbuS53cc53pmhurpyxI1EIGdKCtrnZkfU5+QvLUU1nPXWouKqsLkQRMNAhNgiU0QrGJ7TswyQJSouRjNrRoIURSb40tdHcRnokubkqI59RHssBXnH4/ZrF9Lf00su5zB91gR27dpHXXUFC+fN4MlNe+gZyGHFYmQLPsLQgIMoCg6k1BiAIcEUYElBzJCkYgaViRiWKXA8RbrgkfcUfkQD4kY9PXTAjsM5ACxDsv1wJ8IwaBpXwS2rzueSeRN49tltVFdV0J0u8LuNh0iVlaECjTBKA7PRadWIAMaSzeqzCWdLG7u61P2U0PApjWWGMxieF0RNX+WaWmuXKFl0HI9kzI5mudVo5NToP1tst4yAz8QYiMDIj0K4wDCzj8Y0DNKZHJcsmMiEMpM9R7o4b8lc2k93cPpMB7Nnz6TtVC97D5+mqb6KyxdOwJAmyWQCO4oiTcvEskxM08S2DGwzfMZsi0Q8QUUqSVV5HNOAXM6hbyBDOutQ8EIi2YLr4bpuxAbs4bhhWpCM2YyvTTGpvorB3j6efGYHTY01BFLynfu3oWTI4qvFiJMf7dPGRJVjmBLHwilGaZ8eURQ91nRpRTIRwwsCvMDXWhoi0ORNHfjpyIZrxwtEbWUSQ5SkDaLkbw6TBA6TxI1BDeoxFI+iiKERCDEyBpbJFZg8PsmNK6bTcqSNipTN3t37ON7exbj6epomNfHrB54lHrd53XVLqDEchrJ5EnFBzNbE4gLbllh2yC1jW5JY3CIRj5EoSxBPJIklQhpIaRoEXoL6Wpt8LkshX8DJuziuH8ItvKA4mxH4Ct/zSGeG2PZiG0orZk8fz8H2Pu596jAuFmUJG41EFp3KCF3z8DVqUer79dk2kdE5X2nDnGIMItBFNxW6jIqyBK7r4/sK0waUzplKq5yIFpLJu8RtE1NqPDU6KBkWHERap0ppO0WIXdEiIn4rcX46pMEaNp2eH1Cdsnnny1cQIyAVM8g6Gs/1aGqoYXzTJB7bsAPX9/mH5itYOLmGI8eOIw2TXMEhXyhg5kJGJtsKaa9sy8CyTWw7+rltkkzYlCVtTDPkbnEcl1zepZD3cBwfx/Fw3QAv0CP4lmAkr6urTdLRl+aeJ/ax4/gQ8USCpG2hRci0oRnBw5ZkyiUxwWht0+dwbqOi9VHpF6M1InIZqWScTN4lCBR2eITQoCm0Pj3cGhrMFIjFbOK2gVMYAdeMaNXIrhElFrNUiGhRHD4ZFcFEPlMFARMq4zy7ZR+D6Ry2baOlLEZb65/fw7GTPTSNr+TgsVPs2neYmG1EM/Q6ShlChnnbNkPTaYXH5timgWmEQkzGbcridug3FDhegOuFnXXH88kX3BDGGHXXPS8asAkUfYNZDrf30tZdQEmb8lQZhmGANIrcpqPoKRmrbYzK8UYTzuqziUvPEX0Om7Bh7TSlIFWWoKOrF19pLYQQWohe0zDlcRVINEoPpHPYlklFWYy+nDM6FB7LfzBGPiN81aG/G9lAJULVCkPCzsNneDabK+Y5Rc5QJPG4RUUqSe9Qgd8+u7dkmGWEFE9GnDOGFNHTwDJNYhERnW1KYoYRlZ1CtJyvFF4QPt1A4akwkHF9P2JXUkVWJRCYpkWqvAJpGCG7xrDwhtF3Y9KkUu81Som0PnekqRnze+cgxhx+q1LYlkEqEaN/KIce6S6cNAWynfBUL9EzkMbzA6rKkwQdOQwZJryCsxRpFH+ILhViyT9KIeM6Mq9KgR1LUG1aUSF4eLeFybhhmiAEtgl2PDlSJyxmL8OEeSM82aL0NDIBjhC4SiDckUWFWFWJkqJIeWmaFlJrbMWoJJzSsyiEEQZsspRMffQxBaOjzjG57yhhjg7TR32GPpcIo3RLKcrLbGK2QVdfpohaC7Q+bgqh92sVYEgpB9J5svkCdVVlBH4HZswaxak5Ikld1MJSxr9hQYhRueJIOjLMLyykGRLejSoliSJ7kxAln61L92nE31kSIKFDdgoZDB85ULKRonmM0WG6Hm29hkkrtSxiV4e5MEXxCANR4s5KI21RpHgeTdN8jqNjSlKfkULIMPCrpJKl9SgtEFLi+z61VZUYAnoGs0ghRAh4UodNU6tWRwVZKUVZLu/p3oGMqK8pJxwtsYqMtCPaVQxFi2cthAIKUdrmMI2WGAGnEsKbwgsTEtMM36OH84zobwwfhRNElQxxziMDRm/VEf5sEX1MGL2NrIGi+R4pWY1wS8posmgUvUlESGsYsqhRqlh8Dq2AaRqIIr2KKpLLDhM3RFYNEdFGj9Kr4kiBIohGyYcFOYplWGuEYeD7PhPHVRIoxWDWRUqkVmhp2AfMitjFJ7LOM6eklLP9QOv2rgExb3ojMUsW6TOKByqKMSofCWnYhxmmgSklyUScIAhwI/Cr7/vFaTbLtrBME8s0i8cLoENKyFy+gOsHxGOxYq4phQ7JDrwApBkxWIRbRxohcs42w8hQSInjBUWKy5hpYNsWvufh+BE7RMTlKSWYhoFphJso7wRYthWtNQyUDKmxpERpha8EfuCHlkNK8vk8ZckEE8bXErNMBtNpunoHCJSgLJkoRpWWZWCaBjIi/wuL5j6+74VTWV7ULoqCOEoLJtHuM4Ri2sQauvuzDGUdbZoxIaTsqbXKD5sbNqzxZy27vEUIORsh9enuQS5aPIPaiiRnBpyiho0NVkpzHRnt1vJknG9/7XNMapyA67p88BNfYM++AxiGga/CnRtPxPi3L62hcUJ9SLoaaYjrOJw6fZoNm7bw4OMbyOQKTJ/cwDe+uJqyZJznnt/G6s9/C9sycV0Pw5D4vsuiubP44r98nHjM5oGHn+Ar37mXZFLSOL6Of/vKGiorUvT1D/CeD3+Gzs4eovOy8D2XmdMm8Y0vfQpDCL76nR/z8JObSCYSYU6oAj63+oOct3gBe/Yd4IOf/DK2HcMPAoTQvP1Nd3HDNSuZ1DSRWMwinc6wt+UgP73vt7y44yXi8RgfvfsdXHz+snCUoIR+zPc8DMNg7f0P8J0f30fMNvECd4yWjvByl8UMJo6vYmfLCQpeoFNxSximdWTDhl/2mIR8ZNu05hWGYeqOvgwCmDaxlrbuNmKWEQ52jPGDxXonAtOycAoOd9xyA5dceH5xGXfd8Qq272nBsixQQaRxkpkzptEwftxZTnv+/Llce81VvPzGa/n4577OyY5OBjM55s2dw50TJnLPrx/g6LFWDCOsbRYyDs2338ycObMAeG7rXkw7RiaT5fa3XMe8ubMBaGxs5LorL+eH9/yaRNzGDxQgSSaTzJo5A4B/+cQ/caqjl/2HjhGPx8jlC8yaOZMpU6YwkCkgTQuhA2KWyTe/+EmuXHnZqLVXVlbR1NTEddes4otf+y7f/ela5s6eWfz8cz3q6+vx/CDkSmXsvItGConr+UyqT1IWtznW3o1GKMMwpRBie3HA0zTkZk8pYRiG7Bss0N0/yOzJdWzYeRwhzFEVmWJGGAUQw4y7yWSC17zqjuK4mGEYvOy6VXzzez/j9JmOyOeF0Wgul0cpxf5DR/nJrx4gGbMpS9hcfskKLrlgORdesJxvfOGTvPLv3scP7vk1FyxfimWZ3PGKG/n0F/+NivIE+YLH1CmTuOmGa1FK8cyzm9m8dTflqSQVqRruuO3maHTbxzRM7rrjZn79+4dxHacYXYbwndA3VldV8c0vfoI3vuvD9PQOYJkmjhMeA+QUChhSkM8W+OKnP1IU3tbtu1j3h0c53dHF9CkTeeOrb2fG9GmkswUCDdnoOtvaT/P9e+7HMK0QW+q5uIU8e/bsI27b+P7oQGs4L5eWgVdwmN40mWwuT3vXEEZItIphyc1FAcYr5A6vV/Sallmby7r64PEz4vyFM6hM2OS8koReiFERqBAaaUjyuRxXr7qExQvnAfDN7/yAO++4lcaGel5x83V86evfo7qqHM/XRcZeKSXtHT385FcPkIqZBIHPN793D5/40N/zjje9lgVzZ/HyG67ml+t+z/6DR5g/ZyaveNm1/OBna8lks+QLBW69+XqqqsKuwE9+8TuENBgYTPP65hupHz+OdCbDv//gZ3zgve9k+pRJXHnZRdz/wGOUlyVwtBdNSYlwhA2Y1NTIl9Z8kLe+7xMEIYqheJhkLp9nyaJ53HbLy9Ba88TTz/HW938C3/exTYNHn3iGp57ZQMOEJtZv3kFVRRmu5yOlpKt3gG98/+ck4zF8z8V1CqADKsvLkVKGjeRzBG1IiSU1c6bW03qqi97BnDatuKGV9lJmxQthVNHcbGx/8slBw5DPS2mitFYHT3SQsA2mNVbj+iGLEGMY+Ydrd1IIPM/hlbe+HIDTZzr55o9+zYu79gFwx603MX5cHZ4XRDmNJjq1FIWkMmFRnjCpLIuTTMT4t+/+lFMd3Witufyi5WRyBe5b93uEEIwfV8ulF57HYDpLVWU5t9x0A6DZvnMPG17YSTxmY0jNna8M17J9116+/eNfs3d/eOTtnbfdhGEYxXRGI0KWRQ09fX1oYMWyxXz8H/+edHqwWFAOdBhEXXj+cqQIy4Hf+9laJJqa8iS2KaitruDkqU6e2/widVWpUEiRRBob6vnsR9/N6g/+PWs++g98+dMf4m1vuDP0x6Xg32hNWgPSwA809dVlNNVX0XL0DAVfKxlCSfa8+Ny6E4CQK7u6ou6MeAghMA2pT3Wl6RkYYumciaCCKLwfOz4ddvDz+Tzz587msisuR2v44b2/obO7m5/c80sGcx7TJk3gFTddSzZXwDCMKPIKo9JCITwoo5DPh9RdWpPPFzh+og0hBBXl5VRVlPPQY89wtO0MGrj1lpvIZjNccemFTJ8xFT+AH9x7P47jMDg4wKrLLmDFkoX4geKeXz9IJp/jR/f8El/D+csXc8HyJWRyeQwZDm3mHA9DwHd+eC9PbNgcUq684gbe8Oo76O4dACBfCMfdqqoqAOgdGKKzsxNTQjaXxSkUyGWzSDRliXg4YaXDjeprqKmp4/1//ybe87bX8t63v553vfV1vPquO8jn3TANGpXYiwifFAZrC2c2ogLNkVN9SCm1lAbSlI8K0CtXrjTMDRs2qNCbyYe10nnLtBLZnKNbjp4SFy2ZQ015nIyjIpxotEeiqophhBX+2257BaYV51h7N6fPdHLdlZchlce+A0eYP28mt95yM7/+7cP4gUJKGMq5DLng+KpkgIbwVJfAQ1pxnACGMnl04HOmo4uf3fcbPviB9zB37lyuuOQCrr76anwFu3e38MQzYfQ4NDjAbbfcRM4NaG07TeB7XLfqUpx8nmMnO2lqHM+r7riVjS9uR0fkev0ZBx+TdAHe+4//zB9+83MaGhp55zveQSaToT/r4/oBGkVv7wBZN0wpbNvEcQrYtkXgh8flFVwXpTySqRQq8BnKOAzmFSdPtPL0s5vCIgWamGVy+PBhYpY5Msxa2qGIzKcpNEtmTeJYWyddgwUsyzSElNowYn8E2DB+vA478qtXy5Y1a9pmLrn0WWma1yGk2nvkjLFyxRyWzJnIM9uOEbMNgiif0yJMHVzXZdKkiVyx8kraT3cTi8f41Kc+UdxFhUKe9tO9NDQ2ccmFy3nkyfXUVVeQzjoMpB1c18NxCqAMPF+RSad51Z23U149jtPdaV7cuoNcNkdZMsEfH3qEO+64jfJkkg/e/Q8ky1Kk0w73/+ERBtNpLNNi/ryZLFy0iNZTPVRU1/K1r3w+Sq41+UKettN9LFm6lHmzZ/HSvn34vk//UA7XlyBNunv6edd7P8i3/+0b2FbIATOQzuF6PqZpsm3HLtq7BjGE5pabb+Izn/9SCHVAk8mkmdjYSCye4HjbKRLxOAPpLOmsw75Dx/nHj6zBjsUjNxRgSkglE2E1qhRrpHUEcfSZUl9BQ205G7bsxfG0SpZZUkqjZXz8/O37eViwbl0Q0oysXy83gBKC+6RhXm9bFqd6cxxr6+DChZPZuPNYlA+O1DgNKRkcGuKNr381lh0nm01z5PABcnl3hOhcKyZPmYwCrr/uah57cj1KKbJ5l77+QVKpJOctW0rMMkkm4ixffh6XrVyF5/kcPnyI+3/7e2wzpGk+2dbOU08+zc033UgyEceQkiNHjvDI409RlogzODDIrbfcjOcrculBDh7Yjx9oRFRNCXyPyVOnkSqv5PrrrmHL1m0RyVwBjaRQyJNMJmhpOciHPvJxPve5z5DLZLFtm3y+gG3ZvPDCi2x47lmuXLmSK69cRSwe58GHHiKTztA4oYE3v/nvqKys4rOf/xKbNj2P6/n09PURSyS45upVIexD6+IpM5nBAQ4cOjxC0RKV0gzLIJfOcsGi+fT2D7G/tQfDEMqQpjQMY+2GDWv8lStXmhs2bPDNkGYkpKyw3OBBxzR6TcuqzWZd/cJLreLVN05gZlMN+1t7sIwoJxQhi+6EhvFcsfIqMtkcL+3ew93/9FEs20YjsCyLfCbNG9/4Wt74d29m+oyZrFi+lJ27dmEYJkOZLOPrJ/CZz3wGISBm29i2hVI+J08c518++3n6+nqJx+P4notpGjzwwB+5cuVKsnmH6qoEDz3yOKdOnSGRSDBn9gwuufhiHMflqWee5TOf/zKp8go0YFkm6f4e3n/3e7njzldz4YUXMGP6NAqOG/KOKhBKkctmqK2p4dn1z/KVL3+Fd//DexnM5HB9ReC5SGnwr1/8EnU1Ncyft4BVK1dy0UUXks+7pFIpDNMgETOZPXMGz6x/FiFCNHV5RSX//M8fDWu4ETCpqqKclpde4v3v/0CIBoyqMEIIPC+gusxk4fR6Nm45wEDO1fF43EAIz4qZ90UyU6NIz1euXGlu27YpW980barSnO97btA/mJGzGitoaqxnW0srlmWjVBAm0YU8q664jIWLFjPY38vP7vkFHV1dpMpC7TANgWUanGo7wYL5c7EtE1PC1i3bWHn5pUitGBrsZ3Cgn8GBAbq7Ojhy+ACPP/4YX/3qN2k/dZpkMoHyfUBjWSY9XZ1MmTSBmuoq2k+28eOf3ovreLiFHK+46TrmzJ5JV8cZfvLTe8gXCpQl7LC1ZBnEYzE6Tp1k4YJ5lMVjpAcHOHL4MBdeeCGuk2friy9w+OAhDClIJGLs3bWDmGUwadIkTra1snHjRqQQZLNZnn78cfzAwzLDFpPWmp6ebvbu3cM3vv4tHnjoEWK2xYK5c6itqSYzMEAmPUh2aJBcepDc0CBuPsuhgwfYtOn5kFQ9QrNZlkU2m+X6i+fSWJ3kj8/tJeuqwI7FDSsWe+zwjg3fYvVqSSTAktQj5IuZd/6VC/K53C4nnzUK+YK4ZF4dr7l5Jd+5fzMHWrsxDSPCc4btHx3RbDiuj21Z0UnTYYJfhI0LiWHZmFKGEDlksaitgvB82pCdN4/neZSlyjCjIu5wqU7IEAoYqACEGZ1qLcMWlAFlyURkGRxyeQdpGCGVZLQW05ARzYnAsm0sKcNoUYTYTxUNsCitQiYoU+J5LnYsHjZ8g3DeUUa5cD6fo7y8gpraWiw7xuDAAD09XfiBJlmWRAUqvA+mHR7FExXKxUiyEI6tKV0kBAoP1zJJmAEf+7vr2bLzIL/bfAjTtFQsUSZj8fiNR/dsfJSVK002bPDHHDuwQcNq2XP6p101DZPO01rM0yoI+tNZObuxgqaJE9i69ziWbRfhh4HnEQThDKFpyOKomNCa9FAW05CYhhGBhQM812NgKIshAgQ+fQNDqMDHFBrDENGxA0E4wuX5xGMmUmjy+TxeBEByXR+tFZYpkWgMCZ7nMTgwQDqdwfei0pTywzHpwCeXzZIrOPi+xjLCcxsGBtI4rotTCNMYx3GxTYFtCTzPI5fN4XkBjuNhGgIRQdylCGGJQgvyBYe+vgGy6QGcQg7HC7BMExOFFGEUncnmsQyK5zMVn743GsikwbJtcrkcN14yl8bqFA9s3MtgIQhidkyalr37/PlNH2lpaYHWVnXucyOax0taWnT9xMltSsu36MAjk3eE8h0uXzKD070ZTvekMWWoOcPn/Q1Xzoc75tUpm9fecgF9vYMMZZwwEEGRsOCV1y+jkM2gA5fm65cQNyW9/YO4hRyTx6e466YVvOKq+dRUxGg92UMqbnLr1cu4YsUcLlw4mTnTa8ils/QN5kklDHLZDLMnVvGGV17KzVctIBWXHD/RgWEa6MCjImHxmpsv4NYrFzBvxjjSA0MsnNXE9VctZdHMBlYsmMal583igkWTGBpM09XTz+ymGl5966XcdNUCypMGx1q70QiSFmSzGWY01vDa2y7h5avmUVNu0dk1QGVZjObrlhC3oKt3AN8rcMNl87li2RT2H+tERZWrYm94DG5UiPCcqXEVNq+6bjkv7DzElkOd2KaprVhS2nHrfRuffnQvzc0GJedIGGPYzjU0Gz0dj7XVjm+6IIDZWgVB90BGTmsoZ/Gc6Tz/0vFwJmB4RKykARKexBIwtbGGX/zy80ytLed3D22kPBWjt7eXf3rHrXzmKx9k5+atdHX3cf+vPofpOvzxiee5+aoV3Pe9D3H9qiXMmj6JO193HfMm1LLpxQP8+F8/wHXXX8yyRVO45RWX8cpXXMr+lmMcPNpO840Xc8+PPsmqyxYza1Yjd77xeuY21fHMc3uoSCX42Tc/zF23raKpoYKXv3IlSR1QkSrnXe9r5rqLF3LNjZdx/sJJXHLxPJ5+ejuzZ0zl5/es4arLFzNrRiPNb7yeeU21bNi0h2w+zzWXLGbtzz7F1SsXMXNqPc2vu56Z4yrZuvMQ9937KWzf474/PMv73vQyvvmVd7B5406e3XkC2zLC3qguwYKWNPBtyyaXz3LXteeRtAS/3bCXnKcDy7KlYdq7W+dPupuWZkHLd0YRvppn18jDU7OsmPlJXwU3BKYp8k7A09sO85bbJrBqxSwe2dxCMhbD871REIrh0pptSTKHWrju8llcd9lcfvfkTs5fOIV3v/ZadNcpLCmwTYkaGGRocIj6miT/+pFXcerYYd72sZ/Q3jnEygvnhfVEX5FJD/Dc89v4zNd+Rl1dFT/73sd5+51XcPT4Kb685q28tGs3H1zzI053DnLDqgV8/avvZuuL+2ht62Dxkkb++WPfYt2DGxnXUI8wYqTTeb59z6O87dXXcPc7Xs6b3vOvHD/ZTW1livu/9WEO7XmJuz/xfbr70rz86qV87rNvY9fOg/zo18/w9Y+9hqP7W/j7j36X3v48Ky9aMNLI7euls7ObNzevYvWHX8XnPvMjvvKz9VRWVuAHQQk0bPTDNE3yjsu8KXUsntHA/U9spXPQIWabGGZMWKb1SdatC+DPID0PEQvNxoEdG7ebUtxrWHFpmoZ/+NQgW3Yd4LoLZtE0rgovCCKynZKps+HTV5Si51Qrp1t28Z5XLiNuSd5z1+Vke9roPLQP18ljGJJc3xn6eruZ2VRLhZXna9//I/uPdyMMk0c27GPdQ1tRQtHffYb+vl7ae7N09GTJnDrNYF8fy+ZOwHZ7+Oo313LgWDcIyS9+9wJPrXuMVedN4tiJdo5t2cq777qcL/7THVy0cBK9/UPkHZdMwSOTyZDt7cZxfU71pJk2uY6408PX/m0dLcc60cLg3t+/wFO/fZpFU6o5f94Eysjw7R88wOG2XhSCB57Yzv0PvYiU0HH8EEtm1PLZd9/IQ797ki//5CnG11aGjPbF8GXs8ThhYd+WAc3XLOPgsdNsP3QG0xCBYdqGYcqnj+/b9Eeamw1YF/yZJ7esi6ArzscNKQakYUrHF3rD7hP09XTSfO0yVBAVuccsKtDhOFZPVxff+fkzFLIZvvL+65lYafCVHzzI8eOnGBzK4roB7W2nKOTz5Asuh19qIZ9zCJSmUHBR0VmsQRBw4vgJpo+P8+8fuZ2vf/AVdHd1cc/vnyebLXBk155wetYLsZ6mbdPZMUBH+xkOn+zldR/8Aff8fhMxQ/D2W87jo29aRRDNJWYyWdpOnIxql4r+gUEO7dmHU3DxAkUmW8BXmp6uPs60nyEIPE4cOUo+X8APFPl8gUBrkGFD+vixVmoTiuNHjzEuIbnivFlkcg4ySjVGDmseediWSTqb4aZL5lIWs3l8ywFyntZmCPAK4tL6x+g4Af1fOfxK09xs9D399GBdfWMWad2E8oP+dEHms2kumDsZJQwOnOgkHo+Ftn0YwKQUMUOzZNo4Nu5pZffhbm69ZCa/eWovz+5uZ8XsBp7bfYLewRwXzG3kUFsXz+05yYJpdTSUmxzuyJIveFy+ZBKzmqo41ZVmxcw6Ort6eXbncRoqLHa0tPH7jQfIOwFTxqWoS0oOn0lTcH2uWTGdyxc08dv1+2jvyTJpQhVPvnCQBza0YJom0+uSPLunnaGcz4wJVVTGJZv2tDGQyZMteMxtTFGTkBw6M0TBcbl2xQwumlnP0zuO8+LBThZOraI6AYfPpMkVXFYunUxDdRnd/VnOm17HjoMn+ZcfP8fMCWUsnVbPtsNdDGRdTFMWi9UiOirdMgwKrse8STW8YuViHtu0mx2Hu7AsU5l2wrAs+fXjB7bcE5rOFvVfO72spQWam43+DU9uqa2feKXSTNMqCDr6sjKGw8oVc2nrGqR3MItlDnftw1GqpCW4eF4TR0/3sX53O24ADz5/FNs0WDGrnq372+nPOKxcPInDJ3vY/NJJOocclkyv5apFE1i1eCIXz6ojm3c50N7PZfMbOXSyl+8+uAcvgIumV+P6gm2HOhh0ws1yydx6rlw6icWTa3mhpZ21zx6kqTbF665ZxOVLJ3PhgomMK4/z4AtH2ds2gEYzraGChqoEW1pOM5jzGErn6MsUWDFzPJfMa2DloiYWTqph876TPLDlGOm8R3tPlkVTqrh8wURWLp7E8mm15PIeB9r7WD6rgX2t/Ty29RitnYMsnVrDzPpKdp/oxQ0UImJ4hHDEQAtBmQ3vvGMlh4+d5NEXDhIglGFa0rKtoxVWxV3d3W/y4Tv6Lz0AUgJq2tzFs31l7HQK+ZjnurIyjnjVVfMZP2ESX//1s+QLfkQOFyAFxAzFwqk1tHYO0ZcuECgwTYO4KZjVVM3RU/04ns+CaeM505uhuz+HHwTUVSWY01hJWdygrTvL0c4MhhTMaKgkk3c5M1hAIJjTWIHjBpzozhAEPjUVSeY21RAzNcc6hjjWkcY0TYQOqCmPM7W+HMuAk91ZTvQ42KaJ0ppxlXHqa5IcPjlAwVMYUlFwHCbWlTNnYhVSK072ZDjSmUEIiW1K8gWH+uo485qqsQ1Ba9cQR84MYZsmc6fU0TPk0NGXwfMDpoxPMaEqyYHTWfpyPoYh0YS1Xds0yOWyvKv5cirjJj/74wu09eV13LYCO15m2pZ5VevB7c+E2ne27/vzT/BsbjZYty6YOve8t/kB33fyGd91HXP6+AR3XLWEdBDnh7/fhDSsKEwO+4Y5xyVmGRhSRjlQCMjNOj4xS2IIyDkBpiGi9wk838cNQhDu8M+1hmzBQ0pJzDZAa/JuuGHKYlaYyPs+rh9ycBtSErfMcPw0gsr7vipWj+Ixu4jy9jwfL1DEbTM6KUZhmiKcWIpoj6UMjzXX0ayIKUN0muOFHX3TkMQsq3htpiGxzZBJseCGnx+zQhReOKwisW2T9NAQd167lMXT6ln7+BZ2tw4Ss0zfjqdM05Kfbz+082P/mfD+vEOQW1o0K1eaA9tf2FYzbsIcpLEE5fs9QwU5ODTEshn1TJ08gZ0H2rAtKzr7L+x5acJziSoTNlJKMo5P3DIjrEIIg4/FYvhK43kK07RBK+KxWJQrGTiej2VZRWQbwsAQ4YFV2VwePzrSzbRCPm3bihFo8LwAwzCjadkQjGSaJo47fNKKjpgJw8DLVwrDsPADsO1YBCuUEfYz/LuB0iEJBGBFxAohoNUk73iYUkQ4HI00QqHFrHAmX0dg4ZhlMDiU5vqLZnPpgik8vH47W470YltGYFpx07Ss9acO73xjJLy/yhm60ftWizlznigrUHghXyjMD9xC4Hqecf6sWm69cgUt7YPc9+i2sHvghzSJeddjyaQqZjVU0XJmCFLjUEqzcO4MDh9rpbIiRTqbZ1JjAz093UjTYmgow8TGCRxvPcnBw8e47KLz6O1Pky+4TGwcT21Viu7uHgwzRML1DwxSVpYkm81RVVVOdXUtpiHp7u6hoqKcbDZHbU0VQ0Nptu16iaWL5nGirZ18wefyyy7iyNFWaqvLSaczVFeFsxCOG5bhevuHkIbB9CkTeXHHSxhCsGj+HNKZLIHvRvP9eepqqnC8cMbCKTg0TWwkk82zY9fOqMsQBni2KRlMZ7hiyVRuu2IxT23axeO7T6EQyjQtYccSXaYllrcf3n06+qX/VIB/9jHksEr09v7cqWpoeMaQ1msDpZICrc705UTg5rh0yQwqK1Ps3H+CWMzGDwKStsGsxipcDF7c38qKZUuorKyiojyJaQji8QQHDx8hZhkkEnGyuTzTJzfSML6Gnr5+bNvmvEVzqKgsp7yyBs91SA/0U15ejuPkmT97GtWVFdTW1FBXW0VdbTU9fQNkczlmz5jCYDrDhPpa6qrLmTZtOvsPHuHqKy6iqqqKgcFBFs6biQo8JjfWY9km1VWVoAMa6seTzWSZNm0aSmmmT53MyVOnSCVTzJgykfpxVUycUM/+/fupLC8jn88yqbGexobxNExooLqqEhV4HDveWpzdiFmCgcE0Fy2YzB1XLmHjlpd4Ync7nhbalIa2Y3EMye2nju7Z/R9FnX+pBo7yhzMXXnit67kP57IZ4XuulATiikUTufaSpWw71MHaJ3Zg2zbVSYvG6ji9eWjr6KOuphpfC6qrynEdBztmI5D09vXjOgUmT5lMZ1c3phFC+izLIpsrkErGqKmt5XRHV5h7qoCJk5pobz+FChSWbYeFgVyB8vJyXNcl8BwmTGggk83R29tLRUUF+XyBcbXVaCQDg4Mh80PEB16ejBFPJMgXCsTjCXr7+kkmk+TzBSY0jCeXyzM0lA6BxU4O0zCora3lTEcHEyZMoLu7J5pdF1RXV5GIx2k/3VFEZw8OZbh08VRuv2IBm7a8xMPbW8kHEtuQfixZZtqW8c6Th3d/D1aasMHnzzeN/8VH1MqYNm/F61zPv7eQHQo835OGUOLyBY3ceNlS9rYNcO/DL2KaVnEg37bMInm67/sgwvMRRFRKCsFDDpZth7Pv0WEbIpop9HwfO3pNaY3jusTsWDFJ1tHcvQpUREGiKTguhgznCAMVoghczwtzMMscNSE0fETq8DyFbZlhgV7K6AjycJwtXHOYLnkR1MLzvHBtEew7UAFoSCYTmIZgMJ3lhovmcONFs3nuhd08sr2NrCewDOnFk+WWZcnV7Uf2fLq0TfS3E2CJECfPWvYeXwXfKuQyQRD40pSIS+aO57qLF3OkK8fPH34RLSSmYeL5IW1/2HUePSc33AuTUowpkJdMPBV/RxQ71yOjaaNH34anoUQ01yBK5jiGN4bWJVNVxcGmEUIGXeye62iTqFHzYaLkdVHK2C/CzoJpSALfI5vLc9d1Szl/VgPPbnmJp/Z2kvMElsS3EynTMo1vtB/d8/7/qub9BT6w5NHaqli50hzc8cIL1eMn9Bum/TIVBDpQmpPdGdE/0M/S6XUsXzSbw22dDKZzxGyreNpmKa70HGN155hY1WPoOkbXXse+dm6Kjz85C8uYoblzzPnpc87+lTJKlEgvOtm7AAS89RUXMLuhgsc27mR9SzeFQGrTEEEsWW5atvH19iN77g593sPqLxHFXybAUiFuf/H5cfWTu6Rp3hwEgdBaq1O9OdHT38+0cUlWXbCAvqEsJzt6sS0rOrxRj75ozp70PRunLP6EwRB/4v3/kdERf4YpGv2JpSPl+pzSDqsrlgEDQxmmNVbz7jsuwdYeD2/cw/OHB/C1oU1DKjtRZpqW+flTR/Z8KJRBi/qTu+pvJsASIfZv27ylenzTQWmYt2itTSnwOwfy8kx3H0npctmyWaTKkhxt68D1g+IBV3rMrRNitEjOMW1cOi95jpnyUm1gzC/9CYGN4i7S5xSxGMvuUmIphpvYdgTByOYL3HjJXF5/wzLaWk/x4KYWdp/MIg1TWaYhY4mkNA3jw2eO7vl0SbSp/1IRCP4aj8gnTp237ArfU7/yPHeC5+R91/PMirhg2bRqLlw8C1fEeWhTCwdOdJFIJKLpUzVq9cO+aCzn2lgzp/+bSxbnMJ2ipFMuzjHuPHYtCDAj7M9QJk9TQxWvv3E5EypsNm7bz+b9Zzgz6GNbhm+almnGYnlD6recOdbyy7/U5/11NbBUE1lpDvS8cLx6XMP9IFYIaU7VSqmcE+i27qzo7u2nLmVw1fnzqK+r4nRXL4OZfGRW5QiRAX9i65+L7IhzjX+fSzVHm2ox1kSWzLGL4oi4/g986TC5AuHIgISXXTafN73sPNL9/Tz47G42H+ymN6d0LOwsmGbMPogWt3ee2PfIX0t4fz0NHEkUh2t3VuO0Bf/qB+ofPM8l8DzfD3yzOmmwaEo1ly6dRaqyko27T7Bx9zHSeZ9YhFoePnrt7JWJPyHA//hxlqsSo01kaTAiRuKQkb82JtAyohQlmw8pv1bMm8gNF80mJjUv7jrMlsOddA75SGkEpmkaViyBaRr3xtXQe1tbWwf+msL7Gwiw2MHQgG6YNv8OFehvBUo1BJ4T+H4gJIGcWB3j/Nn1LJ4zFc+I8dyuY2xvaSOd97HtWBj+K13CS3N2sPOnL0SfddOBc/rZYZOoSrhvzmVKRUSyqrUily8gpWDJ7ImsOm86NQmDvYdOsuVAO629Dp6S2jZlYFgxU5pm3pDyn7pb932nxOIFf82b/bcQYPS5zRLWBdWNMybFrNhXNPpOz3MJfN/3fd+Im0JMH59g+awJzJs5GQeTLS2tbNl7gp7BcCLWMq1o1jHEc54tCD3KJ5WyY4w1e2LU//QoAZamFrJEiEYUerpe2PFPxS2WzWnkyhUzqUla7DvUxgst7RztzJBxNZZhBqZhGGZYYNhM4L6n5/SRnZHg/lvByv+0AMeaVOqnLngVWn02CNSMwHcJgsD3/cAojwsxpTbB0pmNzJ81GWnZ7G/tYtv+No6295It+JimhW2ZEQo6OsHgnPwq+j+/2HOZ5qgAIMUI2bvr+RQcD9M0mNRQzfI5jZw3q56KuOTQsTO82NLO4c40QwWNEDIwDUMapikMKQcx5Gd72/Z/DfD/2ibzf1iARZMqgKCyckqVXZH8gNb6/VqrcuV7+IEfBCqQCRMxoTLGvEm1zJs+gbraGoacgEMne2g53sHJzgEyOQetRciGYRhF1t7SE/E4h+8qYSIZFawUibIiDlHPC1Bak4jZTBhXwfzp9SycOo7apMng4BCH2jppae2hrdch44EQRmCZUhqGJaQUSIKfu66zerCr7VhpQ/xveXP/JwR4ljZWNM2fGZP8o1bBG7TWSRW4+KEkpSm1rEoaTB2XYu7kcUybVE9lRQUFX3OmL8Phtk6Oneqhqz9LJu/g+SHiK2wYh1TMskjSM7oqo6OZ+BBCH9bhTMMgGbeoq04xpaGa2ZPHMXl8BRVxSXoozdHWTva39XCiK0NPLsBVUpuGGViWaZpG2FAWkoe0Cr7QffLQxiiv+ptq3f8hAY72jQC1UxfNkcp7v1LqDSidDJSPCoLADwIEyLglRHWZxYSqJJPGVdBYV0lNVQrTMvECyDo+/RmH/nSBvoxDOueQLbgUHJ+C64WHNhJ24mOWRdw2icdMUokY1akY1eUxasvjVJXFSNgS5QcMDGU42dFPa+cA7X1Z+rI+OU9rjVSGYWCZpmGaFobUSkjxkEB/rbP14DMlQYr+W2vd/0kBnmVWAeoa585G6jcJIV4NeqoKguiYUxUopbTWWhpCy5gBqZhBTSpOfXUZDTXljKuuoDJVRkV5GbZtjZyOrRREvKZa6ZC9SYjiAR35fIGhTJa+wSxd/Vk6BrL0DBUYKvjkPI2rhAKhpSGxDNMwzBAJIITqkVKuM/B/eKbt6I5zXc//sEb8H32MuvDaOXPK4659vdLBq4MguEprqrQOoqNvAnyl/WjKR0qBsKTAtqSImxLbECRsk5hpYBmiyCUjCGfv/OgUTscPcLyAgq9wPIUbaLxA62CYxV0IpDQM0zCEEflZoXXBkOI5KcVaZfoPdB471vV/WnD/WwRYIsiVstRvNM1aMtF33Cu11tcrpS7RWk0HUTyuW40cvKi11lppPcwCWWS8EwjGEnlrrbUo1jCFNKQURkR7IqUc6UOiT0kpXpRaPR5I+WT3ySNHx/jz/1FT+b9dgGN95KibM3PmzFjej8310Bei9MVaq3kEaqLSwXiEsEujzuFzGoY/TpTwP4uSniFFmmS0kKLHFLJDGKJFCrkVxGYnrvf2HjyYPsfa/ib53P8tAjyHVo7X54LWTZ++vNITuSY/0BN14M/QGBM0NApNnYIkghga2xBCavDRKodWGY0eEFqc1kJ1oUSrNHV7TAbtra2tHeeuFa8UsEH9b9C2cz3+P7D0ac7fSsaJAAAAAElFTkSuQmCC">
-      <div class="brand">
-        <div class="eyebrow">The creator's production workspace</div>
-        <h1>Advance <span>Microstock</span></h1>
-        <p class="hero-subtitle">One intelligent workspace for stock creators. Build better metadata, generate visual prompts, automate repetitive tasks and manage your creative workflow with purpose-built tools.</p>
-        <div class="hero-actions">
-          <a class="hero-link" href="#apps">Explore creative tools <span aria-hidden="true">↗</span></a>
-          <span class="hero-note">Designed for a smarter stock workflow</span>
-        </div>
+      <span class="brand-name"><strong>ADVANCE MICROSTOCK</strong><small>Creator workspace</small></span>
+    </a>
+    <div class="nav-links">
+      <a href="#apps">Workspace</a>
+      <a href="#downloads">Downloads</a>
+    </div>
+    <span class="nav-status"><span class="status-dot"></span> Creator hub</span>
+  </nav>
+
+  <header class="hero">
+    <div class="hero-copy">
+      <div class="eyebrow">The creator's production workspace</div>
+      <h1>Make more.<span>Create smarter.</span></h1>
+      <p class="hero-subtitle">A focused command center for stock creators. Build stronger metadata, develop visual prompts, automate repetitive work and keep your creative toolkit in one place.</p>
+      <div class="hero-actions">
+        <a class="primary-cta" href="#apps">Explore workspace <span aria-hidden="true">↗</span></a>
+        <a class="secondary-cta" href="#downloads">Browse downloads <span aria-hidden="true">↓</span></a>
+      </div>
+      <div class="hero-proof">
+        <span><b class="proof-check">✓</b> Purpose-built creator tools</span>
+        <span><b class="proof-check">✓</b> Live version catalog</span>
+        <span><b class="proof-check">✓</b> Chrome + Windows</span>
       </div>
     </div>
-    <div class="hero-side" aria-hidden="true">
-      <div class="orbit-stage">
-        <div class="orbit-ring"></div>
-        <div class="orbit-ring ring-two"></div>
-        <div class="orbit-core">AM</div>
-        <span class="float-chip chip-top">AI Workflow</span>
-        <span class="float-chip chip-bottom">Creator Tools</span>
+    <div class="hero-visual" aria-hidden="true">
+      <div class="visual-glow"></div><div class="visual-orbit"></div><div class="visual-orbit orbit-b"></div>
+      <div class="visual-panel">
+        <div class="visual-panel-head"><span class="visual-panel-title">Creator control center</span><span class="visual-panel-state"><i class="status-dot"></i> Ready</span></div>
+        <div class="visual-row"><span class="visual-icon">⌘</span><span class="visual-copy"><b>Metadata intelligence</b><small>Titles · descriptions · keywords</small></span><span class="visual-arrow">↗</span></div>
+        <div class="visual-row"><span class="visual-icon">✧</span><span class="visual-copy"><b>Prompt studio</b><small>Visual ideas · creative direction</small></span><span class="visual-arrow">↗</span></div>
+        <div class="visual-row"><span class="visual-icon">◈</span><span class="visual-copy"><b>Workflow automation</b><small>Tools · utilities · productivity</small></span><span class="visual-arrow">↗</span></div>
+        <div class="visual-footer"><span>Advance toolkit</span><strong>One workspace</strong></div>
       </div>
-      <span class="hero-status"><span class="status-dot"></span> Workspace online</span>
+      <span class="float-label float-a">AI-ready workflow</span><span class="float-label float-b">Built for stock creators</span>
     </div>
   </header>
 
-  <section aria-labelledby="tools-heading">
-    <div class="section-heading">
-      <div>
-        <div class="section-kicker">Your workspace</div>
-        <h2 class="section-title" id="tools-heading">Creative tools</h2>
-        <p class="section-description">Choose a tool and get straight to work.</p>
-      </div>
-      <span class="live-pill"><span class="live-dot"></span> Live tool catalog</span>
-    </div>
-    <section id="apps" class="apps" aria-label="Available tools">
-      <div class="app loading-card">
-        <div class="tag">Tool catalog</div>
-        <h2>Loading your tools…</h2>
-        <p class="desc">Checking the latest HTML tools in this repository.</p>
-      </div>
-    </section>
+  <section class="metrics" aria-label="Workspace highlights">
+    <div class="metric"><span class="metric-symbol">▦</span><span class="metric-copy"><strong id="toolCount">—</strong><span>Latest HTML tools</span></span></div>
+    <div class="metric"><span class="metric-symbol">↻</span><span class="metric-copy"><strong>Auto</strong><span>Version detection</span></span></div>
+    <div class="metric"><span class="metric-symbol">⌘</span><span class="metric-copy"><strong>AI</strong><span>Creator workflows</span></span></div>
+    <div class="metric"><span class="metric-symbol">⇩</span><span class="metric-copy"><strong>03</strong><span>Download packages</span></span></div>
   </section>
 
-  <section class="downloads-section" aria-labelledby="downloads-heading">
+  <section class="section" id="apps" aria-labelledby="tools-heading">
     <div class="section-heading">
-      <div>
-        <div class="section-kicker">More from Advance Microstock</div>
-        <h2 class="section-title" id="downloads-heading">Extensions &amp; desktop apps</h2>
-        <p class="section-description">Add powerful helpers to Chrome and your Windows workflow.</p>
-      </div>
-      <span class="count-pill">3 downloads</span>
+      <div><div class="section-kicker">Your workspace</div><h2 class="section-title" id="tools-heading">Explore your tools</h2><p class="section-description">The newest available version of each tool appears here automatically.</p></div>
+      <span class="live-pill"><span class="status-dot"></span><span id="catalogState">Connecting catalog…</span></span>
     </div>
+    <div class="catalog-toolbar">
+      <label class="search-wrap" for="toolSearch"><span class="search-icon" aria-hidden="true">⌕</span><input class="tool-search" id="toolSearch" type="search" placeholder="Search tools, features or versions…" autocomplete="off"><span class="shortcut">CTRL K</span></label>
+      <div class="filter-group" role="group" aria-label="Filter tools by category">
+        <button class="filter-btn" type="button" data-filter="all" aria-pressed="true">All tools</button>
+        <button class="filter-btn" type="button" data-filter="metadata" aria-pressed="false">Metadata</button>
+        <button class="filter-btn" type="button" data-filter="creative" aria-pressed="false">Creative</button>
+        <button class="filter-btn" type="button" data-filter="utility" aria-pressed="false">Utilities</button>
+      </div>
+    </div>
+    <div class="apps" id="appsGrid" aria-label="Available tools">
+      <article class="app"><div class="tag">LOADING CATALOG</div><h3>Finding your latest tools…</h3><p class="desc">Connecting to the Advance Microstock repository.</p></article>
+    </div>
+    <div class="empty-results" id="emptyResults" hidden><strong>No matching tools</strong><span>Try another search term or choose a different category.</span></div>
+    <p class="section-description" id="resultCount" aria-live="polite" style="margin:12px 2px 0">Loading tools…</p>
+  </section>
 
+  <section class="downloads-section" id="downloads" aria-labelledby="downloads-heading">
+    <div class="section-heading">
+      <div><div class="section-kicker">Extend your setup</div><h2 class="section-title" id="downloads-heading">Downloads &amp; extensions</h2><p class="section-description">Bring your favorite Advance Microstock tools into Chrome and Windows.</p></div>
+      <span class="count-pill">03 packages available</span>
+    </div>
     <div class="downloads-grid">
       <article class="download-panel" aria-label="Image to Prompt V3 extension download">
         <div class="download-card-head">
@@ -361,192 +396,173 @@ footer .footer-mark{color:var(--cyan)}
     </div>
   </section>
 
+  <section class="workflow-strip" aria-label="What the workspace helps you do">
+    <article class="workflow-card"><span class="workflow-icon">⌘</span><div><strong>Prepare metadata</strong><p>Organize titles, descriptions and keywords for stock content.</p></div></article>
+    <article class="workflow-card"><span class="workflow-icon">✧</span><div><strong>Develop creative prompts</strong><p>Build visual concepts and prompt workflows from your ideas.</p></div></article>
+    <article class="workflow-card"><span class="workflow-icon">◈</span><div><strong>Automate repetitive work</strong><p>Use focused utilities and browser helpers to save workflow steps.</p></div></article>
+  </section>
+
   <footer>
-    <span class="footer-mark">Advance Microstock</span>
-    <span>Built for your stock workflow</span>
+    <span class="footer-mark">Advance Microstock · Creator workspace</span>
+    <span class="footer-links"><a href="#apps">Workspace</a><a href="#downloads">Downloads</a><a href="/advance-microstock/">Back to top ↑</a></span>
   </footer>
 </main>
 <script>
 (() => {
   "use strict";
-
   const REPOSITORY_API = "https://api.github.com/repos/AdvanceMicrostock/advance-microstock/contents/?ref=main";
   const appList = document.getElementById("apps");
+  const searchInput = document.getElementById("toolSearch");
+  const filterButtons = [...document.querySelectorAll(".filter-btn")];
+  const emptyResults = document.getElementById("emptyResults");
+  const toolCount = document.getElementById("toolCount");
+  const resultCount = document.getElementById("resultCount");
+  const catalogState = document.getElementById("catalogState");
+  let allTools = [];
+  let activeFilter = "all";
 
   async function loadBackupFiles() {
     const response = await fetch("/advance-microstock/tool-manifest.json?refresh=" + Date.now(), {
-      headers: { "Accept": "application/json" },
-      cache: "no-store"
+      headers: {"Accept":"application/json"}, cache:"no-store"
     });
-    if (!response.ok) {
-      throw new Error("Backup tool catalog request failed: " + response.status);
-    }
-
+    if (!response.ok) throw new Error("Backup tool catalog request failed: " + response.status);
     const manifest = await response.json();
     const names = Array.isArray(manifest) ? manifest : manifest && manifest.files;
-    if (!Array.isArray(names)) {
-      throw new Error("Backup tool catalog has an invalid format");
-    }
-
-    return names
-      .filter(name => typeof name === "string" && /\.html?$/i.test(name) && !/^index\.html?$/i.test(name))
-      .map(name => ({ name, type: "file" }));
+    if (!Array.isArray(names)) throw new Error("Backup tool catalog has an invalid format");
+    return names.filter(name => typeof name === "string" && /\.html?$/i.test(name) && !/^index\.html?$/i.test(name))
+      .map(name => ({name,type:"file"}));
   }
 
   function escapeHtml(value) {
     return String(value).replace(/[&<>"']/g, ch => ({
-      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
     })[ch]);
   }
 
   function getVersion(name) {
-    const match = name.match(/\b(\d+(?:\.\d+)+)\b/) ||
-      name.match(/(?:^|[^0-9])(\d+(?:_\d+)+)(?=[^0-9]|$)/);
+    const match = name.match(/\b(\d+(?:\.\d+)+)\b/) || name.match(/(?:^|[^0-9])(\d+(?:_\d+)+)(?=[^0-9]|$)/);
     const value = match ? (match[1] || match[2]) : "";
-    return value ? value.replace(/_/g, ".").split(".").map(Number) : [0];
+    return value ? value.replace(/_/g,".").split(".").map(Number) : [0];
   }
 
-  function compareVersions(a, b) {
-    const av = getVersion(a);
-    const bv = getVersion(b);
-    for (let i = 0; i < Math.max(av.length, bv.length); i++) {
-      const diff = (av[i] || 0) - (bv[i] || 0);
-      if (diff) return diff;
-    }
+  function compareVersions(a,b) {
+    const av=getVersion(a),bv=getVersion(b);
+    for(let i=0;i<Math.max(av.length,bv.length);i++){const diff=(av[i]||0)-(bv[i]||0);if(diff)return diff;}
     return 0;
   }
 
   function getFamily(name) {
-    const base = name.replace(/\.html?$/i, "").toLowerCase();
-    if (/all[\s_-]*in[\s_-]*one/.test(base)) return "all-in-one";
-    if (/pro/.test(base) && /metadata/.test(base)) return "pro-metadata";
-
-    return base
-      .replace(/\b(update|updated|new|latest|final|version|ver)\b/g, " ")
-      .replace(/(?:^|[^0-9])\d+(?:[._]\d+)+(?=[^0-9]|$)/g, " ")
-      .replace(/[^a-z]+/g, " ")
-      .trim()
-      .replace(/\s+/g, "-") || base;
+    const base=name.replace(/\.html?$/i,"").toLowerCase();
+    if(/all[\s_-]*in[\s_-]*one/.test(base)) return "all-in-one";
+    if(/pro/.test(base)&&/metadata/.test(base)) return "pro-metadata";
+    return base.replace(/\b(update|updated|new|latest|final|version|ver)\b/g," ")
+      .replace(/(?:^|[^0-9])\d+(?:[._]\d+)+(?=[^0-9]|$)/g," ")
+      .replace(/[^a-z]+/g," ").trim().replace(/\s+/g,"-") || base;
   }
 
   function chooseLatest(files) {
-    const groups = new Map();
-    for (const file of files) {
-      if (!file || file.type !== "file" || !/\.html?$/i.test(file.name) || /^index\.html?$/i.test(file.name)) continue;
-      const family = getFamily(file.name);
-      const old = groups.get(family);
-      if (!old || compareVersions(file.name, old.name) > 0 ||
-          (compareVersions(file.name, old.name) === 0 && file.name.localeCompare(old.name) > 0)) {
-        groups.set(family, file);
-      }
+    const groups=new Map();
+    for(const file of files){
+      if(!file||file.type!=="file"||!/\.html?$/i.test(file.name)||/^index\.html?$/i.test(file.name)) continue;
+      const family=getFamily(file.name),old=groups.get(family);
+      if(!old||compareVersions(file.name,old.name)>0||
+        (compareVersions(file.name,old.name)===0&&file.name.localeCompare(old.name)>0)) groups.set(family,file);
     }
-
-    return [...groups.values()].sort((a, b) => {
-      const rank = name => {
-        const family = getFamily(name);
-        return family === "pro-metadata" ? 0 : family === "all-in-one" ? 1 : 2;
-      };
-      return rank(a.name) - rank(b.name) || a.name.localeCompare(b.name);
+    return [...groups.values()].sort((a,b)=>{
+      const rank=name=>{const f=getFamily(name);return f==="pro-metadata"?0:f==="all-in-one"?1:f.includes("master-prompt")?2:3;};
+      return rank(a.name)-rank(b.name)||a.name.localeCompare(b.name);
     });
   }
 
   function describeTool(name) {
-    const family = getFamily(name);
-    const versionParts = getVersion(name);
-    const version = versionParts.length > 1 ? versionParts.join(".") : "";
-
-    if (family === "pro-metadata") {
-      return {
-        title: "Advance Microstock PRO",
-        description: "Professional metadata workspace" + (version ? " · Version " + version : "")
-      };
-    }
-    if (family.includes("master-prompt")) {
-      return {
-        title: "Advance Microstock Master Prompt PRO",
-        description: "Creative prompt workflow" + (version ? " · Version " + version : "")
-      };
-    }
-    if (family === "all-in-one") {
-      return {
-        title: "Advance Microstock",
-        description: "Tracker · Converter · Cleaner" + (version ? " · Version " + version : "")
-      };
-    }
-
-    const cleanName = name.replace(/\.html?$/i, "")
-      .replace(/\b(update|updated|new|latest|final)\b/gi, "")
-      .replace(/\s+/g, " ").trim();
-    return {
-      title: cleanName || "Microstock Tool",
-      description: version ? "Version " + version : "Microstock utility tool"
-    };
+    const family=getFamily(name),parts=getVersion(name),version=parts.length>1?parts.join("."):"";
+    if(family==="pro-metadata") return {title:"Advance Microstock PRO Metadata",description:"Professional metadata workspace"+(version?" · Version "+version:""),category:"metadata"};
+    if(family.includes("master-prompt")) return {title:"Advance Microstock Master Prompt PRO",description:"Creative prompt workflow"+(version?" · Version "+version:""),category:"creative"};
+    if(family==="all-in-one") return {title:"Advance Microstock All In One",description:"Tracker · Converter · Cleaner"+(version?" · Version "+version:""),category:"utility"};
+    const clean=name.replace(/\.html?$/i,"").replace(/\b(update|updated|new|latest|final)\b/gi,"").replace(/\s+/g," ").trim();
+    return {title:clean||"Microstock Tool",description:version?"Version "+version:"Microstock productivity utility",category:"utility"};
   }
 
-  function renderTools(files, isFallback) {
-    const tools = chooseLatest(files);
-    if (!tools.length) {
-      appList.innerHTML = '<div class="app"><div class="tag">NO TOOLS FOUND</div><h2>No HTML tools found</h2><p class="desc">Upload your tool HTML files to the same repository folder as index.html.</p></div>';
+  function applyFilters() {
+    const query=(searchInput.value||"").trim().toLowerCase();
+    const cards=[...appList.querySelectorAll(".app[data-category]")];
+    let visible=0;
+    cards.forEach(card=>{
+      const categoryOk=activeFilter==="all"||card.dataset.category===activeFilter;
+      const searchOk=!query||card.dataset.search.includes(query);
+      const show=categoryOk&&searchOk;
+      card.hidden=!show;
+      if(show) visible++;
+    });
+    resultCount.textContent=visible+" of "+cards.length+" shown";
+    emptyResults.hidden=visible!==0;
+  }
+
+  function renderTools(files,isFallback) {
+    const tools=chooseLatest(files);
+    allTools=tools;
+    toolCount.textContent=String(tools.length).padStart(2,"0");
+    if(!tools.length){
+      appList.innerHTML='<article class="app"><div class="tag">CATALOG EMPTY</div><h3>No HTML tools found</h3><p class="desc">Upload a tool HTML file to the root of this repository.</p></article>';
+      resultCount.textContent="0 tools";
       return;
     }
 
-    appList.innerHTML = tools.map((file, index) => {
-      const info = describeTool(file.name);
-      const family = getFamily(file.name);
-      const href = "/advance-microstock/" + encodeURIComponent(file.name);
-      const icon = family === "pro-metadata" ? "⌘" :
-        family === "all-in-one" ? "◈" :
-        family.includes("master-prompt") ? "✧" : "◉";
-      const category = family === "pro-metadata" ? "Metadata intelligence" :
-        family === "all-in-one" ? "Creator utility suite" :
-        family.includes("master-prompt") ? "Creative prompt studio" : "Microstock productivity";
-      return '<article class="app">' +
-        '<div class="app-topline">' +
-          '<div class="tag">TOOL ' + String(index + 1).padStart(2, "0") + '</div>' +
-          '<span class="app-status"><span class="status-dot"></span> Ready to launch</span>' +
-        '</div>' +
-        '<div class="app-identity"><div class="app-icon" aria-hidden="true">' + icon + '</div>' +
-          '<span class="app-category">' + escapeHtml(category) + '</span></div>' +
-        '<h2>' + escapeHtml(info.title) + '</h2>' +
-        '<p class="desc">' + escapeHtml(info.description) + '</p>' +
-        '<a href="' + escapeHtml(href) + '"><span>Launch workspace</span><span aria-hidden="true">↗</span></a>' +
+    appList.innerHTML=tools.map((file,index)=>{
+      const info=describeTool(file.name),family=getFamily(file.name);
+      const href="/advance-microstock/"+encodeURIComponent(file.name);
+      const icon=info.category==="metadata"?"⌘":info.category==="creative"?"✧":info.category==="utility"?"◈":"◉";
+      const label=info.category==="metadata"?"Metadata intelligence":info.category==="creative"?"Creative prompt studio":"Creator utility suite";
+      const searchable=(info.title+" "+info.description+" "+file.name+" "+label).toLowerCase();
+      return '<article class="app" data-category="'+info.category+'" data-search="'+escapeHtml(searchable)+'">'+
+        '<div class="app-topline"><div class="tag">WORKSPACE '+String(index+1).padStart(2,"0")+'</div><span class="app-status"><span class="status-dot"></span> Ready to launch</span></div>'+
+        '<div class="app-identity"><div class="app-icon" aria-hidden="true">'+icon+'</div><span class="app-category">'+escapeHtml(label)+'</span></div>'+
+        '<h3>'+escapeHtml(info.title)+'</h3><p class="desc">'+escapeHtml(info.description)+'</p>'+
+        '<a class="app-launch" href="'+escapeHtml(href)+'"><span>Open workspace</span><span aria-hidden="true">↗</span></a>'+
         '</article>';
     }).join("");
 
-    if (isFallback) {
-      const note = document.createElement("p");
-      note.className = "intro";
-      note.textContent = "Live tool list is temporarily unavailable. Showing the automatically refreshed backup catalog.";
-      appList.insertAdjacentElement("afterend", note);
-    }
+    if(catalogState) catalogState.textContent=isFallback?"Backup catalog":"Live catalog connected";
+    applyFilters();
   }
 
+  filterButtons.forEach(button=>{
+    button.addEventListener("click",()=>{
+      activeFilter=button.dataset.filter||"all";
+      filterButtons.forEach(item=>item.setAttribute("aria-pressed",String(item===button)));
+      applyFilters();
+    });
+  });
+  searchInput.addEventListener("input",applyFilters);
+  document.addEventListener("keydown",event=>{
+    if((event.ctrlKey||event.metaKey)&&event.key.toLowerCase()==="k"){
+      event.preventDefault();searchInput.focus();
+    }else if(event.key==="/"&&document.activeElement!==searchInput&&
+      !["INPUT","TEXTAREA"].includes(document.activeElement.tagName)){
+      event.preventDefault();searchInput.focus();
+    }else if(event.key==="Escape"&&document.activeElement===searchInput){
+      searchInput.value="";searchInput.blur();applyFilters();
+    }
+  });
+
   async function loadTools() {
-    try {
-      const response = await fetch(REPOSITORY_API, {
-        headers: { "Accept": "application/vnd.github+json" },
-        cache: "no-store"
-      });
-      if (!response.ok) throw new Error("GitHub tool list request failed: " + response.status);
-      const files = await response.json();
-      if (!Array.isArray(files)) throw new Error("Unexpected tool list response");
-      renderTools(files, false);
-    } catch (error) {
-      console.error("Live GitHub catalog unavailable; loading the auto-refreshed backup catalog.", error);
-      try {
-        const backupFiles = await loadBackupFiles();
-        renderTools(backupFiles, true);
-      } catch (backupError) {
-        console.error("Backup catalog unavailable.", backupError);
-        appList.innerHTML =
-          '<article class="app"><div class="tag">TOOL CATALOG</div>' +
-          '<h2>Tools are temporarily unavailable</h2>' +
-          '<p class="desc">The live list and backup catalog could not be loaded. Please refresh the page.</p>' +
-          '<a href="/advance-microstock/">Retry <span aria-hidden="true">→</span></a></article>';
+    try{
+      const response=await fetch(REPOSITORY_API,{headers:{"Accept":"application/vnd.github+json"},cache:"no-store"});
+      if(!response.ok) throw new Error("GitHub tool list request failed: "+response.status);
+      const files=await response.json();
+      if(!Array.isArray(files)) throw new Error("Unexpected tool list response");
+      renderTools(files,false);
+    }catch(error){
+      console.error("Live GitHub catalog unavailable; loading backup catalog.",error);
+      try{renderTools(await loadBackupFiles(),true);}
+      catch(backupError){
+        console.error("Backup catalog unavailable.",backupError);
+        catalogState.textContent="Catalog unavailable";
+        appList.innerHTML='<article class="app"><div class="tag">TOOL CATALOG</div><h3>Tools are temporarily unavailable</h3><p class="desc">The live list and backup catalog could not be loaded. Please refresh the page.</p><a class="app-launch" href="/advance-microstock/"><span>Retry</span><span>↗</span></a></article>';
+        toolCount.textContent="00";
       }
     }
   }
-
   loadTools();
 })();
 </script>
