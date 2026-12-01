@@ -1,0 +1,1929 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Advance Microstock Master Prompt PRO</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#070b13;--panel:#0e1423;--card:#121a2d;--field:#0b1220;--line:#252f4b;--line2:#35446b;--text:#f6f3ec;--muted:#aab4c9;--soft:#e3e8f1;--a:#f0cf8e;--b:#d6a85a;--gold:#f0cf8e;--gold2:#d6a85a;--ok:#37df9b;--bad:#ff5d73;--warn:#ffcf5d;--shadow:0 22px 70px rgba(0,0,0,.42)}
+.btn.paused{border-color:#ffb347!important;color:#ffd08a!important;background:rgba(255,179,71,.12)!important}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--text);background:radial-gradient(circle at 0 0,rgba(214,168,90,.13),transparent 34rem),radial-gradient(circle at 86% 6%,rgba(214,168,90,.15),transparent 32rem),linear-gradient(135deg,#07080d,#101522 48%,#07080d)}button,input,select,textarea{font:inherit}button{border:0}.app{display:grid;grid-template-columns:390px minmax(0,1fr);min-height:100vh}.side{position:sticky;top:0;height:100vh;overflow-y:auto;border-right:1px solid var(--line);background:rgba(13,17,26,.93);backdrop-filter:blur(18px)}.brand{padding:24px 22px 18px;border-bottom:1px solid var(--line)}.mark{width:46px;height:46px;display:grid;place-items:center;border-radius:14px;background:linear-gradient(135deg,var(--a),var(--b));color:#1a1204;font-size:23px;font-weight:900;box-shadow:0 14px 35px rgba(214,168,90,.22)}h1{margin:14px 0 7px;font-family:"Space Grotesk",Inter,sans-serif;font-size:23px;line-height:1.05}.brand p,.muted{color:var(--muted);font-size:13px;line-height:1.55}.creator-credit{display:block;margin:5px 0 11px;color:#fff;font-size:16px;font-weight:900;letter-spacing:.01em}.creator-credit strong{color:var(--a)}.panel{margin:16px;padding:16px;border:1px solid var(--line);border-radius:14px;background:rgba(23,29,42,.78);box-shadow:0 8px 32px rgba(0,0,0,.16)}.panel h2{margin:0 0 13px;color:var(--a);font-size:12px;font-weight:900;letter-spacing:.1em;text-transform:uppercase}.field{margin-bottom:13px}.field:last-child{margin-bottom:0}.label{display:flex;justify-content:space-between;gap:10px;margin-bottom:7px;color:var(--soft);font-size:12px;font-weight:800}.hint{color:var(--muted);font-size:11px;font-weight:500}input[type=password],input[type=text],select,textarea{width:100%;border:1px solid var(--line2);border-radius:10px;color:var(--text);background:var(--field);outline:0}input[type=password],input[type=text],select{height:43px;padding:0 12px}textarea{min-height:120px;resize:vertical;padding:12px;line-height:1.55}input:focus,select:focus,textarea:focus{border-color:var(--a);box-shadow:0 0 0 3px rgba(214,168,90,.12)}.drop{position:relative;display:grid;place-items:center;min-height:132px;padding:18px;border:1.5px dashed var(--line2);border-radius:16px;background:linear-gradient(180deg,rgba(214,168,90,.055),rgba(214,168,90,.045));cursor:pointer;transition:.2s}.drop:hover,.drop.drag{border-color:var(--a);background:linear-gradient(180deg,rgba(214,168,90,.12),rgba(214,168,90,.09));transform:translateY(-1px)}.drop input{position:absolute;inset:0;opacity:0;cursor:pointer}.drop span{pointer-events:none}.drop-content{text-align:center}.drop-icon{width:48px;height:48px;display:grid;place-items:center;margin:0 auto 10px;border-radius:15px;background:rgba(214,168,90,.12);color:var(--a);font-size:24px}.drop-title{display:block;margin-bottom:4px;color:var(--text);font-size:13px;font-weight:900}.drop-sub{color:var(--muted);font-size:11.5px;line-height:1.4}.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:10px 14px;border-radius:11px;color:var(--text);background:#1a2130;border:1px solid var(--line2);font-size:12.5px;font-weight:900;cursor:pointer;transition:.18s}.btn:hover{border-color:var(--a);background:#20293b}.btn:active{transform:scale(.98)}.primary{width:100%;color:#1a1204;background:linear-gradient(135deg,var(--a),var(--b));border:0;box-shadow:0 14px 36px rgba(214,168,90,.19)}.primary:hover{filter:brightness(1.08)}.row{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:10px}.key-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}.get-api-btn{width:100%;margin-top:9px;color:#1a1204;background:linear-gradient(135deg,var(--a),#d6a85a);border:0;box-shadow:0 10px 25px rgba(214,168,90,.14)}.get-api-btn:hover{filter:brightness(1.08);border:0}.key-note{margin-top:10px;color:var(--muted);font-size:11px;line-height:1.45}.status{padding:12px 16px;border-top:1px solid var(--line);color:var(--muted);font-size:12px;line-height:1.45}.main{min-width:0}.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 22px;border-bottom:1px solid var(--line);background:rgba(8,10,15,.84);backdrop-filter:blur(18px)}.top strong{display:block;margin-bottom:3px;font-size:14px}.top-custom-action{display:flex;align-items:center;margin-left:auto}.top span{display:block;color:var(--muted);font-size:12px}.stats{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}.pill{display:inline-flex;align-items:center;gap:6px;min-height:30px;padding:6px 10px;border:1px solid rgba(214,168,90,.22);border-radius:999px;color:var(--a);background:rgba(214,168,90,.08);font-size:11px;font-weight:900}.work{width:min(1180px,100%);margin:0 auto;padding:24px}.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(280px,.85fr);gap:18px;margin-bottom:18px}.hero-card,.queue,.results{border:1px solid var(--line);border-radius:18px;background:rgba(17,21,32,.82);box-shadow:var(--shadow)}.hero-card{padding:24px}.kicker{display:inline-flex;align-items:center;gap:7px;margin-bottom:13px;color:var(--a);font-size:12px;font-weight:900;letter-spacing:.11em;text-transform:uppercase}.hero h2{margin:0 0 11px;font-family:"Space Grotesk",Inter,sans-serif;font-size:clamp(29px,4.8vw,58px);line-height:.96;letter-spacing:-.035em}.hero p{max-width:740px;margin:0;color:var(--soft);font-size:15px;line-height:1.65}.features{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:20px}.feature{padding:12px;border:1px solid var(--line);border-radius:13px;background:rgba(8,10,15,.44)}.feature strong{display:block;margin-bottom:5px;font-size:12px}.feature span{color:var(--muted);font-size:11.5px;line-height:1.45}.queue{padding:17px}.queue h3,.results-head h3{margin:0;font-size:15px}.progress{margin:15px 0}.track{height:9px;overflow:hidden;border-radius:999px;background:#0b1019;border:1px solid var(--line)}.bar{width:0;height:100%;border-radius:inherit;background:linear-gradient(90deg,var(--a),var(--b));transition:width .25s}.progress-text{display:flex;justify-content:space-between;gap:10px;margin-top:9px;color:var(--muted);font-size:12px}.mini-list{max-height:274px;overflow-y:auto;border:1px solid var(--line);border-radius:13px;background:rgba(8,10,15,.34)}.mini{display:grid;grid-template-columns:34px minmax(0,1fr) auto;align-items:center;gap:10px;padding:10px;border-bottom:1px solid var(--line)}.mini:last-child{border-bottom:0}.mini img{width:34px;height:34px;object-fit:cover;border-radius:8px;background:#05070b;border:1px solid var(--line)}.mini-name{overflow:hidden;color:var(--soft);font-size:12px;font-weight:800;text-overflow:ellipsis;white-space:nowrap}.mini-state{color:var(--muted);font-size:11px;font-weight:900}.done{color:var(--ok)}.error{color:var(--bad)}.working{color:var(--warn)}.results-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px;border-bottom:1px solid var(--line)}.actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}.empty{display:grid;place-items:center;min-height:340px;padding:30px;text-align:center}.empty-icon{width:90px;height:90px;display:grid;place-items:center;margin:0 auto 16px;border-radius:28px;color:var(--a);background:linear-gradient(135deg,rgba(214,168,90,.18),rgba(214,168,90,.17));border:1px solid rgba(214,168,90,.24);font-size:36px;font-weight:900}.empty h3{margin:0 0 7px;font-size:18px}.empty p{max-width:470px;margin:0 auto;color:var(--muted);font-size:13px;line-height:1.55}.list{display:grid;gap:14px;padding:16px}.card{display:grid;grid-template-columns:190px minmax(0,1fr);gap:16px;padding:14px;border:1px solid var(--line);border-radius:16px;background:rgba(8,10,15,.44)}.preview{overflow:hidden;border:1px solid var(--line2);border-radius:13px;background:#05070b;aspect-ratio:1/1}.preview img{width:100%;height:100%;display:block;object-fit:contain}.meta{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:10px}.title{min-width:0}.title strong{display:block;overflow:hidden;margin-bottom:4px;font-size:14px;text-overflow:ellipsis;white-space:nowrap}.title span{color:var(--muted);font-size:11px}.model-badge{display:inline-flex;align-items:center;gap:6px;margin-top:7px;padding:5px 8px;border:1px solid rgba(214,168,90,.22);border-radius:999px;color:var(--a);background:rgba(214,168,90,.08);font-size:10px;font-weight:900}.model-badge .dot{width:6px;height:6px;border-radius:50%;background:var(--ok);box-shadow:0 0 8px rgba(55,223,155,.6)}.speed-note{margin-top:7px;color:var(--muted);font-size:10.5px}.tools{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}.prompt{min-height:210px}.err{padding:12px;border:1px solid rgba(255,93,115,.36);border-radius:12px;color:#ffd6dc;background:rgba(255,93,115,.1);font-size:12px;line-height:1.5}.toast{position:fixed;right:20px;bottom:20px;z-index:100;max-width:min(420px,calc(100vw - 40px));padding:12px 14px;border:1px solid rgba(214,168,90,.26);border-radius:13px;color:var(--text);background:rgba(17,21,32,.96);box-shadow:var(--shadow);opacity:0;transform:translateY(12px);pointer-events:none;transition:.18s;font-size:13px;font-weight:800}.toast.show{opacity:1;transform:translateY(0)}.control-strip{display:grid;grid-template-columns:minmax(190px,.55fr) minmax(0,1.45fr);gap:12px;margin:0 0 18px;padding:13px 14px;border:1px solid var(--line);border-radius:16px;background:rgba(17,21,32,.82);box-shadow:0 10px 35px rgba(0,0,0,.18)}.control-box{display:flex;align-items:center;gap:10px;min-width:0}.control-box .control-label{color:var(--soft);font-size:11px;font-weight:900;text-transform:uppercase;letter-spacing:.08em;white-space:nowrap}.ratio-select{min-width:155px}.export-box{display:flex;align-items:center;justify-content:flex-end;gap:8px;flex-wrap:wrap}.export-label{color:var(--muted);font-size:11px;font-weight:800;margin-right:2px}.export-btn{min-height:38px;padding:8px 12px}.export-txt{border-color:#36c5ff;background:rgba(54,197,255,.08);color:#7cdbff}.export-doc{border-color:#6f8cff;background:rgba(111,140,255,.08);color:#aab9ff}.export-sheet{border-color:#45d483;background:rgba(69,212,131,.08);color:#77e7a5}.export-copy{border-color:#c58cff;background:rgba(197,140,255,.08);color:#d6b1ff}
+.custom-prompt-trigger{min-height:38px;padding:8px 16px;border-color:#ffb347;background:linear-gradient(135deg,rgba(255,179,71,.18),rgba(255,92,174,.13));color:#ffd08a;box-shadow:0 8px 22px rgba(255,179,71,.08)}
+.custom-prompt-trigger:hover{border-color:#ffd08a;background:linear-gradient(135deg,rgba(255,179,71,.28),rgba(255,92,174,.2));transform:translateY(-1px)}
+.subscription-trigger{min-height:38px;padding:8px 18px;border:1px solid #2f8cff;background:linear-gradient(135deg,#1687ff,#2364ff);color:#fff;text-decoration:none;box-shadow:0 8px 24px rgba(35,100,255,.24);white-space:nowrap}
+.subscription-trigger:hover{border-color:#69afff;background:linear-gradient(135deg,#2d96ff,#3a75ff);transform:translateY(-1px);box-shadow:0 10px 28px rgba(35,100,255,.34)}
+.top-subscription-action{display:flex;align-items:center;margin-left:auto}.top-custom-action{margin-left:0}
+.custom-prompt-modal{position:fixed;inset:0;z-index:200;display:none;overflow:auto;padding:18px;background:rgba(3,5,9,.94);backdrop-filter:blur(16px)}
+.custom-prompt-modal.show{display:block}
+.custom-prompt-dialog{width:min(1220px,100%);min-height:calc(100vh - 36px);margin:0 auto;overflow:visible;border:1px solid rgba(214,168,90,.2);border-radius:20px;background:linear-gradient(180deg,#111724,#0b1019);box-shadow:0 30px 100px rgba(0,0,0,.55)}
+.custom-prompt-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding:20px 22px;border-bottom:1px solid var(--line)}
+.custom-prompt-head h3{margin:0 0 5px;font-size:18px}.custom-prompt-head p{margin:0;color:var(--muted);font-size:12px;line-height:1.5}
+.custom-prompt-close{min-width:40px;height:40px;padding:0;font-size:20px}
+.custom-prompt-body{padding:20px 22px}
+.custom-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:14px}
+.custom-field{margin-bottom:14px}.custom-field label{display:block;margin-bottom:7px;color:var(--soft);font-size:12px;font-weight:900}
+.custom-field small{display:block;margin-top:6px;color:var(--muted);font-size:10.5px;line-height:1.4}
+.custom-samples{position:relative;min-height:160px;padding:16px;border:1.5px dashed var(--line2);border-radius:14px;background:rgba(214,168,90,.035)}
+.custom-samples input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.custom-sample-preview{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:12px}
+.custom-sample-thumb{aspect-ratio:1/1;overflow:hidden;border-radius:9px;border:1px solid var(--line);background:#05070b}
+.custom-sample-thumb img{width:100%;height:100%;object-fit:cover}
+.custom-sample-count{color:var(--a);font-size:12px;font-weight:900}
+.custom-action-row{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin-top:14px}
+.custom-action-row .primary{width:auto;min-width:220px}
+.custom-progress{flex:1;min-width:200px;color:var(--muted);font-size:11px}
+.custom-results{margin-top:18px;border-top:1px solid var(--line);padding-top:16px}
+.custom-results-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}
+.custom-results-head strong{font-size:13px}
+.custom-output{width:100%;min-height:280px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11.5px}
+.custom-note{padding:10px 12px;border:1px solid rgba(214,168,90,.18);border-radius:10px;color:var(--muted);background:rgba(214,168,90,.045);font-size:11px;line-height:1.5}
+
+.custom-page-badge{display:inline-flex;align-items:center;gap:7px;margin-bottom:8px;padding:5px 9px;border:1px solid rgba(214,168,90,.22);border-radius:999px;color:var(--a);background:rgba(214,168,90,.07);font-size:10px;font-weight:900;letter-spacing:.08em;text-transform:uppercase}
+.custom-quantity-chips{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:8px}.custom-quantity-chip{min-height:36px;padding:7px 8px}.custom-quantity-chip.active{border-color:var(--a);color:#1a1204;background:linear-gradient(135deg,var(--a),var(--b))}
+.custom-api-status{margin-top:10px;padding:9px 10px;border:1px solid var(--line);border-radius:10px;color:var(--muted);background:rgba(8,10,15,.36);font-size:10.5px;line-height:1.45}.custom-api-status strong{color:var(--soft)}
+@media(max-width:760px){.custom-grid{grid-template-columns:1fr}.custom-sample-preview{grid-template-columns:repeat(4,minmax(0,1fr))}.custom-prompt-head,.custom-prompt-body{padding:16px}}
+.instruction-actions{display:flex;gap:8px;margin-top:8px}.instruction-actions .btn{flex:1}.save-instruction{border-color:rgba(55,223,155,.35);color:var(--ok);background:rgba(55,223,155,.07)}.clear-instruction{border-color:rgba(255,93,115,.35);color:#ff8a9b;background:rgba(255,93,115,.07)}.byline{margin-top:6px;color:var(--soft);font-size:12px;font-weight:800}.social-links{display:flex;gap:8px;margin-top:10px}.social-link{display:inline-flex;align-items:center;justify-content:center;width:38px;height:34px;border:1px solid var(--line2);border-radius:10px;color:var(--text);background:#141b28;text-decoration:none;font-size:13px;font-weight:900;transition:.18s}.social-link:hover{transform:translateY(-1px);border-color:var(--a)}.facebook-link:hover{color:#75a7ff;border-color:#4d83ff;background:rgba(77,131,255,.10)}.youtube-link:hover{color:#ff7777;border-color:#ff4d4d;background:rgba(255,77,77,.10)}@media(max-width:850px){.control-strip{grid-template-columns:1fr}.export-box{justify-content:flex-start}}
+@media(max-width:980px){.app{grid-template-columns:1fr}.side{position:relative;height:auto;border-right:0;border-bottom:1px solid var(--line)}.hero{grid-template-columns:1fr}.features{grid-template-columns:1fr}}@media(max-width:720px){.work{padding:14px}.top{align-items:flex-start;flex-direction:column}.stats{justify-content:flex-start}.card{grid-template-columns:1fr}.preview{max-height:280px}.results-head,.meta{align-items:stretch;flex-direction:column}.actions,.tools{justify-content:flex-start}}
+
+.social-links{display:flex;gap:10px;margin:8px 0 15px}
+.social-links .social-btn{
+  min-width:118px;height:44px;padding:9px 16px;
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  font-size:14px;font-weight:900;border-radius:11px;
+  text-decoration:none;transition:.18s ease;
+}
+.social-links .social-btn.facebook-btn{
+  color:#fff;background:#1877F2;border-color:#1877F2;
+  box-shadow:0 7px 18px rgba(24,119,242,.22);
+}
+.social-links .social-btn.youtube-btn{
+  color:#fff;background:#FF0000;border-color:#FF0000;
+  box-shadow:0 7px 18px rgba(255,0,0,.20);
+}
+.social-links .social-btn:hover{transform:translateY(-2px);filter:brightness(1.08)}
+.mark.image-mark{
+  width:46px;height:46px;border-radius:12px;overflow:hidden;
+  display:flex;align-items:center;justify-content:center;
+}
+.mark.image-mark img{
+  width:100%;height:100%;object-fit:cover;display:block;
+}
+
+
+/* ===== Custom Prompt Dedicated Page v7 ===== */
+.custom-prompt-modal{position:fixed;inset:0;z-index:250;display:none;overflow:auto;background:linear-gradient(135deg,#080a0f,#101522 55%,#080a0f);}
+.custom-prompt-modal.show{display:block}
+.custom-prompt-dialog{width:min(1320px,100%);min-height:100vh;margin:0 auto;border-left:1px solid var(--line);border-right:1px solid var(--line);background:rgba(11,16,25,.98);box-shadow:0 0 90px rgba(0,0,0,.5)}
+.custom-prompt-head{position:sticky;top:0;z-index:5;display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding:18px 24px;border-bottom:1px solid var(--line);background:rgba(10,14,22,.95);backdrop-filter:blur(16px)}
+.custom-prompt-head h3{margin:5px 0 5px;font-size:20px}.custom-prompt-head p{margin:0;color:var(--muted);font-size:12px;line-height:1.5}.custom-prompt-close{min-width:116px;height:42px;padding:0 14px;font-size:13px}.custom-prompt-body{padding:22px 24px 34px}.custom-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(320px,.8fr);gap:18px}.custom-field{margin-bottom:16px}.custom-field label{display:block;margin-bottom:8px;color:var(--soft);font-size:12px;font-weight:900}.custom-field small{display:block;margin-top:7px;color:var(--muted);font-size:10.5px;line-height:1.5}.custom-samples{position:relative;min-height:190px;padding:18px;border:1.5px dashed var(--line2);border-radius:15px;background:linear-gradient(180deg,rgba(214,168,90,.035),rgba(214,168,90,.025))}.custom-samples.drag{border-color:var(--a);background:rgba(214,168,90,.08)}.custom-samples input{position:absolute;inset:0;opacity:0;cursor:pointer;z-index:1}.custom-sample-preview{position:relative;z-index:2;display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:9px;margin-top:12px}.custom-sample-thumb{position:relative;aspect-ratio:1/1;overflow:hidden;border-radius:10px;border:1px solid var(--line);background:#05070b}.custom-sample-thumb img{width:100%;height:100%;object-fit:cover}.custom-sample-remove{position:absolute;right:5px;top:5px;z-index:4;width:25px;height:25px;padding:0;border-radius:8px;border:1px solid rgba(255,255,255,.18);background:rgba(3,5,9,.78);color:#fff;font-weight:900;cursor:pointer}.custom-sample-count{position:relative;z-index:2;margin-top:10px;color:var(--a);font-size:12px;font-weight:900}.custom-quantity-chips{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:9px}.custom-quantity-chip{min-height:38px}.custom-quantity-chip.active{border-color:var(--a);background:rgba(214,168,90,.12);color:var(--a)}.custom-number-row{display:grid;grid-template-columns:1fr 150px;gap:9px}.custom-number-row input{height:43px;padding:0 12px}.custom-action-row{position:sticky;bottom:0;z-index:4;display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin-top:18px;padding:13px;border:1px solid var(--line);border-radius:14px;background:rgba(13,17,26,.96);backdrop-filter:blur(14px)}.custom-action-row .primary{width:auto;min-width:240px}.custom-progress{flex:1;min-width:240px;color:var(--muted);font-size:11px}.custom-results{margin-top:18px;border:1px solid var(--line);border-radius:16px;padding:16px;background:rgba(17,21,32,.7)}.custom-results-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}.custom-output{width:100%;min-height:420px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11.5px}.custom-note,.custom-api-status{padding:11px 12px;border:1px solid rgba(214,168,90,.18);border-radius:10px;color:var(--muted);background:rgba(214,168,90,.045);font-size:11px;line-height:1.5}.custom-api-status{margin-top:10px}.custom-page-badge{display:inline-flex;padding:5px 9px;border-radius:999px;border:1px solid rgba(214,168,90,.22);color:var(--a);background:rgba(214,168,90,.07);font-size:10px;font-weight:900;letter-spacing:.08em;text-transform:uppercase}.custom-export-row{display:flex;gap:8px;flex-wrap:wrap}.custom-help{margin:0 0 15px;padding:12px 14px;border:1px solid rgba(214,168,90,.25);border-radius:12px;background:rgba(214,168,90,.07);color:var(--soft);font-size:11.5px;line-height:1.6}
+.custom-prompt-list{display:grid;gap:10px;max-height:620px;overflow:auto;padding-right:3px}
+.custom-prompt-item{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;padding:14px;border:1px solid var(--line);border-radius:13px;background:rgba(8,10,15,.5)}
+.custom-prompt-number{width:38px;height:38px;display:grid;place-items:center;border-radius:10px;background:rgba(214,168,90,.10);border:1px solid rgba(214,168,90,.22);color:var(--a);font-size:12px;font-weight:900}
+.custom-prompt-text{white-space:pre-wrap;color:var(--soft);font-size:12px;line-height:1.6;word-break:break-word}
+.custom-prompt-list-empty{padding:30px 18px;text-align:center;border:1px dashed var(--line2);border-radius:13px;color:var(--muted);font-size:12px}
+
+@media(max-width:850px){.custom-grid{grid-template-columns:1fr}.custom-prompt-head,.custom-prompt-body{padding-left:15px;padding-right:15px}.custom-quantity-chips{grid-template-columns:repeat(2,1fr)}.custom-number-row{grid-template-columns:1fr}.custom-prompt-close{min-width:92px}}
+
+
+/* ===================== PRO GOLD THEME (Advance Microstock PRO style) ===================== */
+html{scroll-behavior:smooth}
+body{background:radial-gradient(900px 500px at 85% -10%,rgba(214,168,90,.10),transparent),#070b13}
+.app{grid-template-columns:360px minmax(0,1fr)}
+.side{background:#0a101c;border-right:1px solid rgba(214,168,90,.2);backdrop-filter:none;scrollbar-width:thin}
+.brand{position:sticky;top:0;z-index:6;display:flex;align-items:center;gap:11px;padding:12px 16px;border-bottom:1px solid rgba(214,168,90,.22);background:#0a101c}
+.brand img{width:42px;height:42px;border-radius:50%;flex-shrink:0;box-shadow:0 0 0 1px rgba(214,168,90,.45),0 4px 14px rgba(0,0,0,.45)}
+.brand h1{font:900 18px/1.1 "Space Grotesk",Inter,sans-serif;margin:0;color:#f6f3ec;white-space:nowrap;display:flex;align-items:center}
+.brand h1 b{background:linear-gradient(90deg,#f0cf8e,#d6a85a);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.trk{font-style:normal;font-size:10px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;border:1px solid #d6a85a;color:#f0cf8e;background:rgba(214,168,90,.14);border-radius:6px;padding:2px 8px;margin-left:7px}
+.creator-card{margin:12px 12px 0;padding:11px 14px;border:1px solid var(--line);border-radius:14px;background:var(--panel);display:flex;align-items:center;justify-content:space-between;gap:10px}
+.creator-card .by{font-size:11px;color:var(--muted);font-weight:700}.creator-card .by strong{display:block;margin-top:2px;color:var(--gold);font-size:13px;font-weight:900}
+.social-links{margin:0;gap:7px}
+.social-links .social-btn{min-width:0;height:34px;padding:6px 11px;font-size:11.5px;border-radius:9px;gap:5px}
+.panel{margin:12px;padding:14px;border-radius:14px;background:var(--panel);box-shadow:inset 0 1px rgba(255,255,255,.02)}
+.panel h2{display:flex;align-items:center;justify-content:space-between;color:var(--gold);font-size:11px;letter-spacing:.12em}
+.panel h2 .cnt{font-size:10px;letter-spacing:0;text-transform:none;color:var(--gold);font-weight:800}
+input[type=password],input[type=text],select,textarea{background:#0b1220;border-radius:9px;font-size:12px}
+input[type=text],select{height:38px}
+.btn{border-radius:9px;background:#141c2c;min-height:38px;font-size:12px}
+.btn:hover{border-color:var(--gold);background:#1a2538}
+.primary{color:#1a1204;background:linear-gradient(120deg,#f6dca0,#d6a85a);box-shadow:0 6px 20px rgba(214,168,90,.22)}
+.success{color:var(--ok);border-color:rgba(61,220,156,.34);background:rgba(61,220,156,.07)}
+.danger{color:#ff9daf;border-color:rgba(255,85,118,.4);background:rgba(255,85,118,.08)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.key-note{margin-top:10px;font-size:10.5px}
+.get-api-btn{background:rgba(214,168,90,.1);color:var(--gold);border:1px solid rgba(214,168,90,.35);box-shadow:none;min-height:34px;font-size:11.5px}
+.get-api-btn:hover{background:rgba(214,168,90,.18);border:1px solid var(--gold)}
+.status{border-top:1px solid var(--line);margin:0 12px 12px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+
+/* topbar */
+.top{flex-direction:column;align-items:stretch;gap:9px;padding:10px 20px;border-bottom:1px solid rgba(214,168,90,.28);background:linear-gradient(180deg,rgba(18,24,42,.96),rgba(7,11,19,.94));box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.tb-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.tb-title strong{margin:0 0 3px;font:900 16px/1.2 "Space Grotesk",Inter;background:linear-gradient(90deg,#fff,#f0cf8e);-webkit-background-clip:text;background-clip:text;color:transparent}
+.tb-title span{font-size:10.5px;line-height:1.4}
+.stats{flex-wrap:nowrap}
+.pill{border:1px solid var(--line2);background:#101a2e;color:#e3e8f1;padding:4px 10px;min-height:28px}
+.pill.done{color:#5ff0b4;border-color:rgba(61,220,156,.4)}.pill.error{color:#ff9db0;border-color:rgba(255,122,147,.4)}.pill.files{color:var(--gold);border-color:rgba(214,168,90,.4)}
+.tb-btns{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.custom-prompt-trigger{min-height:38px;padding:8px 20px;border:1px solid var(--gold2);background:linear-gradient(135deg,rgba(240,207,142,.22),rgba(214,168,90,.07));color:var(--gold);box-shadow:0 6px 20px rgba(214,168,90,.12);font-size:12.5px}
+.custom-prompt-trigger:hover{border-color:var(--gold);background:linear-gradient(135deg,rgba(240,207,142,.34),rgba(214,168,90,.14));transform:translateY(-1px)}
+.subscription-trigger{min-height:38px;padding:8px 18px;border:0;background:linear-gradient(120deg,#f6dca0,#d6a85a);color:#1a1204;box-shadow:0 6px 20px rgba(214,168,90,.25)}
+.subscription-trigger:hover{border:0;background:linear-gradient(120deg,#ffe6ad,#e0b369);filter:brightness(1.04)}
+
+/* hero + upload */
+.hero-card{padding:22px;border-color:rgba(214,168,90,.22)}
+.hero h2{font-size:clamp(24px,3vw,38px);line-height:1.05;margin-bottom:9px}
+.hero p{font-size:13.5px;line-height:1.6}
+.upload-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:18px 0 10px;padding-top:16px;border-top:1px solid var(--line)}
+.upload-head b{font:800 14px "Space Grotesk",Inter;color:#fff}.upload-head span{font-size:11px;color:var(--muted)}
+.upload-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.drop{min-height:158px;border-color:rgba(214,168,90,.35);background:rgba(214,168,90,.02)}
+.drop:hover,.drop.drag{border-color:var(--gold);background:rgba(214,168,90,.07)}
+.drop-icon{background:#151f33;border:1px solid rgba(214,168,90,.3);color:var(--gold)}
+.features{margin-top:16px}
+.feature{background:rgba(7,11,19,.5)}
+.empty-icon{color:var(--gold)}
+
+/* export strip */
+.export-txt{border-color:rgba(240,207,142,.5);background:rgba(240,207,142,.08);color:#f0cf8e}
+.export-doc{border-color:rgba(142,197,255,.45);background:rgba(142,197,255,.07);color:#a9d3ff}
+.export-sheet{border-color:rgba(61,220,156,.45);background:rgba(61,220,156,.07);color:#5ff0b4}
+.export-copy{border-color:rgba(214,168,90,.5);background:linear-gradient(120deg,rgba(246,220,160,.16),rgba(214,168,90,.1));color:#f6dca0}
+.model-badge{color:var(--gold)}
+
+/* API modal */
+.ov{position:fixed;inset:0;z-index:400;background:rgba(3,6,12,.72);display:none;align-items:center;justify-content:center;padding:16px;backdrop-filter:blur(4px)}.ov.show{display:flex}
+.modal{width:min(540px,100%);max-height:88vh;overflow:auto;background:var(--panel);border:1px solid var(--gold2);border-radius:16px;padding:16px;box-shadow:0 30px 90px rgba(0,0,0,.6)}
+.mh{display:flex;gap:8px;align-items:center;margin-bottom:12px}.mh .tab{flex:1}.tab.on{background:linear-gradient(120deg,#f6dca0,#d6a85a);color:#1a1204;border:0}
+.modal textarea{min-height:64px}
+.mrow{display:flex;align-items:center;gap:8px;padding:7px 9px;border:1px solid var(--line);border-radius:9px;margin-top:6px;font-size:11.5px;font-family:'JetBrains Mono',ui-monospace,monospace;background:#0b1220}
+.mrow .grow{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mrow .tag{font-size:10px;padding:2px 7px;border-radius:99px;border:1px solid var(--line2)}
+.tag.ok{color:var(--ok)}.tag.warn{color:#ffd27a}.tag.bad{color:var(--bad)}
+.mrow button{border:0;background:none;color:var(--bad);font-size:14px;cursor:pointer;padding:0 3px}
+.mrow button.mv{color:var(--gold);font-size:12px}
+.custom-model-box{display:flex;gap:6px}.custom-model-box input{height:36px}.custom-model-box button{height:36px;width:auto;padding:0 14px;white-space:nowrap}
+.inline-note{margin-top:8px;color:var(--muted);font-size:10.5px;line-height:1.5}
+.link-btn{margin-left:4px;padding:0;border:0;background:none;color:var(--gold);font-weight:900;font-size:inherit;text-decoration:underline;cursor:pointer}
+
+/* ===================== CUSTOM PROMPT PAGE ===================== */
+.custom-prompt-modal{background:radial-gradient(900px 500px at 85% -10%,rgba(214,168,90,.10),transparent),#070b13}
+.custom-prompt-dialog{background:rgba(10,16,28,.98);border-color:rgba(214,168,90,.18)}
+.custom-prompt-head{background:rgba(10,16,28,.96);border-bottom:1px solid rgba(214,168,90,.25)}
+.custom-prompt-head h3{font:900 21px "Space Grotesk",Inter;background:linear-gradient(90deg,#fff,#f0cf8e);-webkit-background-clip:text;background-clip:text;color:transparent}
+.custom-prompt-close{border-color:rgba(214,168,90,.4);color:var(--gold)}
+.custom-help{border:1px solid rgba(214,168,90,.25);background:rgba(214,168,90,.06)}
+.cp-card{margin-bottom:16px;padding:16px;border:1px solid var(--line);border-radius:16px;background:var(--panel);box-shadow:inset 0 1px rgba(255,255,255,.02)}
+.cp-card-head{display:flex;align-items:center;gap:11px;margin-bottom:13px}
+.cp-step{width:28px;height:28px;flex-shrink:0;display:grid;place-items:center;border-radius:9px;background:linear-gradient(135deg,#f6dca0,#d6a85a);color:#1a1204;font-size:13px;font-weight:900}
+.cp-card-head b{display:block;font:800 14px "Space Grotesk",Inter;color:#fff}.cp-card-head small{display:block;margin:2px 0 0;color:var(--muted);font-size:10.5px}
+.cp-card .custom-field:last-child{margin-bottom:0}
+.custom-samples{background:rgba(214,168,90,.03);border-color:rgba(214,168,90,.35)}
+.custom-quantity-chip.active{background:linear-gradient(120deg,#f6dca0,#d6a85a);color:#1a1204;border-color:transparent}
+.custom-action-row{border-color:rgba(214,168,90,.3);background:rgba(10,16,28,.97)}
+.custom-action-row .primary{width:auto;min-width:240px}
+.custom-results{border-color:rgba(214,168,90,.25);background:rgba(14,20,35,.8)}
+.custom-prompt-item{grid-template-columns:44px minmax(0,1fr);background:#0b1220;transition:.15s}
+.custom-prompt-item:hover{border-color:rgba(214,168,90,.45)}
+.custom-prompt-number{background:rgba(214,168,90,.12);border-color:rgba(214,168,90,.3);color:var(--gold)}
+.custom-prompt-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:9px}
+.cp-label{color:var(--muted);font-size:10.5px;font-weight:900;letter-spacing:.1em;text-transform:uppercase}
+.cp-tools{display:flex;gap:7px;flex-wrap:wrap}
+.cp-btn{min-height:32px;padding:6px 13px;font-size:11.5px}
+.cp-btn.copy{border-color:rgba(240,207,142,.5);color:#f6dca0;background:rgba(240,207,142,.08)}
+.cp-btn.save{border-color:rgba(142,197,255,.4);color:#a9d3ff;background:rgba(142,197,255,.06)}
+.cp-btn:hover{border-color:var(--gold)}
+.custom-prompt-text{font-size:12.5px;line-height:1.65}
+.custom-prompt-list{max-height:none}
+
+.top .pill{display:inline-flex;flex-direction:row;align-items:center;gap:6px;white-space:nowrap}
+.top .pill span{display:inline}
+.get-api-btn{text-decoration:none}
+.custom-quantity-chip[data-custom-qty="custom"]{grid-column:1/-1}
+input[type=number]{width:100%;height:38px;padding:0 12px;border:1px solid var(--line2);border-radius:9px;background:#0b1220;color:var(--text);font-size:12px;outline:0}
+input[type=number]:focus{border-color:var(--gold);box-shadow:0 0 0 2px rgba(214,168,90,.2)}
+input[type=number]:disabled{opacity:.45;cursor:not-allowed}
+.custom-number-row input{height:38px}
+@media(max-width:980px){.app{grid-template-columns:1fr}.upload-grid{grid-template-columns:1fr}.stats{flex-wrap:wrap}}
+@media(max-width:720px){.custom-prompt-top{align-items:flex-start;flex-direction:column}}
+
+
+/* ===== ROUND 2 ===== */
+.ic{width:15px;height:15px;flex-shrink:0}
+.brand{gap:12px}
+.brand-text h1{font:900 19px/1.1 "Space Grotesk",Inter,sans-serif;margin:0;display:block}
+.brand-sub{margin-top:4px;display:flex;align-items:center;gap:0;font:800 12px/1 "Space Grotesk",Inter,sans-serif;color:var(--gold);letter-spacing:.04em}
+.brand-sub .trk{margin-left:8px}
+.top .stats{gap:7px}
+.tb-btns{justify-content:space-between}
+.tb-btns .grp{display:flex;gap:8px;flex-wrap:wrap}
+.tb-btns .btn{min-height:34px;padding:5px 13px;white-space:nowrap}
+.tb-btns .primary{width:auto}
+.tb-btns .custom-prompt-trigger{min-height:34px;padding:5px 16px}
+.work{width:min(1180px,100%);margin:auto;padding:20px}
+.upload-shell{border:1px solid var(--line);border-radius:20px;background:var(--panel);box-shadow:var(--shadow);overflow:hidden;margin-bottom:20px}
+.upload-inner{padding:24px}
+.upload-heading{text-align:center;margin-bottom:16px}
+.upload-heading h2{margin:0 0 6px;font:700 clamp(26px,3.6vw,38px)/1.05 "Space Grotesk",Inter;color:#fff}
+.upload-heading p{margin:0;color:var(--muted);font-size:12.5px}
+.drop{min-height:210px;border-radius:16px;padding:26px}
+.drop-content{display:flex;flex-direction:column;align-items:center;gap:6px}
+.drop-icon{width:56px;height:56px;border-radius:18px;font-size:26px;margin-bottom:4px}
+.drop-big{font-size:17px;color:#fff}
+.drop small{color:var(--muted);font-size:11px}
+.drop-actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:12px}
+.drop-actions .primary{width:auto;min-height:38px;padding:8px 18px}
+.drop .folder-btn{position:relative;z-index:3;min-height:38px;padding:8px 18px;border-color:rgba(214,168,90,.45);color:var(--gold)}
+.drop .folder-btn:hover{background:rgba(214,168,90,.12)}
+.progress-wrap{margin-top:14px;padding:11px 14px;border:1px solid var(--line);border-radius:12px;background:#090f1a}
+.progress-meta{display:flex;justify-content:space-between;gap:10px;margin-top:6px;color:var(--muted);font-size:11px}
+.mini-list{margin-top:10px;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));max-height:190px;border:0;background:none;gap:8px;overflow-y:auto}
+.mini-list:empty{display:none}
+.mini{border:1px solid var(--line);border-radius:10px;background:#0b1220}
+.mini:last-child{border-bottom:1px solid var(--line)}
+
+/* custom page header */
+.custom-prompt-head{align-items:center;padding:20px 26px;background:linear-gradient(180deg,rgba(24,31,52,.97),rgba(10,16,28,.97))}
+.cp-head-left{display:flex;align-items:center;gap:16px;min-width:0}
+.cp-logo{width:58px;height:58px;flex-shrink:0;display:grid;place-items:center;border-radius:17px;background:linear-gradient(135deg,#f6dca0,#d6a85a);color:#1a1204;box-shadow:0 10px 30px rgba(214,168,90,.3)}
+.cp-logo .ic{width:28px;height:28px}
+.custom-page-badge{margin-bottom:7px;padding:4px 11px;font-size:10px}
+.custom-prompt-head h3{margin:0 0 5px;font-size:26px;line-height:1.1}
+.custom-prompt-head p{max-width:680px;font-size:12.5px}
+.cp-head-right{display:flex;align-items:center;gap:12px;flex-shrink:0}
+.custom-prompt-close{height:40px;min-width:130px;border-color:rgba(214,168,90,.5);background:rgba(214,168,90,.08)}
+.custom-prompt-close:hover{background:rgba(214,168,90,.18)}
+
+/* custom action bar */
+.custom-action-row{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:16px;padding:14px 18px;border:1px solid rgba(214,168,90,.4);border-radius:18px;background:rgba(10,16,28,.97);box-shadow:0 -10px 40px rgba(0,0,0,.45),0 0 0 1px rgba(214,168,90,.06)}
+.cp-gen{width:auto;min-width:230px;min-height:46px;font-size:13.5px;padding:10px 22px;gap:9px;border-radius:12px}
+.cp-gen .ic{width:18px;height:18px}
+.cp-progress-block{min-width:0}
+.custom-progress{min-width:0;margin:0 0 8px;font-size:12px;color:var(--soft);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.custom-action-row .track{height:8px}
+button.primary:hover,.btn.primary:hover,.drop-actions .primary:hover{background:linear-gradient(120deg,#ffe6ad,#e0b369);color:#1a1204;border:0;filter:none}
+button.primary:disabled{opacity:.55}
+@media(max-width:900px){.custom-action-row{grid-template-columns:1fr}.custom-prompt-head{flex-direction:column;align-items:flex-start}.cp-head-right{width:100%;justify-content:space-between}}
+
+/* ===== compact beautified headers ===== */
+.top{gap:8px;padding:9px 20px;background:linear-gradient(180deg,rgba(20,27,46,.97),rgba(8,12,21,.95));border-bottom:1px solid rgba(214,168,90,.3)}
+.tb-brand{display:flex;align-items:center;gap:11px;min-width:0}
+.tb-logo{width:34px;height:34px;flex-shrink:0;display:grid;place-items:center;border-radius:10px;background:linear-gradient(135deg,#f6dca0,#d6a85a);color:#1a1204;box-shadow:0 6px 16px rgba(214,168,90,.28)}
+.tb-logo .ic{width:17px;height:17px}
+.top .tb-title strong{display:block;margin:0 0 2px;font:800 14.5px/1.15 "Space Grotesk",Inter,sans-serif;letter-spacing:.01em}
+.top .tb-title span{font-size:10px;letter-spacing:.03em;color:var(--muted)}
+.top .stats{gap:6px}
+.top .pill{min-height:24px;padding:2px 9px;font-size:10.5px;border-radius:999px}
+.tb-btns .btn{min-height:31px;padding:4px 12px;font-size:11.5px;border-radius:9px}
+.tb-btns .custom-prompt-trigger{min-height:31px;padding:4px 14px}
+
+.custom-prompt-head{display:flex;flex-direction:row;align-items:center;flex-wrap:nowrap;gap:16px;padding:10px 20px;background:linear-gradient(180deg,rgba(20,27,46,.98),rgba(8,12,21,.97));border-bottom:1px solid rgba(214,168,90,.3);box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.cp-head-left{gap:11px;flex-shrink:0}
+.cp-logo{width:34px;height:34px;border-radius:10px;box-shadow:0 6px 16px rgba(214,168,90,.28)}
+.cp-logo .ic{width:17px;height:17px}
+.cp-titlebox h3{margin:0 0 2px;font:800 14.5px/1.15 "Space Grotesk",Inter,sans-serif;white-space:nowrap}
+.cp-sub{display:block;color:var(--muted);font-size:9.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+.cp-head-mid{flex:1;min-width:0;display:flex;align-items:center;gap:12px;padding:0 4px}
+.cp-head-mid .cp-gen{width:auto;min-width:0;flex-shrink:0;min-height:34px;padding:5px 16px;font-size:12px;gap:7px;border-radius:10px}
+.cp-head-mid .cp-gen .ic{width:15px;height:15px}
+.cp-head-mid .cp-progress-block{flex:1;min-width:0}
+.cp-head-mid .custom-progress{margin:0 0 5px;font-size:11px}
+.cp-head-mid .track{height:5px}
+.cp-head-mid .cp-clear{min-height:34px;padding:5px 12px;font-size:11.5px;border-radius:9px;flex-shrink:0}
+.cp-head-right{gap:8px}
+.cp-head-right .pill{min-height:24px;padding:2px 9px;font-size:10.5px}
+.custom-prompt-close{height:32px;min-width:0;padding:0 12px;font-size:11.5px;border-radius:9px;white-space:nowrap}
+@media(max-width:1000px){.custom-prompt-head{flex-wrap:wrap}.cp-head-mid{order:3;flex-basis:100%}}
+
+/* ===== v3: unified, smaller, logo-free headers ===== */
+.top{padding:8px 18px;gap:7px;position:sticky}
+.top::after,.custom-prompt-head::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:linear-gradient(90deg,transparent,rgba(240,207,142,.75) 20%,rgba(214,168,90,.75) 80%,transparent);pointer-events:none}
+.custom-prompt-head{position:sticky;top:0;z-index:6}
+.tb-brand{display:block}
+.top .tb-title strong,.cp-titlebox h3{display:block;margin:0 0 1px;font:800 14px/1.2 "Space Grotesk",Inter,sans-serif;letter-spacing:.01em;background:linear-gradient(90deg,#fff,#f0cf8e);-webkit-background-clip:text;background-clip:text;color:transparent}
+.top .tb-title span,.cp-sub{display:block;margin:0;font-size:10px;line-height:1.35;font-weight:500;letter-spacing:.03em;text-transform:none;color:var(--muted)}
+.top .pill,.cp-head-right .pill{min-height:23px;padding:1px 9px;font-size:10px}
+.tb-btns .btn{min-height:29px;padding:3px 11px;font-size:11px;border-radius:8px}
+.tb-btns .custom-prompt-trigger{min-height:29px;padding:3px 13px}
+.tb-btns .btn .ic{width:13px;height:13px}
+
+.custom-prompt-head{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"left right" "mid mid";align-items:center;gap:7px 12px;padding:8px 18px;background:linear-gradient(180deg,rgba(20,27,46,.97),rgba(7,11,19,.95));border-bottom:1px solid rgba(214,168,90,.28);box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.cp-head-left{grid-area:left;display:block;min-width:0}
+.cp-head-right{grid-area:right;gap:7px}
+.cp-head-mid{grid-area:mid;display:flex;align-items:center;gap:10px;padding:0;min-width:0}
+.cp-head-mid .cp-gen{min-height:29px;padding:3px 13px;font-size:11px;gap:6px;border-radius:8px}
+.cp-head-mid .cp-gen .ic{width:13px;height:13px}
+.cp-head-mid .cp-clear{min-height:29px;padding:3px 11px;font-size:11px;border-radius:8px}
+.cp-head-mid .custom-progress{margin:0 0 4px;font-size:10.5px;line-height:1.2}
+.cp-head-mid .track{height:4px}
+.custom-prompt-close{height:29px;padding:0 11px;font-size:11px;border-radius:8px}
+@media(max-width:700px){.cp-head-mid{flex-wrap:wrap}.cp-head-mid .cp-progress-block{flex-basis:100%;order:3}}
+.cp-head-mid .cp-stop{min-height:29px;padding:3px 11px;font-size:11px;border-radius:8px;flex-shrink:0;color:#ff9db0;border-color:rgba(255,122,147,.45);background:rgba(255,122,147,.08)}
+.cp-head-mid .cp-stop:hover:not(:disabled){background:rgba(255,122,147,.18);border-color:#ff7a93}
+.cp-head-mid .cp-stop:disabled{opacity:.4;cursor:not-allowed}
+.switch{appearance:none;-webkit-appearance:none;width:30px;height:17px;border-radius:999px;background:#273248;position:relative;cursor:pointer;flex-shrink:0;margin:0;border:0;transition:.18s}
+.switch:after{content:"";position:absolute;width:11px;height:11px;left:3px;top:3px;border-radius:50%;background:#fff;transition:.18s}
+.switch:checked{background:linear-gradient(90deg,#f0cf8e,#d6a85a)}
+.switch:checked:after{left:16px;background:#1a1204}
+.autocsv{display:inline-flex;align-items:center;gap:7px;min-height:29px;padding:0 10px;border:1px solid var(--line2);border-radius:8px;background:#101a2e;color:var(--soft);font-size:11px;font-weight:800;cursor:pointer;white-space:nowrap;user-select:none}
+.autocsv:hover{border-color:var(--a)}
+.autocsv span{color:var(--soft);font-size:11px;font-weight:800}
+
+/* ===== custom page: left sidebar layout ===== */
+.custom-prompt-body.cp-layout{display:grid;grid-template-columns:320px minmax(0,1fr);column-gap:16px;align-items:start;padding:16px 18px 30px}
+.cp-layout>.cp-side{grid-column:1;grid-row:1 / span 8;position:sticky;top:86px;max-height:calc(100vh - 100px);overflow-y:auto;padding-right:2px}
+.cp-layout>:not(.cp-side){grid-column:2;min-width:0}
+.cp-side .cp-card{margin:0 0 12px;padding:13px}
+.cp-side .cp-card-head{margin-bottom:10px}
+.cp-side .custom-field{margin-bottom:11px}
+.cp-side .custom-field:last-child{margin-bottom:0}
+.cp-side .custom-quantity-chips{grid-template-columns:repeat(4,1fr);gap:6px}
+.cp-side .custom-quantity-chip{min-height:32px;padding:4px 6px;font-size:11px}
+.cp-side .custom-number-row{grid-template-columns:1fr 92px}
+.cp-side select,.cp-side input[type=number]{height:36px;font-size:12px}
+.cp-side small{font-size:10px}
+.cp-ico{font-size:12px;line-height:1}
+.cp-main-grid{grid-template-columns:minmax(0,1fr)!important}
+@media(max-width:900px){.custom-prompt-body.cp-layout{grid-template-columns:1fr}.cp-layout>.cp-side{position:static;grid-column:1;grid-row:auto;max-height:none}.cp-layout>:not(.cp-side){grid-column:1}}
+
+/* ===== v5: polished Custom Prompt page ===== */
+.custom-prompt-modal{background:radial-gradient(900px 480px at 78% -8%,rgba(214,168,90,.13),transparent 70%),radial-gradient(700px 420px at 0% 30%,rgba(214,168,90,.07),transparent 70%),#070b13}
+.custom-prompt-dialog{background:transparent;border-color:rgba(214,168,90,.12);box-shadow:none}
+/* header */
+.custom-prompt-head{gap:10px 14px;padding:10px 20px 12px}
+.cp-titlebox h3{font:800 15px/1.2 "Space Grotesk",Inter,sans-serif;letter-spacing:.015em}
+.cp-titlebox h3 i{font-style:normal;margin:0 3px;opacity:.6}
+.cp-head-mid{gap:10px;padding:6px 8px;border:1px solid rgba(214,168,90,.2);border-radius:13px;background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.012));box-shadow:inset 0 1px 0 rgba(255,255,255,.04)}
+.cp-head-mid .cp-gen{min-height:32px;padding:4px 16px;font-size:11.5px;border-radius:9px;box-shadow:0 8px 20px rgba(214,168,90,.22)}
+.cp-head-mid .cp-stop,.cp-head-mid .cp-clear,.cp-head-mid .autocsv{min-height:32px;border-radius:9px}
+.cp-head-mid .cp-progress-block{padding:0 6px;border-left:1px solid rgba(255,255,255,.07)}
+.cp-head-mid .custom-progress{font-size:10.5px;color:var(--soft)}
+.cp-head-mid .track{height:5px;background:#0a1019}
+/* layout */
+.custom-prompt-body.cp-layout{grid-template-columns:310px minmax(0,1fr);column-gap:18px;padding:18px 20px 34px}
+.cp-layout>.cp-side{top:92px;max-height:calc(100vh - 106px)}
+/* cards (match main-page panels) */
+.cp-card{margin:0 0 14px;padding:16px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(180deg,rgba(23,29,42,.82),rgba(15,20,31,.82));box-shadow:0 10px 30px rgba(0,0,0,.2)}
+.cp-ptitle{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:0 0 13px}
+.cp-ptitle span{color:var(--a);font-size:11.5px;font-weight:900;letter-spacing:.1em;text-transform:uppercase}
+.cp-ptitle em{font-style:normal;color:var(--muted);font-size:10.5px;font-weight:600}
+.cp-side .cp-card{padding:15px}
+.cp-side .custom-quantity-chips{grid-template-columns:repeat(3,1fr);gap:7px}
+.cp-side .custom-quantity-chip{min-height:34px;font-size:12px}
+.cp-side .custom-quantity-chip[data-custom-qty="custom"]{grid-column:1/-1}
+.cp-side .custom-number-row{grid-template-columns:1fr}
+.cp-side .custom-number-row select{display:none}
+.cp-side .custom-number-row input{height:38px;text-align:center;font-weight:900;font-size:14px;color:var(--a);letter-spacing:.02em}
+.cp-side .custom-field label{font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:800;margin-bottom:6px}
+.cp-side .custom-api-status{margin-top:12px;border-radius:11px}
+/* hero */
+.cp-hero{text-align:center;margin:2px 0 16px}
+.cp-kicker{display:inline-block;margin-bottom:9px;padding:4px 12px;border:1px solid rgba(214,168,90,.28);border-radius:999px;background:rgba(214,168,90,.07);color:var(--a);font-size:10px;font-weight:900;letter-spacing:.12em;text-transform:uppercase}
+.cp-hero h2{margin:0 0 8px;font:800 clamp(26px,3.6vw,40px)/1.05 "Space Grotesk",Inter,sans-serif;letter-spacing:-.025em;color:#fff}
+.cp-hero p{max-width:640px;margin:0 auto;color:var(--soft);font-size:13px;line-height:1.6}
+/* dropzone */
+.custom-samples{min-height:230px;padding:22px;border:1.5px dashed rgba(214,168,90,.38);border-radius:18px;background:radial-gradient(420px 200px at 50% 0%,rgba(214,168,90,.1),transparent 70%),rgba(8,12,20,.55);transition:.2s}
+.custom-samples:hover,.custom-samples.drag{border-color:var(--a);background:radial-gradient(420px 200px at 50% 0%,rgba(214,168,90,.18),transparent 70%),rgba(8,12,20,.6)}
+.custom-samples .drop-content{display:flex;flex-direction:column;align-items:center;gap:6px;padding-top:6px}
+.custom-samples .drop-icon{width:52px;height:52px;margin:0 0 4px;border-radius:15px;border:1px solid rgba(214,168,90,.3);background:linear-gradient(135deg,rgba(214,168,90,.2),rgba(214,168,90,.06));font-size:26px}
+.custom-samples .drop-title{font-size:15px;font-weight:900;margin:0}
+.custom-samples .drop-sub{max-width:470px;font-size:11.5px}
+.cp-fake-btn{display:inline-flex;margin-top:8px;padding:9px 22px;border-radius:10px;color:#1a1204;background:linear-gradient(135deg,#f6dca0,#d6a85a);font-size:12px;font-weight:900;box-shadow:0 10px 26px rgba(214,168,90,.25)}
+.custom-sample-count{display:table;margin:14px auto 0;padding:5px 13px;border:1px solid rgba(214,168,90,.28);border-radius:999px;background:rgba(214,168,90,.07);font-size:11px;font-weight:900}
+.custom-sample-preview{grid-template-columns:repeat(auto-fill,minmax(84px,1fr))}
+.custom-sample-thumb{border-radius:11px;border-color:rgba(214,168,90,.25);box-shadow:0 6px 16px rgba(0,0,0,.35)}
+.custom-field>small{text-align:center}
+/* instruction */
+.cp-main-grid .custom-field textarea{min-height:190px;border-radius:12px;font-size:13px;background:rgba(5,8,14,.6)}
+/* results */
+.custom-results{border-radius:16px;border-color:var(--line);background:linear-gradient(180deg,rgba(23,29,42,.82),rgba(15,20,31,.82))}
+.cp-ptitle span{white-space:nowrap}
+.cp-retry{min-height:32px;padding:3px 11px;font-size:11px;border-radius:9px;flex-shrink:0;color:#ffd08a;border-color:rgba(255,179,71,.5);background:rgba(255,179,71,.1);display:none}
+.cp-retry:hover:not(:disabled){background:rgba(255,179,71,.2);border-color:#ffb347}
+.retry-all{color:#ffd08a;border-color:rgba(255,179,71,.5);background:rgba(255,179,71,.08)}
+.cp-imgcard{border:1px solid rgba(214,168,90,.3);border-radius:16px;padding:12px;background:rgba(14,20,35,.6);display:grid;gap:10px}
+.cp-imghead{display:flex;align-items:center;gap:12px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.cp-imghead img{width:56px;height:56px;object-fit:cover;border-radius:10px;border:1px solid var(--line2)}
+.cp-imghead b{display:block;font-size:13px;color:var(--gold,#d6a85a)}.cp-imghead span{font-size:11px;color:var(--muted)}
+.sg-row{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:7px;font-size:12px;font-weight:900;color:var(--soft)}.sg-row em{font-style:normal;font-size:10.5px;font-weight:800;color:var(--gold)}.sg-help{margin-top:6px;padding:9px 11px;border:1px solid rgba(214,168,90,.28);border-radius:10px;background:rgba(214,168,90,.06);color:var(--muted);font-size:11.5px;line-height:1.55}.sg-help b{color:var(--gold)}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="side">
+    <div class="brand">
+      <img src="data:image/png;base64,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" alt="Logo">
+      <div class="brand-text"><h1>Advance&nbsp;<b>Microstock</b></h1><div class="brand-sub">Master Prompt<i class="trk">PRO</i></div></div>
+    </div>
+
+    <section class="panel">
+      <h2>1. Google AI · API &amp; Models <span class="cnt" id="keyCount">0 active</span></h2>
+      <div class="grid2">
+        <button id="openApi" class="btn primary" type="button">🔑 My API</button>
+        <button id="openApi2" class="btn success" type="button">＋ Add API</button>
+      </div>
+      <div class="field" style="margin-top:12px">
+        <div class="label"><label for="modelSelect">Active Model</label><span class="hint">Add / remove in My API</span></div>
+        <select id="modelSelect"></select>
+      </div>
+      <a class="btn get-api-btn" href="https://aistudio.google.com/api-keys" target="_blank" rel="noopener noreferrer">🔑 Get Free API Key</a>
+      <div class="key-note" id="keyStatus">No API key yet. Click “Add API” and paste your Google AI Studio key(s).</div>
+    </section>
+
+    <section class="panel">
+      <h2>2. Speed &amp; Requests</h2>
+      <div class="field">
+        <div class="sg-row"><label for="concurrency">Parallel requests</label><em>Worker pool</em></div>
+        <select id="concurrency"><option value="1">1 · Safe (one by one)</option><option value="2">2</option><option value="3" selected>3 · Balanced (recommended)</option><option value="5">5 · Fast</option><option value="8">8 · High</option><option value="10">10 · Max</option></select>
+        <div class="sg-row" style="margin-top:10px"><label for="filesPerReq">Images per request</label><em>fewer API calls</em></div>
+        <select id="filesPerReq"><option value="1">1 · One image per call (safest)</option><option value="3" selected>3 images per call (recommended)</option><option value="5">5 images per call</option></select>
+        <div class="sg-row" style="margin-top:10px"><label for="batchPause">Break after each batch</label><em>limit-safe</em></div>
+        <select id="batchPause"><option value="0" selected>No break (recommended)</option><option value="auto">Auto (limit-safe)</option><option value="10">10 seconds</option><option value="20">20 seconds</option><option value="30">30 seconds</option><option value="60">60 seconds</option></select>
+        <div class="sg-help"><b>Parallel requests</b> = how many API calls run at the same time. <b>Images per request</b> = how many images go in ONE call (5 images = 1 call). Missing results are retried one by one automatically. Many 429 errors? Lower Parallel or add a Break. Keys and models rotate automatically. These settings are shared with the Custom Prompt page.</div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>3. Output Style</h2>
+      <div class="field">
+        <div class="label"><label for="promptDepth">Prompt Detail Level</label></div>
+        <select id="promptDepth">
+          <option value="professional" selected>Professional Master Prompt</option>
+          <option value="ultra">Ultra Detailed Production Prompt</option>
+          <option value="compact">Clean But Shorter Prompt</option>
+        </select>
+      </div>
+      <div class="field">
+        <div class="label"><label for="ratioSelect">Aspect Ratio</label><span class="hint">Prompt framing</span></div>
+        <select id="ratioSelect" class="ratio-select">
+          <option value="auto" selected>Auto / Original</option>
+          <option value="1:1">1:1 — Square</option>
+          <option value="4:5">4:5 — Portrait</option>
+          <option value="3:4">3:4 — Portrait</option>
+          <option value="2:3">2:3 — Poster</option>
+          <option value="5:6">5:6 — Print</option>
+          <option value="9:16">9:16 — Story / Reel</option>
+          <option value="16:9">16:9 — Landscape</option>
+        </select>
+      </div>
+      <div class="field">
+        <div class="label"><label for="extraInstruction">Extra Instruction</label><span class="hint">Optional</span></div>
+        <textarea id="extraInstruction" placeholder="Example: focus on poster layout and typography, avoid brand names, make it suitable for Midjourney or Leonardo AI..."></textarea>
+        <div class="instruction-actions">
+          <button class="btn save-instruction" id="saveInstructionBtn">Save Instruction</button>
+          <button class="btn clear-instruction" id="clearInstructionBtn">Clear Instruction</button>
+        </div>
+      </div>
+    </section>
+    <div class="status" id="statusText">Ready. Add your API key, upload image files, then generate.</div>
+  </aside>
+
+  <main class="main">
+    <header class="top">
+      <div class="tb-row">
+        <div class="tb-brand">
+          <div class="tb-title">
+            <strong>Image to Prompt Workspace</strong>
+            <span>Single or Bulk • Professional Master Prompts • Microstock Ready</span>
+          </div>
+        </div>
+        <div class="stats">
+          <span class="pill" id="nowStat">Using: idle</span>
+          <span class="pill files"><span id="fileCount">0</span> Images</span>
+          <span class="pill done"><span id="doneCount">0</span> Done</span>
+          <span class="pill error"><span id="errorCount">0</span> Errors</span>
+        </div>
+      </div>
+      <div class="tb-btns">
+        <div class="grp">
+          <button class="btn primary" id="generateBtn" type="button">⚡ Generate Master Prompts</button>
+          <button class="btn" id="pauseBtn" type="button" disabled>⏸ Pause</button>
+          <button class="btn" id="stopBtn" type="button" disabled>■ Stop</button>
+          <label class="autocsv" title="Download CSV automatically when generation finishes"><span>Auto CSV</span><input id="autoCsvMain" class="switch" type="checkbox" checked></label>
+          <label class="autocsv" title="ON: failed items are retried automatically (no round limit) until errors = 0. OFF: no automatic retry."><span>Auto Retry</span><input id="autoRetryMain" class="switch" type="checkbox" checked></label>
+          <button class="btn retry-all" id="retryAllBtn" type="button" title="Retry all failed images now">↻ Retry Failed</button>
+          <button class="btn danger" id="clearBtn" type="button">Clear All</button>
+          <button class="btn" id="rulesBtn" type="button">Prompt Rules</button>
+          <button class="btn custom-prompt-trigger" id="customPromptBtn" type="button"><svg class="ic" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.2 6.3L20.5 10l-6.3 1.7L12 18l-2.2-6.3L3.5 10l6.3-1.7z"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9z"/></svg>Custom Prompt</button>
+        </div>
+        <div class="grp">
+          <button class="btn export-btn export-copy" id="exportCopyBtn" type="button">📋 Copy All</button>
+          <button class="btn export-btn export-txt" id="exportTxtBtn" type="button">⬇ Download TXT</button>
+          <button class="btn export-btn export-sheet" id="exportSheetBtn" type="button">⬇ Download CSV</button>
+        </div>
+      </div>
+    </header>
+
+    <div class="work">
+      <section class="upload-shell">
+        <div class="upload-inner">
+          <div class="upload-heading">
+            <h2>Bulk Master Prompt Studio</h2>
+            <p>One image, many images or a whole folder — every image gets its own professional master prompt.</p>
+          </div>
+          <div class="drop" id="singleDrop">
+            <input id="singleInput" type="file" accept="image/*" multiple />
+            <div class="drop-content">
+              <span class="drop-icon">⇧</span>
+              <b class="drop-big">Drag &amp; Drop your images here or Browse</b>
+              <small>JPG • PNG • WEBP • GIF • HEIC • SVG — single image, multiple images or a full folder</small>
+              <div class="drop-actions">
+                <span class="btn primary">Browse Local Files</span>
+                <button type="button" class="btn folder-btn" id="browseFolderBtn">📁 Browse Folder</button>
+              </div>
+            </div>
+          </div>
+          <input id="bulkInput" type="file" accept="image/*" webkitdirectory directory multiple hidden />
+          <div class="progress-wrap">
+            <div class="track"><div class="bar" id="progressBar"></div></div>
+            <div class="progress-meta"><span id="progressLabel">No images selected</span><span id="progressPercent">0%</span></div>
+            <div class="mini-list" id="queueList"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="results">
+        <div class="results-head"><h3>Generated Master Prompts</h3></div>
+        <div id="resultsArea"></div>
+      </section>
+    </div>
+  </main>
+</div>
+<div class="toast" id="toast"></div>
+
+<!-- ============ API & MODELS MODAL ============ -->
+<div id="ov" class="ov"><div class="modal">
+  <div class="mh">
+    <button id="tabK" class="btn tab on" type="button">My API Keys</button>
+    <button id="tabM" class="btn tab" type="button">Models</button>
+    <button id="closeApi" class="btn" type="button">✕ Close</button>
+  </div>
+  <div id="paneK">
+    <textarea id="keyBox" rows="2" placeholder="Paste Gemini API key(s) — one per line"></textarea>
+    <div class="grid2" style="margin-top:8px">
+      <button id="saveKey" class="btn success" type="button">＋ Add</button>
+      <button id="importKeys" class="btn" type="button">📄 Import .txt</button>
+    </div>
+    <input id="keyFile" type="file" accept=".txt,text/plain" hidden>
+    <div class="grid2" style="margin-top:8px">
+      <button id="testKey" class="btn" type="button">Test All Keys</button>
+      <button id="clearKey" class="btn danger" type="button">Remove All</button>
+    </div>
+    <div class="inline-note">Add as many keys as you like. When one key hits its limit, the next key is used automatically.</div>
+    <div id="keyList"></div>
+  </div>
+  <div id="paneM" style="display:none">
+    <div class="custom-model-box">
+      <input id="customModelInput" class="input" type="text" placeholder="Model ID e.g. gemini-3.1-flash-lite">
+      <button id="addCustomModelBtn" class="btn primary" type="button">＋ Add</button>
+    </div>
+    <div class="inline-note">Order = priority. Tried top to bottom; on limit/error the next model is used. Missing models (404) are skipped automatically. Use ▲ ▼ to reorder and ✕ to remove.</div>
+    <div id="modelList"></div>
+    <button id="resetModels" class="btn" type="button" style="margin-top:10px;width:100%">↺ Reset default models</button>
+  </div>
+</div></div>
+
+<!-- ============ CUSTOM PROMPT PAGE ============ -->
+<div class="custom-prompt-modal" id="customPromptModal" aria-hidden="true">
+  <div class="custom-prompt-dialog" role="dialog" aria-modal="true" aria-labelledby="customPromptTitle">
+    <div class="custom-prompt-head">
+      <div class="cp-head-left">
+        <div class="cp-titlebox" title="Add sample images, write your instruction, choose how many prompts you need, and generate with the same API keys from the main tool.">
+          <h3 id="customPromptTitle">Custom Prompt <i>—</i> Bulk Style Generator</h3>
+          <span class="cp-sub">Dedicated Bulk Prompt Workspace • Style-matched • Uses your main API keys</span>
+        </div>
+      </div>
+      <div class="cp-head-mid">
+        <button class="btn primary cp-gen" id="customGenerateBtn" type="button"><svg class="ic" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.2 6.3L20.5 10l-6.3 1.7L12 18l-2.2-6.3L3.5 10l6.3-1.7z"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9z"/></svg>Generate Bulk Prompts</button>
+        <button class="btn cp-pause" id="customPauseBtn" type="button" disabled>⏸ Pause</button>
+        <button class="btn cp-stop" id="customStopBtn" type="button" disabled>■ Stop</button>
+        <button class="btn cp-retry" id="customRetryBtn" type="button" title="Retry only the failed batches (keeps already generated prompts)">↻ Retry Failed</button>
+        <label class="autocsv" title="Download CSV automatically when generation finishes"><span>Auto CSV</span><input id="autoCsvCustom" class="switch" type="checkbox" checked></label>
+        <label class="autocsv" title="ON: failed batches are retried automatically (no round limit) until errors = 0. OFF: no automatic retry."><span>Auto Retry</span><input id="autoRetryCustom" class="switch" type="checkbox" checked></label>
+        <div class="cp-progress-block">
+          <div class="custom-progress" id="customProgress">Ready — add sample images and an instruction.</div>
+          <div class="track"><div class="bar" id="customBar"></div></div>
+        </div>
+        <button class="btn cp-clear" id="customClearBtn" type="button">Clear Page</button>
+      </div>
+      <div class="cp-head-right">
+        <span class="pill" id="cpKeyPill">0 keys</span>
+        <button class="btn custom-prompt-close" id="customPromptClose" type="button">← Back to Main</button>
+      </div>
+    </div>
+
+    <div class="custom-prompt-body cp-layout">
+<aside class="cp-side">
+<section class="cp-card">
+            <div class="cp-ptitle"><span>Mode</span><em>Mixed / Per image</em></div>
+            <div class="custom-field">
+              <select id="customMode"><option value="mixed" selected>Mixed style (all images → one style)</option><option value="per">Per image (each image → its own prompts)</option><option value="demo">Demo prompts (each prompt → its own N prompts)</option></select>
+              <small id="customModeHint">All sample images are combined into one style, then the total prompts are generated from it.</small>
+            </div>
+          </section>
+<section class="cp-card">
+            <div class="cp-ptitle"><span id="customQtyTitle">1. Number of Prompts</span><em>1 – 2000</em></div>
+            <div class="custom-field">
+              <div class="custom-quantity-chips">
+                <button type="button" class="btn custom-quantity-chip active" data-custom-qty="50">50</button>
+                <button type="button" class="btn custom-quantity-chip" data-custom-qty="100">100</button>
+                <button type="button" class="btn custom-quantity-chip" data-custom-qty="200">200</button>
+                <button type="button" class="btn custom-quantity-chip" data-custom-qty="300">300</button>
+                <button type="button" class="btn custom-quantity-chip" data-custom-qty="400">400</button>
+                <button type="button" class="btn custom-quantity-chip" data-custom-qty="500">500</button>
+                <button type="button" class="btn custom-quantity-chip" data-custom-qty="custom">Custom</button>
+              </div>
+              <div class="custom-number-row" style="margin-top:9px">
+                <select id="customQuantity">
+                  <option value="50">50 Prompts</option><option value="100">100 Prompts</option><option value="200">200 Prompts</option><option value="300">300 Prompts</option><option value="400">400 Prompts</option><option value="500">500 Prompts</option><option value="custom">Custom Amount</option>
+                </select>
+                <input id="customQuantityInput" type="number" min="1" max="2000" step="1" value="50" placeholder="Custom" disabled />
+              </div>
+              <small>Pick a preset or choose Custom to type any amount from 1 to 2000. Larger amounts need more API batches.</small>
+            </div>
+          </section>
+<section class="cp-card">
+            <div class="cp-ptitle"><span>2. Generation Settings</span></div>
+            <div class="custom-field"><div class="sg-row"><label for="customConc">Parallel requests</label><em>Worker pool</em></div>
+              <select id="customConc"><option value="1">1 · Safe (one by one)</option><option value="2">2</option><option value="3" selected>3 · Balanced (recommended)</option><option value="5">5 · Fast</option><option value="8">8 · High</option><option value="10">10 · Max</option></select></div>
+            <div class="custom-field"><div class="sg-row"><label for="customBatchSize">Prompts per request</label><em>fewer API calls</em></div>
+              <select id="customBatchSize"><option value="3" selected>3 · Balanced (recommended)</option><option value="5">5 · Safest</option><option value="8">8 · Detailed</option><option value="10">10 · Balanced</option><option value="15">15 · Faster</option><option value="20">20 · Fewest calls (shorter output risk)</option></select></div>
+            <div class="custom-field"><div class="sg-row"><label for="customPause">Break after each batch</label><em>limit-safe</em></div>
+              <select id="customPause"><option value="0" selected>No break (recommended)</option><option value="auto">Auto (limit-safe)</option><option value="10">10 seconds</option><option value="20">20 seconds</option><option value="30">30 seconds</option><option value="60">60 seconds</option></select>
+              <div class="sg-help"><b>Parallel</b> = calls at the same time. <b>Prompts per request</b> = how many prompts one call writes (e.g. 100 prompts ÷ 10 = 10 calls). Keys and models rotate automatically. Parallel and Break are shared with the main page.</div></div>
+            <div class="custom-field">
+              <label for="customRatio">Output Aspect Ratio</label>
+              <select id="customRatio"><option value="auto">Auto / Original</option><option value="1:1">1:1 — Square</option><option value="4:5">4:5 — Portrait</option><option value="3:4">3:4 — Portrait</option><option value="2:3">2:3 — Poster</option><option value="5:6">5:6 — Print</option><option value="9:16">9:16 — Story / Reel</option><option value="16:9">16:9 — Landscape</option></select>
+            </div>
+            <div class="custom-field">
+              <label for="customPromptModel">Model</label>
+              <select id="customPromptModel"></select>
+            </div>
+            <div class="custom-api-status" id="customApiStatus"><strong>API:</strong> Checking API keys…</div>
+          </section>
+</aside>
+
+      <div class="custom-grid cp-main-grid">
+<div>
+<section class="cp-card" id="cpSamplesCard">
+            <div class="cp-hero"><div class="cp-kicker">Style Reference Images</div><h2>Custom Style Studio</h2><p>Add reference images — the tool reads their shared visual language and writes original prompts in the same style, without copying the artwork, text, logo or composition.</p></div>
+            <div class="custom-field">
+              <div class="custom-samples" id="customSamplesDrop">
+                <input id="customSamplesInput" type="file" accept="image/*" multiple />
+                <div class="drop-content">
+                  <div class="drop-icon">＋</div>
+                  <span class="drop-title">Drop your style reference images here</span>
+                  <span class="drop-sub">Drag &amp; drop or click to browse — add 1, 5, 10, 20 or more. You can add more again anytime.</span>
+                  <span class="cp-fake-btn">Browse Images</span>
+                </div>
+                <div class="custom-sample-count" id="customSampleCount">No sample images selected.</div>
+                <div class="custom-sample-preview" id="customSamplePreview"></div>
+              </div>
+              <small>For very large reference sets, images are compressed before sending. More samples can increase request size and generation time.</small>
+            </div>
+          </section>
+
+<section class="cp-card" id="cpDemoCard" style="display:none">
+            <div class="cp-ptitle"><span>Demo Prompts</span><em>Each demo prompt → its own N prompts</em></div>
+            <div class="custom-field">
+              <div class="custom-action-row" style="display:flex;gap:8px;flex-wrap:wrap;margin:0 0 10px;padding:0;border:0;background:none">
+                <input id="customDemoFile" type="file" accept=".txt,.csv,text/plain,text/csv" multiple hidden>
+                <button class="btn" id="customDemoUploadBtn" type="button">⬆ Upload TXT / CSV</button>
+                <button class="btn" id="customDemoClearBtn" type="button">Clear demo prompts</button>
+              </div>
+              <textarea id="customDemoPrompts" rows="10" placeholder="Paste 1 or more demo prompts here. Separate them with a blank line (or put each prompt on its own line). Numbering like 1. 2. 3. is removed automatically.&#10;&#10;Each demo prompt works like one image in Per image mode: the tool reads its idea and style, then writes the number of NEW prompts you choose from it. No image needed."></textarea>
+              <small id="customDemoCount">0 demo prompts detected.</small>
+            </div>
+          </section>
+
+<section class="cp-card">
+            <div class="cp-ptitle"><span>Your Custom Instruction</span><em>Niche • subject rules • exclusions • text rules</em></div>
+            <div class="custom-field">
+              <textarea id="customUserInstruction" rows="9" placeholder="Example: Follow the shared sample style and create unique standalone artwork prompts. No mockup. No T-shirt. Keep every prompt different. Use professional composition and clean details."></textarea>
+            </div>
+          </section>
+</div>
+</div>
+
+<div class="custom-results" id="customResults" style="display:none">
+        <div class="custom-results-head">
+          <strong id="customResultsTitle">Generated Prompts</strong>
+          <div class="custom-export-row">
+            <button class="btn export-txt" id="customDownloadBtn" type="button">Download TXT</button>
+            <button class="btn export-sheet" id="customDownloadCsvBtn" type="button">Download CSV</button>
+            <button class="btn export-copy" id="customCopyBtn" type="button">Copy All</button>
+          </div>
+        </div>
+        <div class="custom-prompt-list" id="customPromptList"></div>
+        <textarea class="custom-output" id="customOutput" spellcheck="false" style="display:none"></textarea>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+const state={files:[],results:[],isGenerating:false};
+const $=id=>document.getElementById(id);
+const els={model:$("modelSelect"),testKey:$("testKey"),saveKey:$("saveKey"),clearKey:$("clearKey"),keyBox:$("keyBox"),importKeys:$("importKeys"),keyFile:$("keyFile"),customModelInput:$("customModelInput"),addCustomModelBtn:$("addCustomModelBtn"),keyStatus:$("keyStatus"),depth:$("promptDepth"),extra:$("extraInstruction"),saveInstruction:$("saveInstructionBtn"),clearInstruction:$("clearInstructionBtn"),processingMode:$("processingMode"),ratio:$("ratioSelect"),single:$("singleInput"),bulk:$("bulkInput"),singleDrop:$("singleDrop"),bulkDrop:$("bulkDrop"),generate:$("generateBtn"),clear:$("clearBtn"),rules:$("rulesBtn"),copyAll:$("copyAllBtn"),downloadAll:$("downloadAllBtn"),exportTxt:$("exportTxtBtn"),exportDoc:$("exportDocBtn"),exportSheet:$("exportSheetBtn"),exportCopy:$("exportCopyBtn"),fileCount:$("fileCount"),doneCount:$("doneCount"),errorCount:$("errorCount"),status:$("statusText"),queue:$("queueList"),bar:$("progressBar"),progressLabel:$("progressLabel"),progressPercent:$("progressPercent"),results:$("resultsArea"),toast:$("toast"),customPromptBtn:$("customPromptBtn"),customPromptModal:$("customPromptModal"),customPromptClose:$("customPromptClose"),customSamplesInput:$("customSamplesInput"),customSamplesDrop:$("customSamplesDrop"),customSampleCount:$("customSampleCount"),customSamplePreview:$("customSamplePreview"),customUserInstruction:$("customUserInstruction"),customQuantity:$("customQuantity"),customQuantityInput:$("customQuantityInput"),customBatchSize:$("customBatchSize"),customRatio:$("customRatio"),customPromptModel:$("customPromptModel"),customGenerateBtn:$("customGenerateBtn"),customClearBtn:$("customClearBtn"),customStopBtn:$("customStopBtn"),customProgress:$("customProgress"),customResults:$("customResults"),customResultsTitle:$("customResultsTitle"),customOutput:$("customOutput"),customPromptList:$("customPromptList"),customCopyBtn:$("customCopyBtn"),customDownloadBtn:$("customDownloadBtn"),customDownloadDocBtn:$("customDownloadDocBtn"),customDownloadCsvBtn:$("customDownloadCsvBtn"),customApiStatus:$("customApiStatus")};
+const okTypes=["image/jpeg","image/png","image/webp","image/gif","image/heic","image/heif","image/svg+xml"];
+const STORAGE_KEY="image_to_master_prompt_google_api_key";
+function storageGet(key){try{return localStorage.getItem(key)}catch(e){return null}}
+function storageSet(key,value){try{localStorage.setItem(key,value);return true}catch(e){return false}}
+function storageRemove(key){try{localStorage.removeItem(key);return true}catch(e){return false}}
+function toast(msg){els.toast.textContent=msg;els.toast.classList.add("show");clearTimeout(toast.t);toast.t=setTimeout(()=>els.toast.classList.remove("show"),2600)}
+function status(msg){els.status.textContent=msg}
+function esc(v){return String(v??"").replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;").replaceAll("'","&#039;")}
+function bytes(n){if(!n)return"0 KB";const u=["B","KB","MB","GB"],i=Math.min(Math.floor(Math.log(n)/Math.log(1024)),u.length-1),v=n/Math.pow(1024,i);return`${v.toFixed(v>=10||i===0?0:1)} ${u[i]}`}
+const _urlCache=new WeakMap();
+function urlFor(f){let u=_urlCache.get(f);if(!u){u=URL.createObjectURL(f);_urlCache.set(f,u)}return u}
+function idFor(f,i){return`${i}-${f.name}-${f.size}-${f.lastModified}`}
+function imageFiles(list){return Array.from(list||[]).filter(f=>f.type.startsWith("image/")||okTypes.includes(f.type))}
+function addFiles(list,mode){const imgs=imageFiles(list);if(!imgs.length){toast("No supported image files found.");return}state.files=mode==="single"?[imgs[0]]:imgs;state.results=[];renderQueue();renderResults();stats();progress(0,`Ready to process ${state.files.length} image${state.files.length===1?"":"s"}.`);status(`${state.files.length} image${state.files.length===1?"":"s"} selected. Click Generate Master Prompts.`)}
+function progress(done,label){const total=state.files.length,p=total?Math.round(done/total*100):0;els.bar.style.width=p+"%";els.progressPercent.textContent=p+"%";els.progressLabel.textContent=label||(total?`${done} of ${total} completed`:"No images selected")}
+function stats(){els.fileCount.textContent=state.files.length;els.doneCount.textContent=state.results.filter(x=>x.status==="done").length;els.errorCount.textContent=state.results.filter(x=>x.status==="error").length}
+function normalizeModelName(name){return String(name||"").replace(/^models\//,"")}
+function prettyModelName(name){return normalizeModelName(name).replace(/-/g," ").replace(/\b\w/g,c=>c.toUpperCase())}
+
+/* ===================== API KEY POOL + MODEL LIST ===================== */
+const POOL={keys:[],rr:0};
+const mk=k=>({key:k,bad:false,cool:{}});
+const maskKey=k=>k.slice(0,6)+"…"+k.slice(-4);
+const KEYS_LS="mp_api_keys",MODELS_LS="mp_models";
+const DEFAULT_MODELS=["gemini-3.8-flash","gemini-3.6-flash","gemini-3.5-flash-lite","gemini-3.1-flash-lite"];
+const RETIRED_MODEL_RE=/^gemini-(1\.5|2\.0)/;
+let MODELS=[];
+function saveKeys(){storageSet(KEYS_LS,JSON.stringify(POOL.keys.map(k=>k.key)))}
+function saveModels(){storageSet(MODELS_LS,JSON.stringify(MODELS.map(m=>m.id)))}
+function loadKeysModels(){
+  try{POOL.keys=JSON.parse(storageGet(KEYS_LS)||"[]").filter(k=>typeof k==="string"&&k).map(mk)}catch{POOL.keys=[]}
+  const legacy=storageGet(STORAGE_KEY);
+  if(legacy&&!POOL.keys.some(k=>k.key===legacy)){POOL.keys.push(mk(legacy));saveKeys()}
+  let arr=null;
+  try{const raw=storageGet(MODELS_LS);arr=raw===null?null:JSON.parse(raw)}catch{}
+  let list=(Array.isArray(arr)?arr:[...DEFAULT_MODELS]).map(String).filter(id=>!RETIRED_MODEL_RE.test(id));
+  if(!list.length)list=[...DEFAULT_MODELS];
+  MODELS=list.map(id=>({id,dead:false}));
+}
+function normalizeModelId(n){return String(n||"").trim().toLowerCase().replace(/\s+/g,"-").replace(/^models\//,"")}
+function liveKeys(){return POOL.keys.filter(k=>!k.bad)}
+function modelCandidates(){return MODELS.filter(m=>!m.dead).map(m=>m.id)}
+function autoModelCandidates(){return modelCandidates()}
+function stableLabel(model){return prettyModelName(model)}
+function getSelectedModel(){return els.model.value||"auto"}
+function renderModelSelects(){
+  const opts=MODELS.map(m=>`<option value="${esc(m.id)}">${esc(prettyModelName(m.id))}</option>`).join("");
+  const cur=els.model.value;
+  els.model.innerHTML=`<option value="auto">Auto — use model priority list</option>${opts}`;
+  els.model.value=Array.from(els.model.options).some(o=>o.value===cur)?cur:"auto";
+  if(els.customPromptModel){
+    const c2=els.customPromptModel.value;
+    els.customPromptModel.innerHTML=`<option value="inherit">Use current Model setting</option><option value="auto">Auto — priority list</option>${opts}`;
+    els.customPromptModel.value=Array.from(els.customPromptModel.options).some(o=>o.value===c2)?c2:"inherit";
+  }
+}
+function renderKeyStatus(){
+  const live=liveKeys().length,total=POOL.keys.length;
+  const kc=$("keyCount");if(kc)kc.textContent=`${live} active`;
+  els.keyStatus.textContent=total
+    ?`${live} of ${total} key${total===1?"":"s"} ready · ${modelCandidates().length} model${modelCandidates().length===1?"":"s"} in priority list. Keys rotate automatically when a limit is hit.`
+    :"No API key yet. Click “Add API” and paste your Google AI Studio key(s).";
+  if($("ov").classList.contains("show"))renderApiModal();
+  updateCustomApiStatus();
+}
+function renderApiModal(){
+  $("keyList").innerHTML=POOL.keys.map((k,i)=>{
+    const cd=Object.values(k.cool).some(t=>t>Date.now());
+    return `<div class="mrow"><span class="grow">#${i+1} ${esc(maskKey(k.key))}</span><span class="tag ${k.bad?"bad":cd?"warn":"ok"}">${k.bad?"invalid":cd?"cooldown":"active"}</span><button data-dk="${i}" title="Delete key">✕</button></div>`;
+  }).join("")||'<div class="inline-note">No keys saved.</div>';
+  $("modelList").innerHTML=MODELS.map((m,i)=>`<div class="mrow"><span class="grow">${i+1}. ${esc(m.id)}</span><span class="tag ${m.dead?"bad":"ok"}">${m.dead?"not found":"ready"}</span><button class="mv" data-mu="${i}" title="Move up">▲</button><button class="mv" data-md="${i}" title="Move down">▼</button><button data-dm="${i}" title="Remove model">✕</button></div>`).join("")||'<div class="inline-note">No models in the list. Add one above.</div>';
+  $("keyList").querySelectorAll("[data-dk]").forEach(b=>b.onclick=()=>{POOL.keys.splice(+b.dataset.dk,1);saveKeys();renderKeyStatus()});
+  $("modelList").querySelectorAll("[data-dm]").forEach(b=>b.onclick=()=>{MODELS.splice(+b.dataset.dm,1);saveModels();renderModelSelects();renderKeyStatus()});
+  $("modelList").querySelectorAll("[data-mu]").forEach(b=>b.onclick=()=>{const i=+b.dataset.mu;if(i>0){[MODELS[i-1],MODELS[i]]=[MODELS[i],MODELS[i-1]];saveModels();renderModelSelects();renderApiModal()}});
+  $("modelList").querySelectorAll("[data-md]").forEach(b=>b.onclick=()=>{const i=+b.dataset.md;if(i<MODELS.length-1){[MODELS[i+1],MODELS[i]]=[MODELS[i],MODELS[i+1]];saveModels();renderModelSelects();renderApiModal()}});
+}
+function setTab(t){$("paneK").style.display=t==="k"?"":"none";$("paneM").style.display=t==="m"?"":"none";$("tabK").classList.toggle("on",t==="k");$("tabM").classList.toggle("on",t==="m")}
+function openApi(tab){$("ov").classList.add("show");setTab(tab||"k");renderApiModal()}
+window.openApi=openApi;
+function addKeys(text){
+  const have=new Set(POOL.keys.map(k=>k.key));
+  const found=String(text||"").match(/AIza[\w-]{30,}|AQ\.[\w.-]{20,}/g)||[];
+  let n=0;
+  for(const k of found){if(!have.has(k)){have.add(k);POOL.keys.push(mk(k));n++}}
+  saveKeys();renderKeyStatus();return n;
+}
+async function testAllKeys(){
+  if(!POOL.keys.length){toast("Add an API key first.");return}
+  els.testKey.disabled=true;els.testKey.textContent="Testing…";
+  for(const k of POOL.keys){
+    try{const r=await fetch("https://generativelanguage.googleapis.com/v1beta/models?pageSize=1",{headers:{"x-goog-api-key":k.key}});k.bad=!r.ok&&(r.status===400||r.status===401||r.status===403);if(r.ok)k.bad=false}catch{}
+  }
+  els.testKey.disabled=false;els.testKey.textContent="Test All Keys";
+  renderKeyStatus();toast(`Key test finished — ${liveKeys().length}/${POOL.keys.length} working.`);
+}
+function keyOrder(model){
+  const now=Date.now();
+  const ready=liveKeys().filter(k=>(k.cool[model]||0)<=now);
+  if(!ready.length)return [];
+  const s=(POOL.rr++)%ready.length;
+  return ready.slice(s).concat(ready.slice(0,s));
+}
+function soonestCooldown(models){
+  const now=Date.now();let t=Infinity;
+  for(const k of liveKeys())for(const m of models){const c=k.cool[m]||0;if(c>now)t=Math.min(t,c-now)}
+  return t===Infinity?0:t;
+}
+async function geminiGenerate(model,body){
+  if(!liveKeys().length)throw new Error("No valid API key. Add a Google AI Studio key from My API.");
+  const order=keyOrder(model);
+  if(!order.length)throw new Error(`429 rate limit: all API keys are cooling down for ${model}.`);
+  const endpoint=`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
+  let lastErr=null;
+  for(const k of order){
+    let res,json;
+    try{
+      res=await fetch(endpoint,{method:"POST",headers:{"Content-Type":"application/json","x-goog-api-key":k.key},body:JSON.stringify(body)});
+      json=await res.json().catch(()=>({}));
+    }catch(e){lastErr=new Error("Failed to fetch — network issue.");continue}
+    if(res.ok)return json;
+    const msg=json?.error?.message||`Request failed with status ${res.status}.`;
+    lastErr=new Error(msg);
+    if(/API key not valid|API_KEY_INVALID|invalid api key/i.test(msg)||res.status===401||(res.status===403&&/api key|api_key|leaked|suspended|consumer/i.test(msg))){k.bad=true;renderKeyStatus();continue}
+    if(res.status===429){k.cool[model]=Date.now()+30000;renderKeyStatus();continue}
+    if(res.status===404){const m=MODELS.find(x=>x.id===model);if(m)m.dead=true;renderKeyStatus();throw new Error(`Model ${model} not found (404).`)}
+    if(res.status>=500)continue;
+    throw lastErr;
+  }
+  throw lastErr||new Error("Request failed.");
+}
+
+function renderQueue(active=-1){
+  if(!state.files.length){els.queue.innerHTML="";return}
+  els.queue.innerHTML=state.files.map((f,i)=>{const r=state.results.find(x=>x.id===idFor(f,i));let s=i===active?"working":"waiting";if(r?.status==="done")s="done";if(r?.status==="error")s="error";const label=s==="working"?"Analyzing":s==="done"?"Done":s==="error"?"Error":"Waiting";const modelInfo=r?.model?` • ${prettyModelName(r.model)}`:"";return`<div class="mini"><img src="${urlFor(f)}" alt=""><div class="mini-name" title="${esc(f.name)}">${esc(f.name)}</div><div class="mini-state ${s}" title="${esc(modelInfo)}">${label}${esc(modelInfo)}</div></div>`}).join("")
+}
+function renderResults(){
+  if(!state.results.length){els.results.innerHTML=`<div class="empty"><div class="empty-icon">AI</div><h3>Your results will appear here</h3><p>Each uploaded image will generate a separate prompt card with preview, editable prompt text, copy button, and save button.</p></div>`;return}
+  els.results.innerHTML=`<div class="list">${state.results.map(card).join("")}</div>`;
+  state.results.forEach((_,i)=>{const t=$("prompt-"+i);if(t)t.addEventListener("input",()=>state.results[i].prompt=t.value)})
+}
+function card(item,i){
+  const title=esc(item.file?.name||`Image ${i+1}`),size=item.file?`${bytes(item.file.size)} | ${item.file.type||"image"}`:"",img=item.preview?`<img src="${item.preview}" alt="${title}">`:"";
+  const modelLabel=item.model?prettyModelName(item.model):"Model not recorded";
+  const badge=`<div class="model-badge"><span class="dot"></span> Generated with ${esc(modelLabel)}</div>`;
+  if(item.status==="error")return`<article class="card"><div class="preview">${img}</div><div><div class="meta"><div class="title"><strong>${title}</strong><span>${size}</span>${badge}</div><div class="tools"><button class="btn" onclick="retryPrompt(${i})">Retry</button></div></div><div class="err">${esc(item.error||"Unable to process this image.")}</div></div></article>`;
+  return`<article class="card"><div class="preview">${img}</div><div><div class="meta"><div class="title"><strong>${title}</strong><span>${size}</span>${badge}</div><div class="tools"><button class="btn" onclick="copyPrompt(${i})">Copy Prompt</button><button class="btn" onclick="downloadPrompt(${i})">Save TXT</button></div></div><textarea class="prompt" id="prompt-${i}">${esc(item.prompt||"")}</textarea></div></article>`
+}
+function readBase64(file){return new Promise((res,rej)=>{const r=new FileReader();r.onerror=()=>rej(new Error("Could not read the selected image file."));r.onload=()=>res(String(r.result||"").split(",")[1]||"");r.readAsDataURL(file)})}
+function loadImageFromFile(file){return new Promise((res,rej)=>{const url=URL.createObjectURL(file);const img=new Image();img.onload=()=>{URL.revokeObjectURL(url);res(img)};img.onerror=()=>{URL.revokeObjectURL(url);rej(new Error("Could not preview or convert this image. Try PNG, JPG, or WEBP."))};img.src=url})}
+async function getImagePayload(file){
+  try{
+    if(file.type==="image/svg+xml")return {mimeType:file.type,data:await readBase64(file)};
+    const img=await loadImageFromFile(file);
+    const maxSide=1280;
+    const scale=Math.min(1,maxSide/Math.max(img.naturalWidth||img.width,img.naturalHeight||img.height));
+    const width=Math.max(1,Math.round((img.naturalWidth||img.width)*scale));
+    const height=Math.max(1,Math.round((img.naturalHeight||img.height)*scale));
+    const canvas=document.createElement("canvas");
+    canvas.width=width;canvas.height=height;
+    const ctx=canvas.getContext("2d");
+    ctx.fillStyle="#ffffff";ctx.fillRect(0,0,width,height);
+    ctx.drawImage(img,0,0,width,height);
+    const dataUrl=canvas.toDataURL("image/jpeg",0.78);
+    return {mimeType:"image/jpeg",data:dataUrl.split(",")[1]||""};
+  }catch{
+    return {mimeType:file.type||"image/png",data:await readBase64(file)};
+  }
+}
+function wait(ms){return new Promise(resolve=>setTimeout(resolve,ms))}
+/* ===== Pause / Resume (main page + Custom Prompt page) ===== */
+const PAUSE={main:false,custom:false};
+function pauseBtnOf(kind){return $(kind==="main"?"pauseBtn":"customPauseBtn")}
+function pauseUI(kind){const b=pauseBtnOf(kind);if(!b)return;b.textContent=PAUSE[kind]?"▶ Resume":"⏸ Pause";b.classList.toggle("paused",!!PAUSE[kind])}
+function pauseReset(kind,running){PAUSE[kind]=false;const b=pauseBtnOf(kind);if(b)b.disabled=!running;pauseUI(kind)}
+function togglePause(kind){
+  PAUSE[kind]=!PAUSE[kind];pauseUI(kind);
+  toast(PAUSE[kind]?"Paused — running requests finish, nothing new starts. Press Resume to continue.":"Resumed.");
+  if(PAUSE[kind])pauseNote(kind);
+}
+function pauseNote(kind){
+  if(kind==="main"){status("⏸ Paused — press Resume to continue.");if(els.progressLabel)els.progressLabel.textContent="⏸ Paused — press Resume"}
+  else if(els.customProgress)els.customProgress.textContent="⏸ Paused — your prompts so far are safe. Press Resume to continue.";
+}
+async function waitIfPaused(kind){
+  if(!PAUSE[kind])return;
+  const stopped=()=>kind==="main"?state.stop:customState.stopRequested;
+  let last=0;
+  while(PAUSE[kind]&&!stopped()){
+    if(Date.now()-last>1200){last=Date.now();pauseNote(kind)}
+    await wait(250);
+  }
+}
+function analysisInstruction(){
+  const depth={professional:"Write a polished professional master prompt in one strong paragraph plus a concise Negative Prompt line.",ultra:"Write an ultra-detailed production-ready master prompt with rich visual direction, then add a concise Negative Prompt line.",compact:"Write a clean, concise but still useful master prompt in one paragraph plus a short Negative Prompt line."}[els.depth.value];
+  const extra=els.extra.value.trim();
+  const ratio=els.ratio?.value||"auto";
+  const ratioInstruction=ratio==="auto"?"Preserve the source image's natural aspect ratio and composition proportions unless the reference clearly suggests another format.":`The final prompt must be designed for a ${ratio} aspect ratio. Adapt composition, framing, spacing, subject placement, and negative space to fit ${ratio} without stretching or cropping important elements.`;
+  return `You are an expert image-to-prompt analyst for AI image generation.
+Analyze the uploaded image carefully and generate a ready-to-use master prompt that can recreate a similar visual direction without copying protected or trademarked content.
+
+Requirements:
+- Do not write a short caption.
+- Identify the image/design type when relevant: poster, packaging, logo, product design, illustration, character, pattern, artwork, photo, UI, typography design, or other visual category.
+- Describe subject, scene, composition, framing, camera angle or perspective, art style, design system, layout, color palette, background, lighting, mood, materials, texture, typography if visible, graphic elements, visual hierarchy, and overall artistic direction.
+- If visible text, brand names, logos, copyrighted characters, or trademarks appear, describe them generically unless the user requested descriptive analysis only. Do not instruct the model to reproduce exact trademarks.
+- Make the prompt original and usable for creating a similar style, not a direct copy.
+- Include quality language such as clean detail, professional layout, high resolution, balanced composition, sharp edges, accurate typography treatment when relevant.
+- ${ratioInstruction}
+- End with a Negative Prompt line that prevents blurry output, distorted anatomy, broken text, poor spelling, low resolution, artifacts, copied logos, watermark, and clutter.
+- ${depth}${extra?`\n\nAdditional user instruction: ${extra}`:""}`;
+}
+async function callGeminiOnce(payload,model){
+  const body={contents:[{role:"user",parts:[{text:analysisInstruction()},{inline_data:{mime_type:payload.mimeType,data:payload.data}}]}],generationConfig:{temperature:.35,topP:.92,maxOutputTokens:4096}};
+  const json=await geminiGenerate(model,body);
+  const text=json?.candidates?.[0]?.content?.parts?.map(p=>p.text||"").join("\n").trim();
+  if(!text)throw new Error("The model did not return a prompt. Try another image or model.");
+  return text;
+}
+function sgPause(conc){const v=$("batchPause")?.value||"0";return v==="auto"?5000*Math.max(1,conc):(Number(v)||0)*1000}
+async function callGeminiGroup(files,model){
+  const payloads=await Promise.all(files.map(getImagePayload)),n=files.length;
+  const candidates=model==="auto"?modelCandidates():[model];
+  const parts=[{text:analysisInstruction()+`\n\nYou receive ${n} images in order. Return ONLY a valid JSON array of exactly ${n} strings. String k is the complete master prompt (with its Negative Prompt line) for image k. No markdown, no commentary.`}];
+  payloads.forEach((p,k)=>{parts.push({text:`Image ${k+1}:`});parts.push({inline_data:{mime_type:p.mimeType,data:p.data}})});
+  const body={contents:[{role:"user",parts}],generationConfig:{temperature:.35,topP:.92,maxOutputTokens:Math.min(16000,3000*n),responseMimeType:"application/json"}};
+  let last=null;
+  for(const m of candidates){
+    if(MODELS.find(x=>x.id===m)?.dead)continue;
+    try{
+      const json=await geminiGenerate(m,body);
+      const t=json?.candidates?.[0]?.content?.parts?.map(p=>p.text||"").join("").trim()||"";
+      let a=null;try{a=JSON.parse(t)}catch{const mm=t.match(/\[[\s\S]*\]/);if(mm)try{a=JSON.parse(mm[0])}catch{}}
+      if(Array.isArray(a))return {list:a.map(x=>typeof x==="string"?x.trim():String(x?.prompt||"").trim()),model:m};
+      last=new Error("Group response was not a JSON array.");
+    }catch(e){last=e}
+  }
+  throw last||new Error("Group request failed.");
+}
+async function callGemini(file,model){
+  if(!liveKeys().length)throw new Error("No valid API key. Add a Google AI Studio key from My API.");
+  const payload=await getImagePayload(file);
+  const candidates=model==="auto"?modelCandidates():[model];
+  if(!candidates.length)throw new Error("No models in the priority list. Add a model from My API → Models.");
+  let lastError=null;
+  const ROUNDS=3;
+  for(let round=1;round<=ROUNDS;round++){
+    for(const currentModel of candidates){
+      if(model==="auto"&&MODELS.find(m=>m.id===currentModel)?.dead)continue;
+      if(!liveKeys().length)throw new Error("No valid API key. Add a Google AI Studio key from My API.");
+      try{
+        if(model==="auto")status(`Trying ${prettyModelName(currentModel)}${round>1?` (round ${round})`:""}...`);
+        const prompt=await callGeminiOnce(payload,currentModel);
+        {const n=$("nowStat");if(n)n.textContent="Using: "+prettyModelName(currentModel)}return {prompt,model:currentModel};
+      }catch(err){lastError=err}
+    }
+    if(round<ROUNDS&&/429|rate|quota|cooling/i.test(String(lastError?.message||""))){
+      const w=soonestCooldown(candidates);
+      status("All keys are at their limit. Waiting for a key to recover...");
+      await wait(Math.min(Math.max(w+300,2500),31000));
+    }else if(round<ROUNDS&&/high demand|overloaded|temporarily|try again|unavailable|50\d|fetch|network/i.test(String(lastError?.message||""))){
+      await wait(2000);
+    }else break;
+  }
+  throw lastError||new Error("Unable to generate prompt right now.");
+}
+function friendly(e){const m=String(e?.message||e||"Unknown error.");if(/API key not valid|invalid api key|API_KEY_INVALID/i.test(m))return"Invalid API key. Open My API, remove the bad key and add a working Google AI Studio key.";if(/high demand|overloaded|temporarily|try again later|503|500/i.test(m))return"The selected model is temporarily busy. The tool retried automatically. Please wait a minute and press Retry, or choose another available model.";if(/no longer available|not found|not supported|unsupported|model.*not/i.test(m))return"The selected model is not available for your keys. Open My API → Models and remove it or add another model.";if(/quota|rate limit|exceeded|429/i.test(m))return"API quota or rate limit reached. Add more API keys in My API, wait a little, or reduce bulk size.";if(/fetch|network|Failed to fetch/i.test(m))return"Network/browser request issue. Check internet, browser permissions, and that the file is opened in a modern browser.";if(/mime|unsupported|image|preview|convert/i.test(m))return"The image could not be processed. The tool converts most images to JPEG, but if this continues, try PNG or JPG.";return m}
+
+async function generate(){
+  if(state.isGenerating)return;
+  if(!liveKeys().length){toast("Add your Google AI Studio API key first.");status("Missing API key. Click My API and add your key.");openApi("k");return}
+  if(!state.files.length){toast("Please upload an image or folder first.");status("No image selected. Upload single image or bulk folder.");return}
+  const model=getSelectedModel();
+  if(model==="auto"&&!modelCandidates().length){toast("No models in the list. Add one in My API → Models.");openApi("m");return}
+
+  if(state.results.some(x=>x.status==="done")&&!confirm("Starting again will clear the prompts already generated on this page.\n\nDownload CSV/TXT first if you need them. Continue?"))return;
+  state.isGenerating=true;state.results=[];renderResults();stats();
+  els.generate.disabled=true;els.generate.textContent="Analyzing Images...";$("stopBtn").disabled=false;state.stop=false;pauseReset("main",true);
+
+  const files=[...state.files];
+  const concurrency=Math.max(1,Math.min(Number($("concurrency")?.value)||3,files.length));
+  const fpr=Math.max(1,Number($("filesPerReq")?.value)||1);
+  const mode=concurrency===1?"safe":"fast";
+  let completed=0;
+
+  const processOne=async(i)=>{
+    const file=files[i],preview=URL.createObjectURL(file),id=idFor(file,i);
+    const temp={id,file,preview,status:"working",model:model==="auto"?"Auto":model};
+    state.results.push(temp);
+    renderResults();renderQueue(i);
+    status(`Analyzing ${file.name}...`);
+
+    try{
+      const result=await callGemini(file,model);
+      temp.prompt=result.prompt;
+      temp.model=result.model;
+      temp.status="done";
+      status(`Generated ${file.name} with ${prettyModelName(result.model)}.`);
+    }catch(err){
+      temp.status="error";
+      temp.error=friendly(err);
+      status(`Error on ${file.name}: ${temp.error}`);
+    }finally{
+      completed++;
+      stats();renderResults();renderQueue(-1);
+      progress(completed,`${completed} of ${files.length} completed`);
+    }
+  };
+
+  {
+    const groups=[];for(let st=0;st<files.length;st+=fpr)groups.push(Array.from({length:Math.min(fpr,files.length-st)},(_,q)=>st+q));
+    let gi=0;
+    const gworker=async()=>{
+      while(true){
+        await waitIfPaused("main");if(state.stop)return;const g=gi++;if(g>=groups.length)return;
+        const idxs=groups[g];let res=null;
+        if(idxs.length>1){status(`Analyzing ${idxs.length} images in one request...`);try{res=await callGeminiGroup(idxs.map(i=>files[i]),model)}catch{res=null}}
+        for(let k=0;k<idxs.length;k++){
+          const i=idxs[k],p=res&&res.list.length===idxs.length?res.list[k]:"";
+          if(p){const file=files[i];state.results.push({id:idFor(file,i),file,preview:URL.createObjectURL(file),status:"done",prompt:p,model:res.model});completed++;stats();renderResults();progress(completed,`${completed} of ${files.length} completed`)}
+          else{await waitIfPaused("main");await processOne(i)}
+        }
+        const ps=sgPause(concurrency);if(ps>0&&gi<groups.length&&!state.stop){status(`Break ${Math.round(ps/1000)}s to stay under the limit...`);await wait(ps)}
+      }
+    };
+    await Promise.all(Array.from({length:Math.min(concurrency,groups.length)},()=>gworker()));
+  }
+
+  // ===== AUTO RETRY: keep retrying failed images until Errors = 0 (max rounds) =====
+  const failedItems=()=>state.results.filter(x=>x.status==="error");
+  let round=0;
+  while(autoRetryOn()&&!state.stop&&failedItems().length&&round<AUTO_RETRY_ROUNDS&&liveKeys().length){
+    round++;
+    const failed=failedItems();
+    status(`Auto retry round ${round}: retrying ${failed.length} failed image${failed.length===1?"":"s"}...`);
+    els.progressLabel.textContent=`Auto retry ${round} • ${failed.length} failed`;
+    await wait(Math.min(2500*round,15000));
+    if(state.stop)break;
+    let nx=0;
+    const retryWorker=async()=>{
+      while(true){
+        await waitIfPaused("main");if(state.stop)return;
+        const k=nx++;if(k>=failed.length)return;
+        await retryItem(failed[k]);
+        stats();renderResults();
+      }
+    };
+    await Promise.all(Array.from({length:mode==="safe"?1:Math.min(concurrency,failed.length)},()=>retryWorker()));
+  }
+
+  state.isGenerating=false;
+  els.generate.disabled=false;els.generate.textContent="⚡ Generate Master Prompts";$("stopBtn").disabled=true;pauseReset("main",false);
+  stats();renderResults();renderQueue(-1);
+  const errLeft=failedItems().length;
+  progress(completed,state.stop?"Stopped by user":errLeft?`Finished — ${errLeft} still failed`:"All images processed — 0 errors");
+  const acm=$("autoCsvMain");
+  if(errLeft){
+    state.csvPending=true;
+    toast(`${errLeft} image${errLeft===1?"":"s"} still failed${autoRetryOn()?" after auto retry":" (Auto Retry is OFF)"}. CSV will download automatically once errors reach 0 — press Retry / Retry Failed.`);
+  }else{
+    state.csvPending=false;
+    toast("Prompt generation complete — 0 errors.");
+    if(acm&&acm.checked&&completedResults().length)setTimeout(exportSHEET,400);
+  }
+}
+const AUTO_RETRY_ROUNDS=20; // safety cap so a permanently failing item cannot loop forever
+const autoRetryOn=()=>{const el=$("autoRetryMain");return el?el.checked:true};
+async function retryItem(item){
+  const selected=getSelectedModel();
+  const model=item.model&&item.model!=="Auto"&&MODELS.some(m=>m.id===item.model)?item.model:selected;
+  item.status="working";
+  try{const r=await callGemini(item.file,model);item.prompt=r.prompt;item.model=r.model;item.status="done";delete item.error}
+  catch(err){item.status="error";item.error=friendly(err)}
+}
+async function copyText(text){try{await navigator.clipboard.writeText(text);return true}catch{const a=document.createElement("textarea");a.value=text;document.body.appendChild(a);a.select();const ok=document.execCommand("copy");a.remove();return ok}}
+window.copyPrompt=async i=>{const item=state.results[i];if(!item?.prompt)return;toast(await copyText(item.prompt)?"Prompt copied.":"Could not copy prompt.")};
+window.downloadPrompt=i=>{const item=state.results[i];if(!item?.prompt)return;download(`${clean((item.file?.name||`image-${i+1}`).replace(/\.[^.]+$/,""))}-master-prompt.txt`,item.prompt)};
+async function retryAllFailed(){
+  if(state.isGenerating)return;
+  const failedItems=()=>state.results.filter(x=>x.status==="error");
+  if(!failedItems().length){toast("No failed images to retry.");return}
+  if(!liveKeys().length){toast("Add your API key first.");openApi("k");return}
+  state.isGenerating=true;state.stop=false;$("stopBtn").disabled=false;pauseReset("main",true);els.generate.disabled=true;
+  const mode=els.processingMode?.value||"fast";
+  let round=0;
+  while(!state.stop&&failedItems().length&&round<AUTO_RETRY_ROUNDS&&liveKeys().length&&(round===0||autoRetryOn())){
+    round++;
+    const failed=failedItems();
+    status(`Retry round ${round}: retrying ${failed.length} failed image${failed.length===1?"":"s"}...`);
+    els.progressLabel.textContent=`Retry ${round} • ${failed.length} failed`;
+    if(round>1)await wait(Math.min(2500*round,15000));
+    let nx=0;
+    const w=async()=>{while(true){await waitIfPaused("main");if(state.stop)return;const k=nx++;if(k>=failed.length)return;await retryItem(failed[k]);stats();renderResults()}};
+    await Promise.all(Array.from({length:mode==="safe"?1:Math.min(4,failed.length)},()=>w()));
+  }
+  state.isGenerating=false;els.generate.disabled=false;$("stopBtn").disabled=true;pauseReset("main",false);
+  stats();renderResults();renderQueue(-1);
+  const errLeft=failedItems().length;
+  els.progressLabel.textContent=state.stop?"Stopped by user":errLeft?`Finished — ${errLeft} still failed`:"All images processed — 0 errors";
+  if(errLeft){state.csvPending=true;toast(`${errLeft} image${errLeft===1?"":"s"} still failed. Press Retry Failed again.`)}
+  else{
+    state.csvPending=false;toast("All errors fixed — 0 errors.");
+    const acm=$("autoCsvMain");
+    if(acm&&acm.checked&&completedResults().length)setTimeout(exportSHEET,400);
+  }
+}
+window.retryPrompt=async i=>{
+  const item=state.results[i];if(!item?.file||state.isGenerating)return;
+  const selected=getSelectedModel(),model=item.model&&item.model!=="Auto"&&MODELS.some(m=>m.id===item.model)?item.model:selected;
+  if(!liveKeys().length){toast("Add your API key first.");openApi("k");return}
+  if(!model){toast("Please select a model first.");return}
+  state.isGenerating=true;item.error="Retrying...";item.status="working";renderResults();status(`Retrying ${item.file.name} with ${prettyModelName(model)}...`);
+  try{const result=await callGemini(item.file,model);item.prompt=result.prompt;item.model=result.model;item.status="done";delete item.error;status(`Generated prompt for ${item.file.name} with ${prettyModelName(result.model)}.`)}
+  catch(err){item.status="error";item.error=friendly(err);status(`Error on ${item.file.name}: ${friendly(err)}`)}
+  state.isGenerating=false;stats();renderResults();renderQueue(-1);
+  if(state.csvPending&&!state.results.some(x=>x.status==="error")){
+    state.csvPending=false;
+    const acm=$("autoCsvMain");
+    if(acm&&acm.checked&&completedResults().length){toast("All errors fixed — downloading CSV.");setTimeout(exportSHEET,400)}
+  }
+};
+
+const CP_GEN_HTML=`<svg class="ic" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.2 6.3L20.5 10l-6.3 1.7L12 18l-2.2-6.3L3.5 10l6.3-1.7z"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9z"/></svg>Generate Bulk Prompts`;
+const customState={samples:[],prompts:[],perImage:false,thumbs:[],running:false,stopRequested:false,stopFn:null};
+
+function updateCustomApiStatus(){
+  if(!els.customApiStatus)return;
+  const live=liveKeys().length,total=POOL.keys.length,m=getSelectedModel();{const p=$("cpKeyPill");if(p)p.textContent=`${live} key${live===1?"":"s"} active`}
+  els.customApiStatus.innerHTML=live
+    ?`<strong>API ready:</strong> ${live} of ${total} key${total===1?"":"s"} rotate automatically. Current model: ${esc(m==="auto"?"Auto priority list":prettyModelName(m))}. <button type="button" class="link-btn" onclick="openApi('k')">Manage API &amp; Models</button>`
+    :`<strong>API key needed:</strong> add your Google AI Studio key(s) once — the Custom Prompt page uses the same keys. <button type="button" class="link-btn" onclick="openApi('k')">Add API key</button>`;
+}
+function openCustomPrompt(){
+  if(!els.customPromptModal)return;
+  updateCustomApiStatus();
+  renderCustomSamples();
+  renderCustomPromptList();
+  els.customPromptModal.classList.add("show");
+  els.customPromptModal.setAttribute("aria-hidden","false");
+  document.body.style.overflow="hidden";
+  requestAnimationFrame(()=>{els.customPromptModal.scrollTop=0;els.customUserInstruction?.focus();});
+}
+function closeCustomPrompt(){
+  if(!els.customPromptModal||customState.running)return;
+  els.customPromptModal.classList.remove("show");
+  els.customPromptModal.setAttribute("aria-hidden","true");
+  document.body.style.overflow="";
+}
+function renderCustomSamples(){
+  const count=customState.samples.length;
+  els.customSampleCount.textContent=count?`${count} sample image${count===1?"":"s"} selected.`:"No sample images selected.";
+  els.customSamplePreview.innerHTML=customState.samples.map((file,i)=>{
+    const url=urlFor(file);
+    return `<div class="custom-sample-thumb" title="${esc(file.name)}"><img src="${url}" alt="Sample ${i+1}"><button type="button" class="custom-sample-remove" data-remove-sample="${i}" title="Remove">×</button></div>`;
+  }).join("");
+}
+function updateCustomBar(){const b=$("customBar");if(!b)return;const t=getCustomPromptTotal();const tt=customState.perImage?t*((customState.groupFiles||customState.samples).length||1):t;b.style.width=customState.prompts.length?Math.min(100,Math.round(getCustomFlat().length/tt*100))+"%":"0%"}
+function getCustomFlat(){return customState.prompts.filter(Boolean).flat()}
+function cpItemHtml(p,i){return `<article class="custom-prompt-item"><div class="custom-prompt-number">${i+1}</div><div class="custom-prompt-main"><div class="custom-prompt-top"><span class="cp-label">Prompt ${i+1}</span><div class="cp-tools"><button class="btn cp-btn copy" type="button" data-cp-copy="${i}">Copy Prompt</button><button class="btn cp-btn save" type="button" data-cp-save="${i}">Save TXT</button></div></div><div class="custom-prompt-text">${esc(p)}</div></div></article>`}
+function renderPerImageGroups(){
+  let n=0,out=[],txt=[];
+  (customState.groupFiles||customState.samples).forEach((f,gi)=>{
+    const arr=customState.prompts[gi];if(!Array.isArray(arr)||!arr.length)return;
+    if(!f.isText&&!customState.thumbs[gi])customState.thumbs[gi]=URL.createObjectURL(f);
+    txt.push(f.isText?`=== Demo prompt ${gi+1}: ${f.text} ===`:`=== Image ${gi+1}: ${f.name} ===`);
+    const items=arr.map(p=>{const i=n++;txt.push(`${i+1}. ${p}`);return cpItemHtml(p,i)}).join("");
+    txt.push("");
+    out.push(`<section class="cp-imgcard"><div class="cp-imghead">${f.isText?`<div class="custom-prompt-number">${gi+1}</div><div><b>Demo prompt ${gi+1}</b><span>${esc(f.text.length>160?f.text.slice(0,160)+"…":f.text)} · ${arr.length} prompts</span></div>`:`<img src="${customState.thumbs[gi]}" alt=""><div><b>Image ${gi+1}</b><span>${esc(f.name)} · ${arr.length} prompts</span></div>`}</div>${items}</section>`);
+  });
+  els.customPromptList.innerHTML=out.join("");
+  if(els.customOutput)els.customOutput.value=txt.join("\n\n").trim();
+}
+function renderCustomPromptList(){
+  if(!els.customPromptList)return;
+  const flat=getCustomFlat();
+  if(!flat.length){
+    els.customPromptList.innerHTML='<div class="custom-prompt-list-empty">Generated prompts will appear here one by one with numbering.</div>';
+    if(els.customOutput)els.customOutput.value='';
+    return;
+  }
+  if(customState.perImage){renderPerImageGroups();updateCustomBar();return}
+  els.customPromptList.innerHTML=flat.map((p,i)=>`<article class="custom-prompt-item"><div class="custom-prompt-number">${i+1}</div><div class="custom-prompt-main"><div class="custom-prompt-top"><span class="cp-label">Prompt ${i+1}</span><div class="cp-tools"><button class="btn cp-btn copy" type="button" data-cp-copy="${i}">Copy Prompt</button><button class="btn cp-btn save" type="button" data-cp-save="${i}">Save TXT</button></div></div><div class="custom-prompt-text">${esc(p)}</div></div></article>`).join('');
+  if(els.customOutput)els.customOutput.value=flat.map((p,i)=>`${i+1}. ${p}`).join("\n\n");
+  updateCustomBar();
+}
+
+
+function addCustomSamples(files){
+  const incoming=[...files].filter(f=>f?.type?.startsWith("image/")||okTypes.includes(f?.type));
+  if(!incoming.length){toast("No supported image files found.");return}
+  const seen=new Set(customState.samples.map(f=>`${f.name}|${f.size}|${f.lastModified}`));
+  const accepted=incoming.filter(f=>!seen.has(`${f.name}|${f.size}|${f.lastModified}`));
+  customState.samples=[...customState.samples,...accepted];
+  renderCustomSamples();
+  if(els.customSamplesInput)els.customSamplesInput.value="";
+  toast(`${customState.samples.length} sample image(s) ready.`);
+}
+async function getCustomImagePayload(file,maxSide=640,quality=.6){
+  try{
+    if(file.type==="image/svg+xml")return {mimeType:file.type,data:await readBase64(file)};
+    const img=await loadImageFromFile(file);
+    const scale=Math.min(1,maxSide/Math.max(img.naturalWidth||img.width,img.naturalHeight||img.height));
+    const width=Math.max(1,Math.round((img.naturalWidth||img.width)*scale));
+    const height=Math.max(1,Math.round((img.naturalHeight||img.height)*scale));
+    const canvas=document.createElement("canvas");
+    canvas.width=width;canvas.height=height;
+    const ctx=canvas.getContext("2d");
+    ctx.fillStyle="#ffffff";ctx.fillRect(0,0,width,height);
+    ctx.drawImage(img,0,0,width,height);
+    const dataUrl=canvas.toDataURL("image/jpeg",quality);
+    return {mimeType:"image/jpeg",data:dataUrl.split(",")[1]||""};
+  }catch{
+    return {mimeType:file.type||"image/png",data:await readBase64(file)};
+  }
+}
+function customRatioInstruction(){
+  const ratio=els.customRatio.value;
+  return ratio==="auto"
+    ?"Preserve the natural proportions suggested by the references unless the instruction clearly requires another format."
+    :`Design every prompt for a ${ratio} aspect ratio. Adapt composition, framing, spacing, subject placement, and negative space to ${ratio}.`;
+}
+function customModelCandidates(){
+  const selected=els.customPromptModel.value;
+  if(selected==="inherit"){
+    const current=getSelectedModel();
+    return current==="auto"?autoModelCandidates():[current];
+  }
+  if(selected==="auto")return autoModelCandidates();
+  return [selected];
+}
+function getCustomPromptTotal(){
+  const mode=els.customQuantity?.value||"50";
+  let total=mode==="custom"?Number(els.customQuantityInput?.value):Number(mode);
+  if(!Number.isFinite(total))total=50;
+  return Math.max(1,Math.min(2000,Math.floor(total)));
+}
+function cpMode(){return $("customMode")?.value||"mixed"}
+function cpParseDemo(){
+  const raw=($("customDemoPrompts")?.value||"").replace(/\r/g,"").trim();
+  if(!raw)return [];
+  const parts=/\n\s*\n/.test(raw)?raw.split(/\n\s*\n/):raw.split("\n");
+  return parts.map(x=>x.replace(/\s*\n\s*/g," ").replace(/^\s*(?:\d{1,4}[.)\]:-]|[-•*])\s+/,"").trim()).filter(x=>x.length>3);
+}
+function perPromptInstruction(no,total,batchNo,batchTotal,count,prev,demoText){
+  const u=els.customUserInstruction.value.trim();
+  const avoid=prev.length?`\n\nALREADY CREATED FROM THIS DEMO PROMPT (do not repeat these concepts):\n${prev.slice(-10).map(p=>"- "+p.slice(0,90)).join("\n")}`:"";
+  return `You are a senior creative director and AI image-prompt architect.
+
+The text below is ONE DEMO PROMPT (demo ${no} of ${total}). Study it and extract its core idea: subject theme, concept, mood, visual style, composition logic, color language, rendering finish, typography handling, prompt structure, length, and any fixed rules or suffixes it repeats.
+
+DEMO PROMPT:
+${String(demoText).slice(0,1500)}
+
+Then create ORIGINAL image-generation prompts inspired ONLY by this one demo prompt's idea.
+
+CRITICAL RULES:
+1. Keep the core idea, visual style, structure and level of detail of the demo prompt, but each new prompt must be a fresh, meaningfully different variation (subject, pose, arrangement, composition, decorative details).
+2. Do not copy or lightly reword the demo prompt or any other prompt.
+3. Keep any repeated rules/suffixes that appear in the demo prompt.
+4. Do not mention the demo prompt.
+5. Each item must be a complete, ready-to-use image-generation prompt, not a title or keyword list.
+6. Follow the user's exclusions exactly.
+7. ${customRatioInstruction()}
+8. Return ONLY a valid JSON array of strings. No markdown, no commentary.
+9. Create exactly the requested number of prompts.
+
+USER INSTRUCTION:
+${u||"Create original prompt variations that follow the idea and style of the demo prompt."}
+
+BATCH: ${batchNo} of ${batchTotal} for this demo prompt. Generate exactly ${count} prompts.${avoid}`;
+}
+function customBatchInstruction(batchNumber,totalBatches,requestedCount,avoid){
+  const userInstruction=els.customUserInstruction.value.trim();
+  return `You are a senior creative director and AI image-prompt architect.
+
+The attached images are STYLE REFERENCE SAMPLES. Study them together and extract their shared visual fingerprint:
+- illustration/design language
+- line quality and shape language
+- composition patterns
+- color relationships and palette behavior
+- texture, shading, rendering, and finish
+- typography treatment when relevant
+- level of detail, spacing, framing, and visual hierarchy
+- recurring motifs and overall aesthetic
+
+Then create ORIGINAL image-generation prompts based on the user's instruction below.
+
+CRITICAL RULES:
+1. The samples are references for STYLE, not artwork to copy.
+2. Do not reproduce the exact characters, objects, layouts, text, logos, trademarks, or protected elements from the samples.
+3. Every prompt in this batch must be meaningfully different in subject, concept, composition, pose, arrangement, or decorative details while staying inside the requested style family.
+4. Do not mention that the prompts are based on sample images.
+5. Each item must be a complete, ready-to-use image-generation prompt, not a title, caption, or keyword list.
+6. Keep the visual style consistent across the whole batch.
+7. Follow the user's exclusions exactly.
+8. ${customRatioInstruction()}
+9. Unless the user explicitly asks for mockups, produce standalone artwork concepts with no product mockup.
+10. Return ONLY a valid JSON array of strings. No markdown, no numbering outside the JSON array, no commentary.
+11. Create exactly the requested number of prompts for THIS batch.
+
+USER INSTRUCTION:
+${userInstruction||"Create original prompts that strongly follow the shared visual style of the sample images while varying the subject matter and composition."}
+
+BATCH:
+This is batch ${batchNumber} of ${totalBatches}. Generate exactly ${requestedCount} prompts for this batch.${avoid&&avoid.length?`\n\nALREADY CREATED IN OTHER BATCHES (use clearly different subjects and concepts):\n${avoid.map(p=>"- "+p.slice(0,90)).join("\n")}`:""}
+`;
+}
+async function callCustomGeminiBatch(samplePayloads,model,instruction,count){
+  const parts=[{text:instruction}];
+  samplePayloads.forEach(p=>parts.push({inline_data:{mime_type:p.mimeType,data:p.data}}));
+  const body={
+    contents:[{role:"user",parts}],
+    generationConfig:{temperature:.8,topP:.95,maxOutputTokens:Math.min(16000,Math.max(3000,(count||5)*500)),responseMimeType:"application/json"}
+  };
+  const json=await geminiGenerate(model,body);
+  const text=json?.candidates?.[0]?.content?.parts?.map(p=>p.text||"").join("").trim();
+  if(!text)throw new Error("Gemini returned no bulk prompts.");
+  let parsed=null;
+  try{parsed=JSON.parse(text)}catch{
+    const match=text.match(/\[[\s\S]*\]/);
+    if(match){try{parsed=JSON.parse(match[0])}catch{}}
+  }
+  if(!Array.isArray(parsed))throw new Error("The bulk response was not valid JSON. Please retry this batch.");
+  const prompts=parsed.map(x=>typeof x==="string"?x:(x?.prompt||"")).map(x=>String(x||"").trim()).filter(Boolean);
+  if(!prompts.length)throw new Error("No usable prompts were returned for this batch.");
+  return prompts;
+}
+async function ensureCustomBatchCount(samplePayloads,model,baseInstruction,requestedCount){
+  let collected=[];
+  let round=0;
+  while(collected.length<requestedCount && round<3){
+    round++;
+    const missing=requestedCount-collected.length;
+    const extra=round===1?baseInstruction:`${baseInstruction}\n\nREFILL ROUND ${round}: The previous response supplied too few usable prompts. Return exactly ${missing} ADDITIONAL prompts only. They must be new and not duplicate earlier concepts.`;
+    const got=await callCustomGeminiWithRetry(samplePayloads,model,extra,round===1?requestedCount:missing);
+    for(const p of got){
+      if(collected.length>=requestedCount)break;
+      const normalized=p.toLowerCase().replace(/\s+/g," ").trim();
+      if(!collected.some(x=>x.toLowerCase().replace(/\s+/g," ").trim()===normalized))collected.push(p);
+    }
+  }
+  if(collected.length<requestedCount)throw new Error(`Gemini returned only ${collected.length} of ${requestedCount} prompts for this batch after retries.`);
+  return collected.slice(0,requestedCount);
+}
+async function callCustomGeminiWithRetry(samplePayloads,model,instruction,count){
+  let lastError=null;
+  for(let attempt=1;attempt<=2;attempt++){
+    try{return await callCustomGeminiBatch(samplePayloads,model,instruction,count)}
+    catch(err){
+      lastError=err;
+      const msg=String(err?.message||"");
+      if(!/high demand|overloaded|temporarily|try again later|unavailable|not found|not supported|unsupported|503|500|429|rate/i.test(msg))break;
+      if(attempt<2)await wait(600);
+    }
+  }
+  throw lastError||new Error("Bulk generation failed.");
+}
+function autoCustomCsv(){
+  const t=$("autoCsvCustom");
+  if(t&&t.checked&&customState.prompts.length&&els.customDownloadCsvBtn)setTimeout(()=>els.customDownloadCsvBtn.click(),400);
+}
+async function generateCustomPrompts(){
+  if(customState.running)return;
+  if(!liveKeys().length){toast("Add your Google AI Studio API key first.");openApi("k");return}
+  if(getCustomFlat().length&&!confirm("Starting again will replace the prompts already generated here.\n\nDownload CSV/TXT first if you need them. Continue?"))return;
+  const cpm=cpMode();
+  if(cpm==="demo"){
+    if(!cpParseDemo().length){toast("Add at least 1 demo prompt first (upload or paste).");$("customDemoPrompts")?.focus();return}
+    return generatePerImagePrompts();
+  }else{
+    if(customState.samples.length<1){toast("Add at least 1 sample image.");return}
+    const instruction=els.customUserInstruction.value.trim();
+    if(!instruction){toast("Write your Custom Instruction first.");els.customUserInstruction.focus();return}
+    if(cpm==="per")return generatePerImagePrompts();
+  }
+  const total=getCustomPromptTotal();
+  const batchSize=Number(els.customBatchSize.value)||3;
+  const batchCount=Math.ceil(total/batchSize);
+  const models=customModelCandidates();
+  if(!models.length){toast("No usable Gemini model is selected.");return}
+
+  customState.perImage=false;customState.running=true;customState.stopRequested=false;customState.prompts=[];if(els.customStopBtn)els.customStopBtn.disabled=false;pauseReset("custom",true);els.customGenerateBtn.disabled=true;els.customGenerateBtn.textContent="Generating...";els.customResults.style.display="block";if(els.customOutput)els.customOutput.value="";renderCustomPromptList();
+  const samplePayloads=[];
+  try{
+    els.customProgress.textContent=`Preparing ${customState.samples.length} sample images...`;
+    {const ns=customState.samples.length,ms=ns<=8?1024:ns<=20?800:640,q=ns<=8?.78:ns<=20?.72:.62;for(const file of customState.samples)samplePayloads.push(await getCustomImagePayload(file,ms,q))}
+
+    const batches=customState.prompts;
+    customState.batches=batches;
+    if(els.customRetryBtn)els.customRetryBtn.style.display="none";
+    let batchIndex=0;
+    let nextBatch=0;
+    const workerCount=Math.max(1,Math.min(Number($("concurrency")?.value)||3,batchCount));
+    const failedBatches=new Set();
+    let lastBatchError=null;
+    // Runs one batch; returns true on success, false on failure (never throws except stop)
+    const runBatch=async(index,tag)=>{
+      const count=Math.min(batchSize,total-index*batchSize);
+      const batchNo=index+1;
+      const doneSoFar=batches.flat().filter(Boolean),avoidList=doneSoFar.length?doneSoFar.slice().sort(()=>Math.random()-.5).slice(0,12):[];
+      const batchInstruction=customBatchInstruction(batchNo,batchCount,count,avoidList);
+      let result=null;
+      for(const model of models){
+        await waitIfPaused("custom");
+        if(customState.stopRequested)return false;
+        try{
+          els.customProgress.textContent=`${tag}Generating batch ${batchNo}/${batchCount} with ${prettyModelName(model)}...`;
+          result=await ensureCustomBatchCount(samplePayloads,model,batchInstruction,count);
+          break;
+        }catch(err){lastBatchError=err}
+      }
+      if(!result&&/429|rate|quota|cooling/i.test(String(lastBatchError?.message||"")))await wait(Math.min(Math.max(soonestCooldown(models)+300,2500),31000));
+      if(customState.stopRequested)return false;
+      if(!result){failedBatches.add(index);return false}
+      batches[index]=result.slice(0,count);
+      failedBatches.delete(index);
+      batchIndex++;
+      const done=batches.reduce((n,a)=>n+(a?.length||0),0);
+      els.customProgress.textContent=`${tag}Generated ${done} of ${total} prompts • ${batches.filter(Boolean).length}/${batchCount} batches complete${failedBatches.size?` • ${failedBatches.size} failed`:""}`;
+      renderCustomPromptList();
+      return true;
+    };
+    const worker=async()=>{
+      while(true){
+        await waitIfPaused("custom");
+        if(customState.stopRequested)return;
+        const index=nextBatch++;
+        if(index>=batchCount)return;
+        await runBatch(index,"");{const ps=sgPause(workerCount);if(ps>0&&nextBatch<batchCount&&!customState.stopRequested){els.customProgress.textContent=`Break ${Math.round(ps/1000)}s to stay under the limit...`;await wait(ps)}}
+      }
+    };
+    // Retry rounds (max 10). force=true => at least one round even if Auto Retry is OFF (manual button)
+    const retryRounds=async(force)=>{
+      let round=0;
+      while(!customState.stopRequested&&failedBatches.size&&round<AUTO_RETRY_ROUNDS&&liveKeys().length&&(autoRetryOn()||(force&&round===0))){
+        round++;
+        const list=[...failedBatches].sort((a,b)=>a-b);
+        els.customProgress.textContent=`Retry ${round}: retrying ${list.length} failed batch${list.length===1?"":"es"}...`;
+        if(!(force&&round===1))await wait(Math.min(2500*round,15000));
+        let nx=0;
+        const rw=async()=>{
+          while(true){
+            await waitIfPaused("custom");
+            if(customState.stopRequested)return;
+            const k=nx++;if(k>=list.length)return;
+            await runBatch(list[k],`Retry ${round} • `);
+          }
+        };
+        await Promise.all(Array.from({length:Math.min(workerCount,list.length)},()=>rw()));
+      }
+    };
+    const runAll=async()=>{
+      await Promise.all(Array.from({length:workerCount},()=>worker()));
+      await retryRounds(false);
+    };
+    // Final summary (also used after manual Retry Failed)
+    const finish=()=>{
+      customState.prompts=batches.flat().filter(Boolean).slice(0,total);
+      renderCustomPromptList();
+      if(failedBatches.size){
+        const missing=total-customState.prompts.length;
+        els.customResultsTitle.textContent=`${customState.prompts.length} prompts generated — ${failedBatches.size} batch(es) failed`;
+        els.customProgress.textContent=`Finished with errors: ${failedBatches.size} batch(es) still failed (${missing} prompts missing) — ${friendly(lastBatchError)} Press ↻ Retry Failed${autoRetryOn()?"":" (Auto Retry is OFF)"}. CSV is only auto-downloaded when there are 0 errors.`;
+        toast(`${failedBatches.size} batch(es) still failed. Press Retry Failed.`);
+        if(els.customRetryBtn)els.customRetryBtn.style.display="inline-flex";
+      }else{
+        els.customResultsTitle.textContent=`Generated ${customState.prompts.length} Custom Prompts`;
+        els.customProgress.textContent=`Complete — ${customState.prompts.length} prompts generated, 0 errors.`;
+        toast(`${customState.prompts.length} custom prompts generated — 0 errors.`);
+        if(els.customRetryBtn)els.customRetryBtn.style.display="none";
+        autoCustomCsv();
+      }
+    };
+    customState.ctx={retryRounds,finish,failedBatches,batches};
+    const stopPromise=new Promise((_,rej)=>{customState.stopFn=()=>rej(new Error("__STOPPED__"))});
+    await Promise.race([runAll(),stopPromise]);
+    finish();
+  }catch(err){
+    if(String(err?.message||"")==="__STOPPED__"){
+      customState.prompts=customState.prompts.flat().filter(Boolean);
+      customState.ctx=null;
+      renderCustomPromptList();
+      els.customResultsTitle.textContent=`Stopped — ${customState.prompts.length} prompts kept`;
+      els.customProgress.textContent=`Stopped by you — ${customState.prompts.length} prompts generated so far are kept.`;
+      toast("Generation stopped.");
+    }else{
+      const msg=friendly(err);
+      els.customProgress.textContent=`Generation stopped: ${msg}`;
+      toast("Custom Prompt generation stopped.");
+    }
+  }finally{
+    customState.stopFn=null;if(els.customStopBtn)els.customStopBtn.disabled=true;pauseReset("custom",false);
+    customState.running=false;els.customGenerateBtn.disabled=false;els.customGenerateBtn.innerHTML=CP_GEN_HTML;
+  }
+}
+function perImageInstruction(imgNo,imgTotal,batchNo,batchTotal,count,prev){
+  const u=els.customUserInstruction.value.trim();
+  const avoid=prev.length?`\n\nALREADY CREATED FOR THIS IMAGE (do not repeat these concepts):\n${prev.slice(-10).map(p=>"- "+p.slice(0,90)).join("\n")}`:"";
+  return `You are a senior creative director and AI image-prompt architect.
+
+The attached single image is the IDEA REFERENCE (image ${imgNo} of ${imgTotal}). Study it and extract its core idea: subject theme, concept, mood, visual style, composition logic, color behavior, rendering finish, and typography treatment when relevant.
+
+Then create ORIGINAL image-generation prompts inspired ONLY by this one image's idea.
+
+CRITICAL RULES:
+1. Keep the core idea and visual style of this image, but each prompt must be a fresh, meaningfully different variation (subject, pose, arrangement, composition, decorative details).
+2. Do not copy exact characters, text, logos, trademarks, or protected elements.
+3. Do not mention that the prompts are based on a reference image.
+4. Each item must be a complete, ready-to-use image-generation prompt, not a title or keyword list.
+5. Follow the user's exclusions exactly.
+6. ${customRatioInstruction()}
+7. Unless the user asks for mockups, produce standalone artwork concepts with no product mockup.
+8. Return ONLY a valid JSON array of strings. No markdown, no commentary.
+9. Create exactly the requested number of prompts.
+
+USER INSTRUCTION:
+${u||"Create original prompt variations that follow the idea and style of the reference image."}
+
+BATCH: ${batchNo} of ${batchTotal} for this image. Generate exactly ${count} prompts.${avoid}`;
+}
+async function generatePerImagePrompts(){
+  const total=getCustomPromptTotal(),batchSize=Number(els.customBatchSize.value)||3,models=customModelCandidates();
+  if(!models.length){toast("No usable Gemini model is selected.");return}
+  const demoMode=cpMode()==="demo",unit=demoMode?"demo prompt":"image",files=demoMode?cpParseDemo().map((t,i)=>({name:`Demo prompt ${i+1}`,text:t,isText:true})):customState.samples.slice(),n=files.length,chunks=Math.ceil(total/batchSize);
+  const groups=[],failed=new Set(),payloads=[];let lastErr=null;
+  customState.running=true;customState.stopRequested=false;customState.perImage=true;customState.prompts=groups;customState.thumbs=[];customState.groupFiles=files;
+  if(els.customStopBtn)els.customStopBtn.disabled=false;pauseReset("custom",true);
+  els.customGenerateBtn.disabled=true;els.customGenerateBtn.textContent="Generating...";
+  if(els.customRetryBtn)els.customRetryBtn.style.display="none";
+  els.customResults.style.display="block";renderCustomPromptList();
+  const doneSet=new Set(),doneCount=()=>doneSet.size;
+  const runImage=async(gi,tag)=>{
+    try{if(!files[gi].isText&&!payloads[gi])payloads[gi]=await getCustomImagePayload(files[gi],1024,.78)}catch(e){lastErr=e;failed.add(gi);return false}
+    let out=(groups[gi]||[]).slice();
+    for(let c=Math.floor(out.length/batchSize);c<chunks;c++){
+      await waitIfPaused("custom");
+      if(customState.stopRequested)return false;
+      const count=Math.min(batchSize,total-c*batchSize);
+      const ins=files[gi].isText?perPromptInstruction(gi+1,n,c+1,chunks,count,out,files[gi].text):perImageInstruction(gi+1,n,c+1,chunks,count,out);
+      let res=null;
+      for(const model of models){
+        await waitIfPaused("custom");
+        if(customState.stopRequested)return false;
+        try{els.customProgress.textContent=`${tag}${demoMode?"Demo prompt":"Image"} ${gi+1}/${n} · batch ${c+1}/${chunks} · ${prettyModelName(model)}...`;
+          res=await ensureCustomBatchCount(files[gi].isText?[]:[payloads[gi]],model,ins,count);break}catch(e){lastErr=e}
+      }
+      if(!res){failed.add(gi);return false}
+      out=out.concat(res);groups[gi]=out;renderCustomPromptList();
+    }
+    groups[gi]=out;failed.delete(gi);doneSet.add(gi);
+    els.customProgress.textContent=`${tag}${doneCount()}/${n} ${unit}s done${failed.size?` · ${failed.size} failed`:""}`;
+    renderCustomPromptList();return true;
+  };
+  let next=0;const workers=Math.max(1,Math.min(Number($("concurrency")?.value)||3,n));
+  const worker=async()=>{while(!customState.stopRequested){await waitIfPaused("custom");if(customState.stopRequested)return;const gi=next++;if(gi>=n)return;await runImage(gi,"")}};
+  const retryRounds=async(force)=>{
+    let round=0;
+    while(!customState.stopRequested&&failed.size&&round<AUTO_RETRY_ROUNDS&&liveKeys().length&&(autoRetryOn()||(force&&round===0))){
+      round++;const list=[...failed].sort((a,b)=>a-b);
+      els.customProgress.textContent=`Retry ${round}: retrying ${list.length} failed ${unit}(s)...`;
+      if(!(force&&round===1))await wait(Math.min(2500*round,15000));
+      for(const gi of list){await waitIfPaused("custom");if(customState.stopRequested)return;await runImage(gi,`Retry ${round} · `)}
+    }
+  };
+  const finish=()=>{
+    renderCustomPromptList();
+    const flat=getCustomFlat().length;
+    if(failed.size){
+      els.customResultsTitle.textContent=`${flat} prompts · ${failed.size} ${unit}(s) failed`;
+      els.customProgress.textContent=`Finished with errors: ${failed.size} ${unit}(s) failed (${friendly(lastErr)}). Press Retry Failed.`;
+      toast(`${failed.size} ${unit}(s) failed. Press Retry Failed.`);
+      if(els.customRetryBtn)els.customRetryBtn.style.display="inline-flex";
+    }else{
+      els.customResultsTitle.textContent=`Generated ${flat} prompts from ${n} ${unit}${n===1?"":"s"} (${total} each)`;
+      els.customProgress.textContent=`Complete · ${flat} prompts, 0 errors.`;
+      toast(`${flat} prompts generated · 0 errors.`);
+      autoCustomCsv();
+    }
+  };
+  customState.ctx={retryRounds,finish,failedBatches:failed,batches:groups};
+  try{
+    const stopPromise=new Promise((_,rej)=>{customState.stopFn=()=>rej(new Error("__STOPPED__"))});
+    await Promise.race([Promise.all(Array.from({length:workers},()=>worker())).then(()=>retryRounds(false)),stopPromise]);
+    finish();
+  }catch(err){
+    if(String(err?.message||"")==="__STOPPED__"){
+      renderCustomPromptList();
+      els.customResultsTitle.textContent=`Stopped · ${getCustomFlat().length} prompts kept`;
+      els.customProgress.textContent=`Stopped by you · ${getCustomFlat().length} prompts kept.`;
+      toast("Generation stopped.");
+    }else{els.customProgress.textContent=`Generation stopped: ${friendly(err)}`}
+  }finally{
+    customState.stopFn=null;if(els.customStopBtn)els.customStopBtn.disabled=true;pauseReset("custom",false);
+    customState.running=false;els.customGenerateBtn.disabled=false;els.customGenerateBtn.innerHTML=CP_GEN_HTML;
+  }
+}
+async function retryCustomFailed(){
+  const c=customState.ctx;
+  if(customState.running||!c||!c.failedBatches.size)return;
+  if(!liveKeys().length){toast("Add your Google AI Studio API key first.");openApi("k");return}
+  customState.running=true;customState.stopRequested=false;
+  customState.prompts=c.batches;
+  if(els.customStopBtn)els.customStopBtn.disabled=false;pauseReset("custom",true);
+  els.customGenerateBtn.disabled=true;if(els.customRetryBtn)els.customRetryBtn.disabled=true;
+  try{
+    const stopPromise=new Promise((_,rej)=>{customState.stopFn=()=>rej(new Error("__STOPPED__"))});
+    await Promise.race([c.retryRounds(true),stopPromise]);
+    c.finish();
+  }catch(err){
+    customState.prompts=customState.perImage?c.batches:c.batches.flat().filter(Boolean);
+    renderCustomPromptList();
+    if(String(err?.message||"")==="__STOPPED__"){
+      els.customProgress.textContent=`Stopped — ${customState.prompts.length} prompts kept. Press Retry Failed to continue.`;
+      toast("Retry stopped.");
+    }else{els.customProgress.textContent=`Retry stopped: ${friendly(err)}`}
+  }finally{
+    customState.stopFn=null;if(els.customStopBtn)els.customStopBtn.disabled=true;pauseReset("custom",false);
+    customState.running=false;els.customGenerateBtn.disabled=false;
+    if(els.customRetryBtn){els.customRetryBtn.disabled=false;els.customRetryBtn.style.display=c.failedBatches.size?"inline-flex":"none"}
+    if(c.failedBatches.size&&customState.prompts===c.batches){/* keep nested so next retry works */}
+  }
+}
+function clearCustomPrompt(){
+  if(customState.running)return;
+  customState.samples=[];customState.prompts=[];customState.perImage=false;customState.groupFiles=null;customState.thumbs=[];customState.ctx=null;{const d=$("customDemoPrompts");if(d){d.value="";const c=$("customDemoCount");if(c)c.textContent="0 demo prompts detected."}}if(els.customRetryBtn)els.customRetryBtn.style.display="none";els.customSamplesInput.value="";els.customUserInstruction.value="";if(els.customOutput)els.customOutput.value="";els.customResults.style.display="none";renderCustomPromptList();els.customResultsTitle.textContent="Generated Prompts";els.customProgress.textContent="Ready — add sample images and an instruction.";renderCustomSamples();
+}
+
+function allText(){return state.results.filter(x=>x.status==="done"&&x.prompt).map((x,i)=>`${i+1}. ${x.file?.name||`Image ${i+1}`}\n\n${x.prompt}`).join("\n\n----------------------------------------\n\n")}
+function clean(name){return String(name||"master-prompt").replace(/[^\w\-]+/g,"-").replace(/-+/g,"-").replace(/^-|-$/g,"").slice(0,80)||"master-prompt"}
+function download(name,text){const blob=new Blob([text],{type:"text/plain;charset=utf-8"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url)}
+const INSTRUCTION_KEY="image_to_master_prompt_extra_instruction";
+function saveInstruction(){
+  const value=els.extra.value.trim();
+  if(!value){toast("Write an Extra Instruction first.");return}
+  storageSet(INSTRUCTION_KEY,value);
+  toast("Extra Instruction saved in this browser.");
+  status("Extra Instruction saved. It will load automatically next time.");
+}
+function loadInstruction(){
+  const value=storageGet(INSTRUCTION_KEY);
+  if(value){els.extra.value=value;}
+}
+function clearInstruction(){
+  storageRemove(INSTRUCTION_KEY);
+  els.extra.value="";
+  toast("Saved Extra Instruction cleared.");
+}
+function csvEscape(v){
+  return `"${String(v??"").replaceAll('"','""').replace(/\r?\n/g," ")}"`;
+}
+function completedResults(){
+  return state.results.filter(x=>x.status==="done"&&x.prompt);
+}
+function exportTXT(){
+  const text=allText();
+  if(!text){toast("No completed prompts to export.");return}
+  download("image-to-master-prompts.txt",text);
+}
+function exportDOC(){
+  const items=completedResults();
+  if(!items.length){toast("No completed prompts to export.");return}
+  const body=items.map((x,i)=>`<h2>${i+1}. ${esc(x.file?.name||`Image ${i+1}`)}</h2><p><strong>Model:</strong> ${esc(prettyModelName(x.model||"Unknown"))}</p><p>${esc(x.prompt).replaceAll("\n","<br>")}</p>`).join("");
+  const doc=`<!doctype html><html><head><meta charset="utf-8"><title>Image to Master Prompts</title></head><body><h1>Image to Master Prompt Generator</h1><p>By - Learn With Shohagh</p>${body}</body></html>`;
+  download("image-to-master-prompts.doc",doc);
+  toast("Google Docs-compatible DOC file downloaded.");
+}
+function exportSHEET(){
+  const items=completedResults();
+  if(!items.length){toast("No completed prompts to export.");return}
+  const rows=[["No.","Image","Model","Aspect Ratio","Master Prompt"]];
+  items.forEach((x,i)=>rows.push([i+1,x.file?.name||`Image ${i+1}`,prettyModelName(x.model||"Unknown"),els.ratio?.value==="auto"?"Auto / Original":els.ratio.value,x.prompt]));
+  const csv=rows.map(row=>row.map(csvEscape).join(",")).join("\r\n");
+  download("image-to-master-prompts.csv","\uFEFF"+csv);
+  toast("CSV downloaded.");
+}
+
+function clearAll(){state.files=[];state.results=[];els.single.value="";els.bulk.value="";renderQueue();renderResults();stats();progress(0,"No images selected");status("Ready. Add your API key, upload image files, then generate.")}
+function rules(){els.extra.value=`Master prompt rules used by this tool:
+
+1. Identify visual type, subject, style, layout, colors, lighting, mood, texture, background, camera angle, typography, and design details.
+2. Generate a real master prompt, not a short caption.
+3. For posters, packaging, logos, products, illustrations, characters, patterns, or artwork, describe the design type professionally.
+4. Avoid asking the AI to copy brand names, trademarks, copyrighted characters, watermarks, or exact protected content.
+5. Include a Negative Prompt line to avoid blur, artifacts, broken text, poor spelling, copied logos, and clutter.`;toast("Prompt rules inserted into Extra Instruction.")}
+function bind(zone,input,mode){input.addEventListener("change",()=>addFiles(input.files,mode));["dragenter","dragover"].forEach(n=>zone.addEventListener(n,e=>{e.preventDefault();zone.classList.add("drag")}));["dragleave","drop"].forEach(n=>zone.addEventListener(n,e=>{e.preventDefault();zone.classList.remove("drag")}));zone.addEventListener("drop",e=>addFiles(e.dataTransfer?.files||[],mode))}
+bind(els.singleDrop,els.single,"bulk");els.bulk.addEventListener("change",()=>addFiles(els.bulk.files,"bulk"));$("browseFolderBtn").addEventListener("click",e=>{e.preventDefault();e.stopPropagation();els.bulk.click()});els.generate.addEventListener("click",generate);els.clear.addEventListener("click",clearAll);els.rules.addEventListener("click",rules);
+els.saveInstruction.addEventListener("click",saveInstruction);els.clearInstruction.addEventListener("click",clearInstruction);
+if(els.copyAll)els.copyAll.addEventListener("click",async()=>{const text=allText();if(!text){toast("No completed prompts to copy.");return}toast(await copyText(text)?"All prompts copied.":"Could not copy all prompts.")});
+if(els.downloadAll)els.downloadAll.addEventListener("click",exportTXT);
+if(els.exportTxt)els.exportTxt.addEventListener("click",exportTXT);
+if(els.exportDoc)els.exportDoc.addEventListener("click",exportDOC);
+if(els.exportSheet)els.exportSheet.addEventListener("click",exportSHEET);
+if(els.exportCopy)els.exportCopy.addEventListener("click",async()=>{const text=allText();if(!text){toast("No completed prompts to copy.");return}toast(await copyText(text)?"All prompts copied.":"Could not copy all prompts.")});
+
+document.querySelectorAll("[data-custom-qty]").forEach(btn=>btn.addEventListener("click",()=>{
+  const value=btn.getAttribute("data-custom-qty");
+  if(!els.customQuantity||!els.customQuantityInput)return;
+  els.customQuantity.value=value;
+  const isCustom=value==="custom";
+  els.customQuantityInput.disabled=!isCustom;
+  if(isCustom){
+    if(!els.customQuantityInput.value||Number(els.customQuantityInput.value)<1)els.customQuantityInput.value="50";
+    els.customQuantityInput.focus();
+    els.customQuantityInput.select();
+  }else{
+    els.customQuantityInput.value=value;
+  }
+  document.querySelectorAll("[data-custom-qty]").forEach(x=>x.classList.toggle("active",x===btn));
+}));
+if(els.customQuantity)els.customQuantity.addEventListener("change",()=>{
+  const isCustom=els.customQuantity.value==="custom";
+  els.customQuantityInput.disabled=!isCustom;
+  if(isCustom){els.customQuantityInput.focus();}
+  else els.customQuantityInput.value=els.customQuantity.value;
+  document.querySelectorAll("[data-custom-qty]").forEach(x=>x.classList.toggle("active",x.getAttribute("data-custom-qty")===els.customQuantity.value));
+});
+if(els.customQuantityInput)els.customQuantityInput.addEventListener("input",()=>{
+  if(els.customQuantity?.value!=="custom")return;
+  let v=parseInt(els.customQuantityInput.value||"",10);
+  if(Number.isFinite(v)&&v>2000)els.customQuantityInput.value="2000";
+});
+if(els.customPromptBtn)els.customPromptBtn.addEventListener("click",openCustomPrompt);
+if(els.customPromptClose)els.customPromptClose.addEventListener("click",closeCustomPrompt);
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&els.customPromptModal?.classList.contains("show"))closeCustomPrompt()});
+if(els.customPromptModal)els.customPromptModal.addEventListener("click",e=>{if(e.target===els.customPromptModal)closeCustomPrompt()});
+if(els.customSamplesInput)els.customSamplesInput.addEventListener("change",e=>addCustomSamples(e.target.files||[]));
+if(els.customSamplesDrop){
+  ["dragenter","dragover"].forEach(n=>els.customSamplesDrop.addEventListener(n,e=>{e.preventDefault();els.customSamplesDrop.classList.add("drag")}));
+  ["dragleave","drop"].forEach(n=>els.customSamplesDrop.addEventListener(n,e=>{e.preventDefault();els.customSamplesDrop.classList.remove("drag")}));
+  els.customSamplesDrop.addEventListener("drop",e=>addCustomSamples(e.dataTransfer?.files||[]));
+}
+if(els.customGenerateBtn)els.customGenerateBtn.addEventListener("click",generateCustomPrompts);
+els.customRetryBtn=$("customRetryBtn");
+if(els.customRetryBtn)els.customRetryBtn.addEventListener("click",retryCustomFailed);
+if($("retryAllBtn"))$("retryAllBtn").addEventListener("click",retryAllFailed);
+// Auto Retry ON/OFF — both switches stay in sync and are remembered
+(()=>{const a=$("autoRetryMain"),b=$("autoRetryCustom");if(!a||!b)return;
+  try{const v=localStorage.getItem("pref_autoRetry");if(v!==null){a.checked=v==="1";b.checked=v==="1"}}catch{}
+  const sync=src=>{a.checked=b.checked=src.checked;try{localStorage.setItem("pref_autoRetry",src.checked?"1":"0")}catch{}toast(src.checked?"Auto Retry ON — runs until errors = 0":"Auto Retry OFF")};
+  a.addEventListener("change",()=>sync(a));b.addEventListener("change",()=>sync(b));})();
+["autoCsvMain","autoCsvCustom"].forEach(id=>{const el=$(id);if(!el)return;try{const v=localStorage.getItem("pref_"+id);if(v!==null)el.checked=v==="1"}catch{}el.addEventListener("change",()=>{try{localStorage.setItem("pref_"+id,el.checked?"1":"0")}catch{}})});
+if($("customPauseBtn"))$("customPauseBtn").addEventListener("click",()=>{if(!customState.running)return;togglePause("custom")});
+if(els.customStopBtn)els.customStopBtn.addEventListener("click",()=>{
+  if(!customState.running)return;
+  customState.stopRequested=true;PAUSE.custom=false;pauseUI("custom");
+  els.customStopBtn.disabled=true;
+  els.customProgress.textContent="Stopping…";
+  if(customState.stopFn)customState.stopFn();
+});
+if(els.customClearBtn)els.customClearBtn.addEventListener("click",clearCustomPrompt);
+if(els.customCopyBtn)els.customCopyBtn.addEventListener("click",async()=>{const text=els.customOutput.value.trim();if(!text){toast("No custom prompts to copy.");return}toast(await copyText(text)?"Custom prompts copied.":"Could not copy prompts.")});
+if(els.customDownloadBtn)els.customDownloadBtn.addEventListener("click",()=>{const text=els.customOutput.value.trim();if(!text){toast("No custom prompts to download.");return}download(`custom-prompts-${customState.prompts.length||"bulk"}.txt`,text)});
+
+if(els.customSamplePreview)els.customSamplePreview.addEventListener("click",e=>{
+  const btn=e.target.closest("[data-remove-sample]");
+  if(!btn||customState.running)return;
+  e.preventDefault();e.stopPropagation();
+  const i=Number(btn.getAttribute("data-remove-sample"));
+  if(Number.isInteger(i)&&i>=0){customState.samples.splice(i,1);renderCustomSamples();}
+});
+if(els.customDownloadDocBtn)els.customDownloadDocBtn.addEventListener("click",()=>{
+  if(!customState.prompts.length){toast("No custom prompts to download.");return}
+  const body=customState.prompts.map((p,i)=>`<h3>${i+1}</h3><p>${esc(p)}</p>`).join("");
+  const doc=`<!doctype html><html><head><meta charset="utf-8"><title>Custom Bulk Prompts</title></head><body><h1>Custom Bulk Prompts</h1>${body}</body></html>`;
+  download(`custom-prompts-${customState.prompts.length}.doc`,doc);
+});
+if(els.customDownloadCsvBtn)els.customDownloadCsvBtn.addEventListener("click",()=>{
+  if(!customState.prompts.length){toast("No custom prompts to download.");return}
+  let rows;
+  if(customState.perImage){const gf=customState.groupFiles||customState.samples,isT=!!(gf[0]&&gf[0].isText);rows=[isT?["Demo No.","Demo Prompt","Prompt No.","Prompt"]:["Image No.","Image Name","Prompt No.","Prompt"]];let n=0;gf.forEach((f,gi)=>(customState.prompts[gi]||[]).forEach(p=>rows.push([gi+1,isT?f.text:f.name,++n,p])))}
+  else rows=[["No.","Prompt"],...customState.prompts.map((p,i)=>[i+1,p])];
+  const csv=rows.map(r=>r.map(csvEscape).join(",")).join("\r\n");
+  download(`custom-prompts-${rows.length-1}.csv`,"\uFEFF"+csv);
+});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!customState.running)closeCustomPrompt()});
+if($("customMode"))$("customMode").addEventListener("change",()=>{
+  const mode=cpMode(),per=mode==="per",demo=mode==="demo";
+  $("customQtyTitle").textContent=per?"1. Prompts per image":demo?"1. Prompts per demo prompt":"1. Number of Prompts";
+  $("customModeHint").textContent=per?"Each image gets its own set of prompts based only on that image's idea. Total = images × number chosen. Upload just 1 image to get all prompts from that single image."
+    :demo?"No image needed. Each demo prompt (uploaded or pasted) gets its own set of new prompts based only on that prompt's idea. Total = demo prompts × number chosen."
+    :"All sample images are combined into one style, then the total prompts are generated from it.";
+  const sc=$("cpSamplesCard"),dc=$("cpDemoCard");
+  if(sc)sc.style.display=demo?"none":"";
+  if(dc)dc.style.display=demo?"":"none";
+  // Mode-wise quantity presets
+  const presets=(per||demo)?[5,10,15,20,25,30]:[50,100,200,300,400,500];
+  const sel=$("customQuantity"),inp=$("customQuantityInput");
+  if(sel&&inp){
+    const chips=[...document.querySelectorAll("[data-custom-qty]")];
+    chips.forEach((chip,i)=>{
+      if(i<presets.length){chip.setAttribute("data-custom-qty",String(presets[i]));chip.textContent=String(presets[i])}
+    });
+    sel.innerHTML=presets.map(n=>`<option value="${n}">${n} Prompts</option>`).join("")+`<option value="custom">Custom Amount</option>`;
+    const def=String(presets[0]);
+    sel.value=def;inp.value=def;inp.disabled=true;
+    chips.forEach(c=>c.classList.toggle("active",c.getAttribute("data-custom-qty")===def));
+  }
+});
+if($("customDemoPrompts"))$("customDemoPrompts").addEventListener("input",()=>{const n=cpParseDemo().length;const c=$("customDemoCount");if(c)c.textContent=`${n} demo prompt${n===1?"":"s"} detected — each one will get its own prompts.`});
+
+/* ===== Demo prompts: upload TXT / CSV ===== */
+function cpParseCsv(text){
+  const rows=[];let row=[],cell="",q=false;
+  text=String(text||"").replace(/^\uFEFF/,"");
+  for(let i=0;i<text.length;i++){
+    const ch=text[i];
+    if(q){
+      if(ch==='"'){if(text[i+1]==='"'){cell+='"';i++}else q=false}
+      else cell+=ch;
+    }else if(ch==='"')q=true;
+    else if(ch===","){row.push(cell);cell=""}
+    else if(ch==="\n"||ch==="\r"){
+      if(ch==="\r"&&text[i+1]==="\n")i++;
+      row.push(cell);cell="";
+      if(row.some(c=>c.trim()!==""))rows.push(row);
+      row=[];
+    }else cell+=ch;
+  }
+  row.push(cell);if(row.some(c=>c.trim()!==""))rows.push(row);
+  return rows;
+}
+function cpPromptsFromCsv(text){
+  const rows=cpParseCsv(text);
+  if(!rows.length)return [];
+  const cols=Math.max(...rows.map(r=>r.length));
+  const avgLen=(ci,from)=>{const v=rows.slice(from).map(r=>(r[ci]||"").trim()).filter(Boolean);return v.length?v.reduce((a,b)=>a+b.length,0)/v.length:0};
+  const head=rows[0].map(c=>String(c||"").trim());
+  const named=head.map((h,i)=>/prompt/i.test(h)?i:-1).filter(i=>i>=0);
+  let ci,from=0;
+  if(named.length){from=1;ci=named.sort((a,b)=>avgLen(b,1)-avgLen(a,1))[0]}
+  else{ci=0;let best=-1;for(let c=0;c<cols;c++){const a=avgLen(c,0);if(a>best){best=a;ci=c}}}
+  return rows.slice(from).map(r=>(r[ci]||"").replace(/\s*\n\s*/g," ").trim()).filter(x=>x.length>3);
+}
+async function cpLoadDemoFiles(fileList){
+  const files=[...fileList].filter(f=>/\.(txt|csv)$/i.test(f.name)||/^text\//.test(f.type));
+  if(!files.length){toast("Please choose .txt or .csv files.");return}
+  const box=$("customDemoPrompts");if(!box)return;
+  let added=0;
+  for(const f of files){
+    try{
+      const text=await f.text();
+      let list;
+      if(/\.csv$/i.test(f.name)||f.type==="text/csv")list=cpPromptsFromCsv(text);
+      else{const keep=box.value;box.value=text;list=cpParseDemo();box.value=keep}
+      if(list.length){box.value=(box.value.trim()?box.value.trim()+"\n\n":"")+list.join("\n\n");added+=list.length}
+    }catch(e){toast(`Could not read ${f.name}.`)}
+  }
+  box.dispatchEvent(new Event("input"));
+  toast(added?`${added} demo prompts loaded from ${files.length} file${files.length===1?"":"s"}.`:"No prompts found in the file.");
+}
+if($("customDemoUploadBtn"))$("customDemoUploadBtn").addEventListener("click",()=>$("customDemoFile").click());
+if($("customDemoFile"))$("customDemoFile").addEventListener("change",async e=>{await cpLoadDemoFiles(e.target.files);e.target.value=""});
+if($("customDemoClearBtn"))$("customDemoClearBtn").addEventListener("click",()=>{const b=$("customDemoPrompts");if(b){b.value="";b.dispatchEvent(new Event("input"))}});
+if($("customDemoPrompts")){
+  const b=$("customDemoPrompts");
+  ["dragenter","dragover"].forEach(ev=>b.addEventListener(ev,e=>{e.preventDefault()}));
+  b.addEventListener("drop",e=>{if(e.dataTransfer?.files?.length){e.preventDefault();cpLoadDemoFiles(e.dataTransfer.files)}});
+}
+
+
+if(els.customPromptList)els.customPromptList.addEventListener("click",async e=>{
+  const c=e.target.closest("[data-cp-copy]"),s=e.target.closest("[data-cp-save]");
+  if(!c&&!s)return;
+  const flat=getCustomFlat();
+  if(c){const i=+c.dataset.cpCopy;if(flat[i])toast(await copyText(flat[i])?`Prompt ${i+1} copied.`:"Could not copy prompt.")}
+  if(s){const i=+s.dataset.cpSave;if(flat[i]){download(`custom-prompt-${i+1}.txt`,flat[i]);toast(`Prompt ${i+1} saved as TXT.`)}}
+});
+if(els.addCustomModelBtn)els.addCustomModelBtn.onclick=()=>{
+  const v=normalizeModelId(els.customModelInput.value);
+  if(!v)return toast("Type a model ID.");
+  if(MODELS.some(m=>m.id===v))return toast("Model already in the list.");
+  MODELS.push({id:v,dead:false});saveModels();els.customModelInput.value="";renderModelSelects();renderApiModal();updateCustomApiStatus();toast(`Model ${v} added.`);
+};
+if(els.customModelInput)els.customModelInput.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();els.addCustomModelBtn.click()}});
+$("resetModels").onclick=()=>{MODELS=DEFAULT_MODELS.map(id=>({id,dead:false}));saveModels();renderModelSelects();renderApiModal();updateCustomApiStatus();toast("Default models restored.")};
+$("openApi").onclick=()=>openApi("k");$("openApi2").onclick=()=>openApi("k");
+$("closeApi").onclick=()=>$("ov").classList.remove("show");
+$("ov").addEventListener("click",e=>{if(e.target.id==="ov")$("ov").classList.remove("show")});
+$("tabK").onclick=()=>setTab("k");$("tabM").onclick=()=>setTab("m");
+els.saveKey.onclick=()=>{const n=addKeys(els.keyBox.value);els.keyBox.value="";toast(n?`${n} key${n===1?"":"s"} added!`:"No valid keys found.")};
+els.importKeys.onclick=()=>els.keyFile.click();
+els.keyFile.onchange=async e=>{const f=e.target.files[0];if(!f)return;const n=addKeys(await f.text());e.target.value="";toast(`${n} key${n===1?"":"s"} imported!`)};
+els.testKey.onclick=testAllKeys;
+els.clearKey.onclick=()=>{if(confirm("Remove all stored API keys?")){POOL.keys=[];saveKeys();renderKeyStatus();toast("Keys removed.")}};
+els.model.addEventListener("change",updateCustomApiStatus);
+
+loadKeysModels();renderModelSelects();renderKeyStatus();loadInstruction();stats();renderQueue();renderResults();renderCustomSamples();renderCustomPromptList();updateCustomApiStatus();
+$("pauseBtn").onclick=()=>{if(!state.isGenerating)return;togglePause("main")};
+$("stopBtn").onclick=()=>{if(!state.isGenerating)return;state.stop=true;PAUSE.main=false;pauseUI("main");status("Stopping after the current images…");toast("Stopping…")};
+
+
+/* shared speed settings: saved, and synced between main page and Custom Prompt page */
+(function(){
+  [["concurrency","customConc","mp_conc"],["batchPause","customPause","mp_pause"],["filesPerReq",null,"mp_fpr"],[null,"customBatchSize","mp_cbatch3"]].forEach(([a,b,key])=>{
+    const E=[a&&$(a),b&&$(b)].filter(Boolean),v=storageGet(key);
+    if(v)E.forEach(e=>{if([...e.options].some(o=>o.value===v))e.value=v});
+    E.forEach(e=>e.addEventListener("change",()=>{storageSet(key,e.value);E.forEach(o=>{if(o!==e)o.value=e.value})}));
+  });
+})();
+</script>
+</body>
+</html>
