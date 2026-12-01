@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Advance Microstock PRO</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=Space+Grotesk:wght@700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="panel.css">
+</head><body>
+<div class="brand"><img src="icons/logo.png" alt=""><h1>Advance&nbsp;<b>Microstock</b><i class="trk">PRO</i></h1></div>
+
+<div class="panel">
+  <div class="switchrow"><div><span class="t">Icon on website images</span><small>Hover an image → tap the logo to get its prompt</small></div><input id="badge" class="switch" type="checkbox"></div>
+  <div class="label" style="margin-top:12px"><span>AI Provider</span><span class="hint" id="modeHint"></span></div>
+  <div class="seg" id="modeGroup"><button type="button" data-val="auto">Auto</button><button type="button" data-val="gemini">Gemini</button><button type="button" data-val="mistral">Mistral</button></div>
+  <div class="grid2" style="margin-top:10px">
+    <button id="openApi" class="btn primary" type="button">🔑 My API</button>
+    <button id="openApi2" class="btn success" type="button">＋ Add API</button>
+  </div>
+  <div class="field" style="margin-top:10px"><div class="label"><span>Parallel requests</span><span class="hint">images at once</span></div>
+    <select id="concurrency"><option value="1">1 · Safe (one by one)</option><option value="2">2</option><option value="3">3 · Balanced</option><option value="5">5 · Fast</option></select></div>
+  <div class="switchrow"><div><span class="t">Auto-retry on limits</span><small>Switches key/model, waits &amp; retries until done</small></div><input id="autoRetry" class="switch" type="checkbox"></div>
+  <div id="apiStatus" class="note"></div>
+</div>
+
+<div class="panel">
+  <h2>Bulk prompts</h2>
+  <div class="grid2">
+    <button id="grab" class="btn" type="button">🖼 Grab page images</button>
+    <button id="addFiles" class="btn" type="button">＋ Add files</button>
+  </div>
+  <input id="files" type="file" accept="image/*" multiple hidden>
+  <div class="grid2" style="margin-top:8px">
+    <button id="generate" class="btn primary" type="button">⚡ Generate <span id="genCount" class="cnt">0</span></button>
+    <button id="stop" class="btn" type="button" disabled>■ Stop</button>
+  </div>
+  <div class="track"><div id="bar" class="bar"></div></div>
+  <div class="meta"><span id="nowStat">Idle</span><span id="stats">0 done · 0 failed</span></div>
+  <div class="grid3">
+    <button id="copyAll" class="btn" type="button">📋 Copy</button><button id="dlCsv" class="btn" type="button">⬇ CSV</button><button id="clear" class="btn danger" type="button">Clear</button>
+  </div>
+</div>
+
+<details class="panel"><summary>Prompt settings</summary>
+  <div class="field"><div class="label"><span>Prompt for</span></div>
+    <select id="style"><option value="detailed">Detailed (general, long)</option><option value="midjourney">Midjourney</option><option value="sdxl">Stable Diffusion XL / Flux (+ negative)</option><option value="dalle">ChatGPT (DALL·E 3) / Leonardo</option><option value="nano">Nano Banana</option><option value="microstock">Microstock / Adobe Firefly</option><option value="short">Short (one line)</option></select></div>
+  <div class="field"><div class="label"><span>Length (words)</span><output id="wordsV">120</output></div><input type="range" id="words" min="20" max="300" step="10"></div>
+  <div class="switchrow"><div><span class="t">Auto --ar (Midjourney)</span><small>Adds aspect ratio from the image size</small></div><input id="mjAr" class="switch" type="checkbox"></div>
+  <div class="field" style="margin-top:8px"><div class="label"><span>Extra Midjourney params</span></div><input id="mjExtra" class="input" placeholder="--v 6.1 --style raw --stylize 250"></div>
+  <div class="switchrow"><div><span class="t">Show breakdown</span><small>Subject / style / lighting / camera / colours</small></div><input id="breakdown" class="switch" type="checkbox"></div>
+  <div class="field" style="margin-top:8px"><div class="label"><span>Banned words</span></div><input id="banned" class="input" placeholder="e.g. logo, watermark"></div>
+  <div class="field"><div class="label"><span>Custom instructions</span></div><textarea id="extra" rows="3" placeholder="e.g. Always mention lighting."></textarea></div>
+</details>
+
+<details class="panel"><summary>History <span id="histCount" class="cnt">0</span></summary>
+  <div id="histList"></div><button id="histClear" class="btn danger" type="button" style="width:100%;margin-top:8px">Clear history</button></details>
+
+<section id="list"></section>
+
+<div id="ov" class="ov"><div class="modal">
+  <div class="mh"><button id="tabK" class="btn tab on" type="button">API Keys</button><button id="tabM" class="btn tab" type="button">Models</button><button id="closeApi" class="btn" type="button">✕</button></div>
+  <div id="paneK">
+    <select id="keyProvider"><option value="auto">Key type: Auto-detect</option><option value="gemini">Google Gemini</option><option value="mistral">Mistral AI</option></select>
+    <textarea id="keyBox" rows="3" placeholder="Paste API key(s) — one per line" style="margin-top:8px"></textarea>
+    <div class="grid2" style="margin-top:8px"><button id="saveKey" class="btn success" type="button">＋ Add</button><button id="importKeys" class="btn" type="button">📄 Import .txt</button></div>
+    <input id="keyFile" type="file" accept=".txt,text/plain" hidden>
+    <div class="grid2" style="margin-top:8px"><button id="testKey" class="btn" type="button">Test All Keys</button><button id="clearKey" class="btn danger" type="button">Remove All</button></div>
+    <div id="keyList"></div>
+    <div class="grid2" style="margin-top:10px"><button id="exportBk" class="btn" type="button">⬇ Export backup</button><button id="importBk" class="btn" type="button">⬆ Import backup</button></div>
+    <input id="bkFile" type="file" accept=".json,application/json" hidden>
+    <div class="note">Keys, models &amp; settings are saved automatically. Use backup before removing the extension.</div>
+  </div>
+  <div id="paneM" style="display:none">
+    <div class="pair"><select id="modelProvider"><option value="auto">Auto</option><option value="gemini">Gemini</option><option value="mistral">Mistral</option></select>
+      <input id="customModelInput" class="input" placeholder="Model ID e.g. gemini-3.1-flash-lite"></div>
+    <button id="addModel" class="btn primary" type="button" style="width:100%">＋ Add Model</button>
+    <div class="note">Order = priority (↑ ↓). On limit/error the next model is used. Missing models (404) are skipped automatically.</div>
+    <div id="modelList"></div>
+    <button id="resetModels" class="btn" type="button" style="margin-top:10px;width:100%">↺ Reset default models</button>
+  </div>
+</div></div>
+<div id="toast" class="toast"></div>
+<script type="module" src="panel.js"></script>
+</body></html>

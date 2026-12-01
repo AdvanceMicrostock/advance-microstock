@@ -1,0 +1,62 @@
+{
+  "manifest_version": 3,
+  "name": "Advance Microstock PRO – Image to Prompt",
+  "version": "3.0.0",
+  "description": "Hover any image and tap the icon (or right-click) to get an AI prompt. Grab all images from a page for bulk prompts. Multiple API keys + custom model list (Gemini & Mistral).",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_title": "Advance Microstock PRO",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "permissions": [
+    "contextMenus",
+    "storage",
+    "activeTab",
+    "scripting",
+    "sidePanel"
+  ],
+  "host_permissions": [
+    "https://generativelanguage.googleapis.com/*",
+    "https://api.mistral.ai/*",
+    "<all_urls>"
+  ],
+  "side_panel": {
+    "default_path": "panel.html"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle",
+      "all_frames": true
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "icons/icon48.png"
+      ],
+      "matches": [
+        "<all_urls>"
+      ]
+    }
+  ],
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAvhTOxe5KDKc1hzen3A+FRRtMpKr11x1P62Ew/Lh61Zr/vwl0ZsOic7dWUQqQqrei1Ig8FDaLneVhod1lrzeEBPXi5js2m9AB7Z5m4VlfSPfSwIzez1y/xzIZsN/GioOhsUNSeRMjrsZgHuRZfa83zY8T8ZsAjGX9TeqOj6N9xOViO4VBxhY+/XQTZVfDT9NTK9HCJBEzrnCv6kSDrTAU8BuzTu2dbpxCZIo7wNL32CVO/FrOteAOgPlRcLIjca4DYIDO2qUEz6Qdp0rzmgD14jLavIxqaOZFUzRTVXpzjJHUmVB0lfWuxwCHVDcREwkgUNo3iGn755/jRsxqtLhLxwIDAQAB"
+}
