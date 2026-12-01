@@ -16,6 +16,7 @@ on:
       - 'Advance Microstock Whisk Flow Automation - Installation Guide.txt'
       - 'Advance Microstock Metadata Embedder/**'
       - 'advance-microstock-extension-v3/**'
+      - 'advance-microstock-batch-bg-eraser-*/**'
   workflow_dispatch:
 
 permissions:
@@ -218,6 +219,47 @@ jobs:
                       add_stable_file(archive, path, path.relative_to(v3_dir))
               add_stable_file(archive, v3_guide, "INSTALLATION GUIDE.txt")
 
+          # Package the newest Advance Microstock Batch BG Eraser extension.
+          batch_candidates = [
+              path for path in Path(".").glob("advance-microstock-batch-bg-eraser-*")
+              if path.is_dir() and (path / "manifest.json").is_file()
+          ]
+          if batch_candidates:
+              def batch_version_key(folder):
+                  data = json.loads((folder / "manifest.json").read_text(encoding="utf-8"))
+                  try:
+                      return tuple(int(part) for part in str(data.get("version", "0")).split("."))
+                  except ValueError:
+                      return (0,)
+
+              batch_dir = max(batch_candidates, key=batch_version_key)
+              batch_manifest = json.loads((batch_dir / "manifest.json").read_text(encoding="utf-8"))
+              batch_version = str(batch_manifest.get("version", "latest"))
+              batch_readme = batch_dir / "README.md"
+              if not batch_readme.is_file():
+                  raise SystemExit(f"Batch BG Eraser README not found: {batch_readme}")
+
+              batch_guide = Path("Advance Microstock Batch BG Eraser - Installation Guide.txt")
+              batch_guide.write_text(
+                  "ADVANCE MICROSTOCK BATCH BG ERASER\n"
+                  f"Version {batch_version}\n"
+                  "INSTALLATION AND USER GUIDE\n"
+                  "============================================================\n\n"
+                  + batch_readme.read_text(encoding="utf-8"),
+                  encoding="utf-8"
+              )
+
+              batch_zip = Path("Advance Microstock Batch BG Eraser.zip")
+              with zipfile.ZipFile(batch_zip, "w", compression=zipfile.ZIP_DEFLATED) as archive:
+                  for path in sorted(batch_dir.rglob("*")):
+                      if path.is_file():
+                          add_stable_file(archive, path, path.relative_to(batch_dir))
+                  add_stable_file(archive, batch_guide, "INSTALLATION GUIDE.txt")
+
+              print(f"Packaged Batch BG Eraser version {batch_version} from: {batch_dir}")
+          else:
+              print("No Batch BG Eraser extension folder found; skipping its package.")
+          
           # Remove the earlier version-specific package and guide.
           Path("Advance Microstock Whisk Flow Automation 5.3.0.zip").unlink(missing_ok=True)
           Path("Advance Microstock Whisk Flow Automation 5.3.0 - Installation Guide.txt").unlink(missing_ok=True)
