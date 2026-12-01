@@ -11,6 +11,7 @@ on:
       - 'advance-microstock-*/advance-microstock-automator/**'
       - 'Advance Microstock Whisk Flow Automation - Installation Guide.txt'
       - 'Advance Microstock Metadata Embedder/**'
+      - 'advance-microstock-extension-v3/**'
   workflow_dispatch:
 
 permissions:
@@ -85,11 +86,133 @@ jobs:
                   if path.is_file():
                       archive.write(path, arcname=path.relative_to(embedder_dir.parent))
 
+          # Package Advance Microstock PRO Image to Prompt Extension V3.
+          v3_dir = Path("advance-microstock-extension-v3")
+          if not (v3_dir / "manifest.json").is_file():
+              raise SystemExit(f"V3 extension manifest not found: {v3_dir / 'manifest.json'}")
+
+          v3_guide = Path("Advance Microstock PRO Image to Prompt V3 - Installation Guide.txt")
+          v3_guide.write_text("""ADVANCE MICROSTOCK PRO – IMAGE TO PROMPT
+          Version 3.0.0
+          INSTALLATION GUIDE (WINDOWS / GOOGLE CHROME)
+          ============================================================
+
+          WHAT THIS EXTENSION DOES
+          - Hover over an image on a website and use the Advance Microstock icon
+            to generate an AI prompt.
+          - Right-click an image and choose "Generate Prompt with AI".
+          - Right-click an image and choose "Grab Image" to collect it in the side panel.
+          - Grab images from the current page or add image files from your computer.
+          - Generate prompts in bulk, then Copy all prompts or export them as CSV.
+          - Choose Detailed, Midjourney, SDXL / Flux, DALL-E / Leonardo,
+            Nano Banana, Microstock / Adobe Firefly, or Short prompt styles.
+          - Use Google Gemini and Mistral AI with your own API key(s).
+          - Keep prompt history, adjust models, and export/import a settings backup.
+
+          IMPORTANT
+          - This is an unpacked Chrome extension (Manifest V3).
+          - Extract the ZIP before installation. Do not select the ZIP itself.
+          - Select the extracted folder that directly contains manifest.json
+            and the icons folder.
+          - You must add your own Gemini or Mistral API key. No API key is included.
+
+          ============================================================
+          STEP 1 - DOWNLOAD AND EXTRACT
+          ============================================================
+          1. Download "Advance Microstock PRO Image to Prompt V3.zip".
+          2. In Windows, right-click the ZIP file and choose "Extract All...".
+          3. Extract it to a location you can find, for example:
+             Desktop\\Advance Microstock PRO Image to Prompt V3
+          4. Open the extracted folder. Confirm manifest.json and the icons
+             folder are directly inside it.
+
+          ============================================================
+          STEP 2 - INSTALL IN GOOGLE CHROME
+          ============================================================
+          1. Open Google Chrome.
+          2. Enter chrome://extensions in the address bar and press Enter.
+          3. Turn ON "Developer mode" (top-right).
+          4. Click "Load unpacked".
+          5. Select the extracted "Advance Microstock PRO Image to Prompt V3"
+             folder — the folder that directly contains manifest.json.
+          6. Click "Select Folder". The extension should appear in Chrome.
+          7. Optionally pin it from Chrome's Extensions puzzle-piece menu.
+
+          Chrome may show permission information for website access. The extension
+          uses website access to detect and process images on pages where you use it.
+          Review Chrome's permission prompt before approving.
+
+          ============================================================
+          STEP 3 - ADD YOUR AI API KEY
+          ============================================================
+          1. Click the Advance Microstock PRO extension icon in Chrome's toolbar.
+             Its side panel should open.
+          2. Click "My API".
+          3. Under "Key type", keep "Auto-detect" or select Google Gemini / Mistral AI.
+          4. Paste your own API key. Multiple keys can be added, one per line.
+          5. Click "Add", then click "Test All Keys".
+          6. Open the "Models" tab to review, reorder, add, remove, or reset models.
+
+          Auto provider mode tries Gemini first and can use Mistral if Gemini fails,
+          depending on your saved keys and model list. API use may be subject to
+          provider pricing, quotas, rate limits, and terms. Check your provider account.
+          Keep API keys private. Do not share screenshots or backup files containing keys.
+
+          ============================================================
+          STEP 4 - GENERATE A PROMPT
+          ============================================================
+          HOVER: Open a webpage, hover over an image, then click the Advance
+          Microstock image icon that appears.
+
+          RIGHT-CLICK: Right-click an image and choose "Generate Prompt with AI"
+          to generate immediately, or choose "Grab Image" to send it to the side panel.
+
+          BULK: Open the side panel. Click "Grab page images" or "Add files".
+          Choose a prompt style and settings, click "Generate", then use "Copy"
+          or "CSV" to export completed prompts.
+
+          ============================================================
+          STEP 5 - BACKUP YOUR SETTINGS
+          ============================================================
+          Open "My API" and click "Export backup" to save keys, models and settings.
+          Use "Import backup" later to restore that JSON backup.
+          Settings are stored in Chrome extension local storage. Removing the
+          extension can remove its stored settings, so export a backup first.
+
+          ============================================================
+          TROUBLESHOOTING
+          ============================================================
+          NOT APPEARING: Open chrome://extensions, confirm it is enabled, and check
+          that you selected the extracted folder containing manifest.json and icons.
+
+          NO PROMPT: Add a valid API key, use "Test All Keys", check provider quota,
+          model availability and internet connection, or try another model.
+
+          NO IMAGE ICON: Make sure "Icon on website images" is ON and refresh the page.
+          Some browser-internal pages and restricted sites do not allow extensions.
+
+          TO UPDATE: Extract the new version, open chrome://extensions, click Reload
+          on Advance Microstock PRO, then refresh the webpage. If the extension is
+          installed from a different folder, use "Load unpacked" for that folder.
+
+          ============================================================
+          END OF GUIDE
+          ============================================================
+          """, encoding="utf-8")
+
+          v3_zip = Path("Advance Microstock PRO Image to Prompt V3.zip")
+          with zipfile.ZipFile(v3_zip, "w", compression=zipfile.ZIP_DEFLATED) as archive:
+              for path in sorted(v3_dir.rglob("*")):
+                  if path.is_file():
+                      archive.write(path, arcname=path.relative_to(v3_dir))
+              archive.write(v3_guide, arcname="INSTALLATION GUIDE.txt")
+
           # Remove the earlier version-specific package and guide.
           Path("Advance Microstock Whisk Flow Automation 5.3.0.zip").unlink(missing_ok=True)
           Path("Advance Microstock Whisk Flow Automation 5.3.0 - Installation Guide.txt").unlink(missing_ok=True)
           print(f"Packaged extension version from: {extension_dir}")
           print(f"Packaged Metadata Embedder folder: {embedder_dir}")
+          print(f"Packaged Image to Prompt V3 folder: {v3_dir}")
           PY
 
       - name: Commit catalog and extension package when changed
