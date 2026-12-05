@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#f4f6f9">
+<meta name="theme-color" content="#070b13">
 <meta name="description" content="Advance Microstock — a professional creator workspace for stock metadata, AI prompts, automation and productivity tools.">
 <title>Advance Microstock | Creator Workspace</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -223,6 +223,242 @@ footer .footer-mark{color:var(--gold)}
 }
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 </style>
+
+<style id="premium-visual-refresh">
+:root{
+  color-scheme:dark;
+  --bg:#070b13;--panel:#0d1423;--card:#111a2c;--field:#0a1120;
+  --line:rgba(133,153,190,.19);--line2:rgba(150,171,208,.34);
+  --text:#f7f4ed;--soft:#e6eaf1;--muted:#aab5c9;
+  --gold:#f2d49a;--gold2:#d7a85f;--ok:#48d9a2;
+  --shadow:0 24px 70px rgba(0,0,0,.38);
+}
+html{scroll-padding-top:105px}
+body{
+  padding:0 clamp(16px,3.4vw,46px) 48px;
+  color:var(--text);
+  background:
+    radial-gradient(900px 620px at 83% -11%,rgba(215,168,95,.13),transparent 68%),
+    radial-gradient(760px 540px at -12% 44%,rgba(69,100,158,.13),transparent 70%),
+    linear-gradient(180deg,#080d17 0%,#070b13 58%,#080d17 100%);
+  font-size:15px;line-height:1.65;
+}
+body:before{
+  content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.22;
+  background-image:linear-gradient(rgba(143,162,198,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(143,162,198,.08) 1px,transparent 1px);
+  background-size:54px 54px;
+  mask-image:linear-gradient(180deg,rgba(0,0,0,.8),transparent 80%);
+}
+.site-shell{position:relative;z-index:1;width:min(1240px,100%)}
+.topbar{
+  min-height:82px;margin:0 calc(-1 * clamp(16px,3.4vw,46px)) 38px;
+  padding:0 clamp(16px,3.4vw,46px);
+  border-bottom:1px solid rgba(135,155,192,.17);
+  background:rgba(7,11,19,.82);
+  backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);
+}
+.brand-lockup{gap:14px}
+.logo{width:48px;height:48px;border-color:rgba(242,212,154,.65);box-shadow:0 0 0 5px rgba(215,168,95,.07),0 9px 24px rgba(0,0,0,.36)}
+.brand-name strong{font-size:14px;letter-spacing:.045em}
+.brand-name small{font-size:9px;letter-spacing:.17em;color:#9aa7bd}
+.nav-links{gap:8px}
+.nav-links a{padding:10px 15px;border-radius:9px;font-size:11px;color:#c0c8d7}
+.nav-status{padding:8px 12px;font-size:9px}
+.hero{
+  min-height:430px;margin-bottom:22px;padding:56px 54px;
+  grid-template-columns:minmax(0,1.12fr) minmax(330px,.88fr);gap:34px;
+  border:1px solid rgba(150,171,208,.26);border-radius:27px;
+  background:
+    radial-gradient(ellipse at 76% 34%,rgba(215,168,95,.16),transparent 38%),
+    radial-gradient(ellipse at 8% 100%,rgba(77,103,156,.14),transparent 50%),
+    linear-gradient(128deg,#101827 0%,#111b2e 55%,#0b1220 100%);
+  box-shadow:var(--shadow),inset 0 1px 0 rgba(255,255,255,.055);
+}
+.hero:before{width:560px;height:560px;right:-220px;top:-340px;border-color:rgba(242,212,154,.19);box-shadow:0 0 0 42px rgba(215,168,95,.025),0 0 0 86px rgba(215,168,95,.014)}
+.hero:after{top:52px;bottom:52px;width:3px;opacity:.9}
+.hero-copy{max-width:690px}
+.eyebrow{font-size:10px;letter-spacing:.18em}
+.eyebrow:before{width:28px}
+h1{margin-top:22px;font-size:clamp(43px,5.2vw,70px);line-height:1.02;letter-spacing:-.06em}
+h1 span{margin-top:8px}
+.hero-subtitle{max-width:600px;margin-top:22px;font-size:14px;line-height:1.85;color:#b8c2d3}
+.hero-actions{gap:12px;margin-top:29px}
+.primary-cta,.secondary-cta{min-height:48px;padding:12px 18px;border-radius:10px;font-size:11px}
+.primary-cta{box-shadow:0 9px 25px rgba(215,168,95,.16),inset 0 1px 0 rgba(255,255,255,.3)}
+.secondary-cta{border-color:rgba(150,171,208,.3);background:rgba(255,255,255,.035)}
+.hero-proof{gap:14px 22px;margin-top:26px;color:#a2aec2;font-size:9px;letter-spacing:.06em}
+.proof-check{font-size:13px}
+.hero-visual{min-height:290px}
+.visual-orbit{width:270px;height:220px;border-color:rgba(242,212,154,.19)}
+.visual-orbit.orbit-b{width:220px;height:270px;border-color:rgba(132,157,204,.2)}
+.visual-panel{width:min(380px,100%);padding:20px;border-color:rgba(150,171,208,.33);border-radius:17px;background:linear-gradient(145deg,rgba(23,34,55,.98),rgba(12,19,33,.98));box-shadow:0 24px 54px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.06)}
+.visual-panel-head{padding-bottom:15px}
+.visual-panel-title{font-size:10px;letter-spacing:.13em}
+.visual-panel-state{font-size:9px}
+.visual-row{gap:12px;margin-top:12px;padding:11px;border-color:rgba(150,171,208,.16);border-radius:11px}
+.visual-icon{width:38px;height:38px;border-radius:10px;font-size:16px}
+.visual-copy b{font-size:10px}
+.visual-copy small{font-size:9px;color:#aeb9cc}
+.visual-arrow{font-size:16px}
+.visual-footer{margin-top:15px;font-size:9px}
+.float-label{padding:8px 11px;border-radius:8px;font-size:8px}
+.float-a{top:5px;right:-4px}.float-b{bottom:2px;left:-4px}
+.metrics{
+  grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin:0 0 66px;
+  border:0;border-radius:0;background:transparent;box-shadow:none;
+}
+.metric{
+  min-height:88px;gap:13px;padding:17px 18px;
+  border:1px solid var(--line);border-radius:15px;
+  background:linear-gradient(145deg,rgba(18,27,45,.92),rgba(12,19,32,.92));
+  box-shadow:0 10px 26px rgba(0,0,0,.15),inset 0 1px 0 rgba(255,255,255,.025);
+}
+.metric+.metric{border-left:1px solid var(--line)}
+.metric-symbol{width:42px;height:42px;border-radius:11px;font-size:17px}
+.metric-copy strong{font-size:22px}
+.metric-copy span{margin-top:7px;font-size:9px;letter-spacing:.1em}
+.section-heading{align-items:center;margin-bottom:22px}
+.section-kicker{font-size:10px;letter-spacing:.18em}
+.section-title{margin:8px 0 6px;font-size:32px;letter-spacing:-.045em}
+.section-description{font-size:13px;line-height:1.7;color:#aeb9ca}
+.live-pill,.count-pill{padding:9px 13px;font-size:9px;border-color:rgba(150,171,208,.22);background:rgba(255,255,255,.035)}
+.live-pill{border-color:rgba(72,217,162,.22)}
+.catalog-toolbar{gap:14px;margin-bottom:19px}
+.search-wrap{max-width:500px}
+.tool-search{height:48px;padding-left:44px;border-color:rgba(150,171,208,.25);border-radius:10px;font-size:12px;background:rgba(10,17,32,.88)}
+.search-icon{left:15px;font-size:18px}
+.shortcut{right:11px;padding:4px 7px;font-size:8px}
+.filter-group{gap:5px;padding:5px;border-color:rgba(150,171,208,.19);border-radius:10px;background:rgba(13,20,35,.9)}
+.filter-btn{min-height:34px;padding:7px 13px;border-radius:7px;font-size:10px}
+.apps{grid-template-columns:repeat(2,minmax(0,1fr));gap:17px}
+.app{
+  min-height:270px;padding:24px 25px 22px;border-color:rgba(143,163,199,.19);border-radius:17px;
+  background:
+    radial-gradient(ellipse at 100% 0%,rgba(215,168,95,.07),transparent 42%),
+    linear-gradient(145deg,#121c30,#0d1423 78%);
+  box-shadow:0 12px 30px rgba(0,0,0,.19),inset 0 1px 0 rgba(255,255,255,.035);
+}
+.app:before{height:2px;opacity:.9}
+.app:hover{transform:translateY(-4px);border-color:rgba(242,212,154,.42);box-shadow:0 20px 38px rgba(0,0,0,.28)}
+.tag{padding:6px 10px;border-radius:6px;font-size:8px;letter-spacing:.12em}
+.app-status{font-size:8px;letter-spacing:.07em}
+.app-identity{gap:12px;margin-top:19px}
+.app-icon{width:46px;height:46px;border-radius:12px;font-size:21px}
+.app-category{font-size:9px;letter-spacing:.13em}
+.app h3{max-width:100%;margin:14px 0 8px;font-size:clamp(20px,2.1vw,25px);line-height:1.22;letter-spacing:-.035em}
+.desc{max-width:530px;margin-bottom:21px;font-size:12.5px;line-height:1.75;color:#b1bdcf}
+.app-launch{min-height:45px;padding:11px 14px;border-radius:9px;font-size:10px;box-shadow:0 7px 18px rgba(215,168,95,.09)}
+.app-launch:hover{box-shadow:0 10px 23px rgba(215,168,95,.15)}
+.app:first-child{grid-column:1/-1;min-height:224px;padding-right:300px}
+.app:first-child .desc{max-width:690px}
+.app:first-child .app-launch{position:absolute;right:25px;bottom:24px;width:235px;min-height:54px;margin:0}
+.empty-results{min-height:190px;border-radius:16px;font-size:12px}
+.empty-results strong{font-size:17px}
+.empty-results span{font-size:11px}
+#resultCount{font-size:11px!important;margin-top:14px!important}
+.downloads-section{margin-top:72px}
+.downloads-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:17px}
+.download-panel{
+  min-height:272px;padding:23px;border-color:rgba(143,163,199,.19);border-radius:17px;
+  background:
+    radial-gradient(ellipse at 100% 0%,rgba(215,168,95,.065),transparent 45%),
+    linear-gradient(145deg,#121c30,#0d1423 78%);
+  box-shadow:0 12px 30px rgba(0,0,0,.17),inset 0 1px 0 rgba(255,255,255,.03);
+}
+.download-panel:hover{transform:translateY(-3px);border-color:rgba(242,212,154,.36)}
+.download-card-head{gap:12px;margin-bottom:17px}
+.download-icon{width:42px;height:42px;border-radius:11px;font-size:20px}
+.download-tag{font-size:9px;letter-spacing:.1em}
+.platform-label{padding:5px 8px;font-size:8px}
+.download-info h3{margin-bottom:9px;font-size:20px;line-height:1.3}
+.download-info p{margin-bottom:18px;font-size:12px;line-height:1.75;color:#b1bdcf}
+.download-actions{gap:12px}
+.download-actions .download-button{min-height:44px;padding:10px 13px;border-radius:9px;font-size:10px}
+.download-actions .guide-button{min-height:40px;padding:7px 4px;font-size:10px}
+.workflow-strip{gap:14px;margin-top:62px}
+.workflow-card{gap:13px;padding:18px;border-color:rgba(143,163,199,.18);border-radius:14px;background:linear-gradient(145deg,rgba(18,27,45,.9),rgba(12,19,32,.9))}
+.workflow-icon{width:39px;height:39px;border-radius:10px;font-size:16px}
+.workflow-card strong{font-size:11px}
+.workflow-card p{margin-top:6px;font-size:10.5px;line-height:1.7;color:#aeb9ca}
+footer{margin-top:48px;padding:22px 2px 0;font-size:9px;letter-spacing:.12em}
+.footer-links{gap:20px}
+.footer-links a{font-size:9px}
+@media(max-width:980px){
+  .hero{grid-template-columns:minmax(0,1fr) minmax(280px,.8fr);padding:42px 36px}
+  .metric{padding:14px 13px}
+}
+@media(max-width:760px){
+  body{padding:0 18px 36px}
+  .topbar{min-height:72px;margin:0 -18px 25px;padding:0 18px}
+  .nav-status{display:none}
+  .hero{grid-template-columns:1fr;min-height:0;gap:14px;padding:34px 28px;margin-bottom:18px}
+  .hero-visual{display:flex;min-height:245px;transform:none}
+  .visual-panel{width:min(400px,94%)}
+  .metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:52px}
+  .metric{min-height:78px}
+  .metric+.metric{border-left:1px solid var(--line)}
+  .section-heading{align-items:flex-start}
+  .catalog-toolbar{align-items:stretch;flex-direction:column}
+  .search-wrap{max-width:none}
+  .filter-group{width:100%;justify-content:space-between}
+  .filter-btn{flex:1;padding-inline:6px}
+  .apps,.downloads-grid{grid-template-columns:1fr}
+  .app:first-child{grid-column:auto;padding-right:25px;min-height:270px}
+  .app:first-child .app-launch{position:static;width:100%;margin-top:auto;min-height:45px}
+  .workflow-strip{grid-template-columns:1fr;gap:10px;margin-top:48px}
+}
+@media(max-width:520px){
+  body{padding:0 12px 27px}
+  .topbar{margin:0 -12px 17px;padding:0 12px;min-height:64px}
+  .brand-lockup{gap:10px}
+  .logo{width:38px;height:38px}
+  .brand-name strong{font-size:11px}
+  .brand-name small{font-size:7px}
+  .nav-links{gap:1px}
+  .nav-links a{padding:8px 8px;font-size:8px}
+  .hero{padding:26px 20px;border-radius:19px}
+  .eyebrow{font-size:8px;letter-spacing:.14em}
+  h1{font-size:clamp(37px,10vw,49px)}
+  .hero-subtitle{font-size:12px;line-height:1.75;margin-top:16px}
+  .hero-actions{gap:8px;margin-top:20px}
+  .primary-cta,.secondary-cta{min-height:43px;padding:10px 12px;font-size:9px}
+  .hero-proof{gap:8px 12px;margin-top:18px;font-size:7px}
+  .hero-visual{min-height:215px}
+  .visual-panel{padding:13px;border-radius:13px}
+  .visual-panel-title{font-size:8px}
+  .visual-row{gap:8px;margin-top:8px;padding:8px}
+  .visual-icon{width:31px;height:31px;font-size:13px}
+  .visual-copy b{font-size:8px}
+  .visual-copy small{font-size:7px}
+  .visual-footer{font-size:7px}
+  .float-label{font-size:6px;padding:5px 7px}
+  .float-a{right:0}.float-b{left:0}
+  .metrics{gap:8px;margin-bottom:43px}
+  .metric{min-height:70px;gap:9px;padding:11px}
+  .metric-symbol{width:34px;height:34px;font-size:14px}
+  .metric-copy strong{font-size:18px}
+  .metric-copy span{font-size:7px}
+  .section-heading{flex-direction:column;gap:10px;margin-bottom:16px}
+  .section-title{font-size:26px}
+  .section-description{font-size:11px}
+  .live-pill,.count-pill{font-size:8px}
+  .filter-btn{font-size:8px;min-height:32px}
+  .app{min-height:245px;padding:19px 17px}
+  .app h3{font-size:21px}
+  .desc{font-size:11px}
+  .app-status{font-size:7px}
+  .download-panel{min-height:250px;padding:18px 16px}
+  .download-info h3{font-size:18px}
+  .download-info p{font-size:11px}
+  .download-actions{grid-template-columns:1fr;gap:4px}
+  .download-actions .guide-button{justify-self:start;padding-left:0}
+  .workflow-card{padding:15px}
+  footer{align-items:flex-start;flex-direction:column;gap:11px;margin-top:35px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}
+}
+</style>
 </head>
 <body>
 <main class="site-shell">
@@ -237,12 +473,12 @@ footer .footer-mark{color:var(--gold)}
 
   <header class="hero">
     <div class="hero-copy">
-      <div class="eyebrow">A smarter workspace for stock creators</div>
-      <h1>Make your workflow<span>work beautifully.</span></h1>
-      <p class="hero-subtitle">Everything you need to create, organize and streamline your stock workflow. Access purpose-built tools for metadata, creative prompts, browser automation and everyday production tasks.</p>
+      <div class="eyebrow">ONE WORKSPACE. EVERY CREATIVE WORKFLOW.</div>
+      <h1>Your stock workflow<span>starts here.</span></h1>
+      <p class="hero-subtitle">Create stock-ready metadata, build stronger visual prompts, produce motion content and automate repetitive tasks — all from one focused creator workspace.</p>
       <div class="hero-actions">
-        <a class="primary-cta" href="#apps">Explore the workspace <span aria-hidden="true">↗</span></a>
-        <a class="secondary-cta" href="#downloads">View downloads <span aria-hidden="true">↓</span></a>
+        <a class="primary-cta" href="#apps">Explore your tools <span aria-hidden="true">↗</span></a>
+        <a class="secondary-cta" href="#downloads">Get extensions <span aria-hidden="true">↓</span></a>
       </div>
       <div class="hero-proof">
         <span><b class="proof-check">✓</b> Latest versions surfaced automatically</span>
