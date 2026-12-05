@@ -446,7 +446,7 @@ footer .footer-mark{color:var(--gold)}
     if(family.includes("master-prompt")) return {title:"Advance Microstock Master Prompt PRO",description:"Creative prompt workflow"+(version?" · Version "+version:""),category:"creative"};
     if(family==="all-in-one") return {title:"Advance Microstock All In One",description:"Tracker · Converter · Cleaner"+(version?" · Version "+version:""),category:"utility"};
     if(family==="video") return {title:"Advance Microstock Video",description:"Pro Master Workspace · HTML to MP4"+(version?" · Version "+version:""),category:"creative"};
-    const clean=name.replace(/\.html?$/i,"").replace(/\b(update|updated|new|latest|final)\b/gi,"").replace(/\s+/g," ").trim();
+    const clean=name.replace(/\.html?$/i,"").replace(/\b(update|updated|new|latest|final|version|ver)\b/gi,"").replace(/(?:^|[\s_-])\d+(?:[._]\d+)+\s*$/,"").replace(/[_-]+/g," ").replace(/\s+/g," ").trim();
     return {title:clean||"Microstock Tool",description:version?"Version "+version:"Microstock productivity utility",category:"utility"};
   }
 
@@ -490,7 +490,7 @@ footer .footer-mark{color:var(--gold)}
   function resolveToolInfo(file,identity) {
     const info=describeTool(file.name);
     const family=getFamily(file.name);
-    if(family==="pro-metadata"||family==="all-in-one"||family==="master-prompt"||family==="video") return info;
+    if(family==="pro-metadata"||family==="all-in-one"||family.includes("master-prompt")||family==="video") return info;
 
     const heading=cleanText(identity.heading);
     const pageTitle=cleanText(identity.pageTitle);
