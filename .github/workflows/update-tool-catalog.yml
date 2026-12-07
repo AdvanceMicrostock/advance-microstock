@@ -292,7 +292,7 @@ jobs:
           Path("Advance Microstock Whisk Flow Automation 5.3.0 - Installation Guide.txt").unlink(missing_ok=True)
           print(f"Packaged extension version from: {extension_dir}")
           print(f"Packaged Metadata Embedder folder: {embedder_dir}")
-          print(f"Packaged Image to Prompt V3 folder: {v3_dir}")
+          print(f"Packaged Image to Prompt folder: {prompt_dir}")
           PY
 
       - name: Commit catalog and extension package when changed
