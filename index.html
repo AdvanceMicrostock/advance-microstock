@@ -698,7 +698,7 @@ footer{margin-top:32px;padding-top:16px;font-size:7px}
       <article class="download-panel" aria-label="Image to Prompt extension download">
         <div class="download-card-head">
           <div class="download-icon">✦</div>
-          <div class="download-tag">Chrome extension · Latest version</div>
+          <div class="download-tag" data-version-key="image-to-prompt">Chrome extension · Latest version</div>
           <span class="platform-label">Chrome</span>
         </div>
         <div class="download-info">
@@ -713,7 +713,7 @@ footer{margin-top:32px;padding-top:16px;font-size:7px}
       <article class="download-panel" aria-label="Batch BG Eraser Chrome extension download">
         <div class="download-card-head">
           <div class="download-icon">◫</div>
-          <div class="download-tag">Chrome extension · Latest version</div>
+          <div class="download-tag" data-version-key="batch-bg-eraser">Chrome extension · Latest version</div>
           <span class="platform-label">Chrome</span>
         </div>
         <div class="download-info">
@@ -729,7 +729,7 @@ footer{margin-top:32px;padding-top:16px;font-size:7px}
       <article class="download-panel" aria-label="Chrome extension download">
         <div class="download-card-head">
           <div class="download-icon">↗</div>
-          <div class="download-tag">Chrome extension · Latest version</div>
+          <div class="download-tag" data-version-key="whisk-flow">Chrome extension · Latest version</div>
           <span class="platform-label">Chrome</span>
         </div>
         <div class="download-info">
@@ -971,6 +971,21 @@ footer{margin-top:32px;padding-top:16px;font-size:7px}
       }
     }
   }
+
+  async function loadExtensionVersions() {
+    try {
+      const response = await fetch("/advance-microstock/download-versions.json?refresh=" + Date.now(), { cache: "no-store" });
+      if (!response.ok) throw new Error("Extension version catalog request failed: " + response.status);
+      const versions = await response.json();
+      document.querySelectorAll("[data-version-key]").forEach(element => {
+        const version = versions[element.dataset.versionKey];
+        if (version) element.textContent = "Chrome extension · Version " + version;
+      });
+    } catch (error) {
+      console.warn("Could not load extension version labels:", error);
+    }
+  }
+  loadExtensionVersions();
   loadTools();
 })();
 </script>
