@@ -297,7 +297,7 @@ jobs:
               "whisk-flow": whisk_version
           }
           Path("download-versions.json").write_text(
-              json.dumps(download_versions, ensure_ascii=False, indent=2) + "\\n",
+              json.dumps(download_versions, ensure_ascii=False, indent=2) + "\n",
               encoding="utf-8"
           )
           print(f"Published extension versions: {download_versions}")
