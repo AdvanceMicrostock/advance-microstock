@@ -13,6 +13,7 @@ on:
       - '*.htm'
       - '.github/workflows/update-tool-catalog.yml'
       - 'advance-microstock-*/advance-microstock-automator/**'
+      - 'advance-microstock-* Whisk - Flow Automation */**'
       - 'Advance Microstock Whisk Flow Automation - Installation Guide.txt'
       - 'Advance Microstock Metadata Embedder/**'
       - 'advance-microstock-extension-v3/**'
@@ -59,10 +60,16 @@ jobs:
           )
 
           # Find the newest unpacked Chrome extension by manifest version.
-          candidates = [
-              path for path in Path(".").glob("advance-microstock-*/advance-microstock-automator")
-              if (path / "manifest.json").is_file()
-          ]
+          # Support both extension layouts:
+          # 1) legacy: <version-folder>/advance-microstock-automator/manifest.json
+          # 2) current: <version-folder>/manifest.json
+          candidates = []
+          for folder in Path(".").glob("advance-microstock-*"):
+              if not folder.is_dir():
+                  continue
+              for candidate in (folder, folder / "advance-microstock-automator"):
+                  if (candidate / "manifest.json").is_file():
+                      candidates.append(candidate)
           if not candidates:
               raise SystemExit("No Chrome extension folder with manifest.json was found.")
 
@@ -82,9 +89,9 @@ jobs:
 
           # Keep manifest.json and all extension files directly at the ZIP root.
           with zipfile.ZipFile(zip_path, "w", compression=zipfile.ZIP_DEFLATED) as archive:
-              for path in sorted(extension_dir.iterdir()):
+              for path in sorted(extension_dir.rglob("*")):
                   if path.is_file():
-                      add_stable_file(archive, path, path.name)
+                      add_stable_file(archive, path, path.relative_to(extension_dir))
               add_stable_file(archive, guide, "INSTALLATION GUIDE.txt")
 
           # Package the complete Windows Metadata Embedder folder, including README.txt.
