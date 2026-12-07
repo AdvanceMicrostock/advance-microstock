@@ -974,5 +974,20 @@ footer{margin-top:32px;padding-top:16px;font-size:7px}
   loadTools();
 })();
 </script>
+<script>
+  // Add a fresh cache key to downloads so updated ZIPs are not served from an older cache.
+  (() => {
+    const cacheKey = String(Date.now());
+    document.querySelectorAll('.download-actions a[download]').forEach(link => {
+      try {
+        const url = new URL(link.getAttribute('href'), window.location.href);
+        url.searchParams.set('v', cacheKey);
+        link.href = url.toString();
+      } catch (error) {
+        console.warn('Could not refresh download URL:', error);
+      }
+    });
+  })();
+</script>
 </body>
 </html>
