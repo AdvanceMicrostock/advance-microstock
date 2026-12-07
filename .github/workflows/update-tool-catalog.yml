@@ -16,7 +16,7 @@ on:
       - 'advance-microstock-* Whisk - Flow Automation */**'
       - 'Advance Microstock Whisk Flow Automation - Installation Guide.txt'
       - 'Advance Microstock Metadata Embedder/**'
-      - 'advance-microstock-extension-v3/**'
+      - 'advance-microstock-extension-*/**'
       - 'advance-microstock-batch-bg-eraser-*/**'
   workflow_dispatch:
 
@@ -67,6 +67,10 @@ jobs:
           for folder in Path(".").glob("advance-microstock-*"):
               if not folder.is_dir():
                   continue
+              # Only consider Whisk / Flow version folders here. Do not let
+              # another extension's higher version number replace the Whisk ZIP.
+              if "whisk - flow automation" not in folder.name.lower():
+                  continue
               for candidate in (folder, folder / "advance-microstock-automator"):
                   if (candidate / "manifest.json").is_file():
                       candidates.append(candidate)
@@ -105,14 +109,28 @@ jobs:
                   if path.is_file():
                       add_stable_file(archive, path, path.relative_to(embedder_dir.parent))
 
-          # Package Advance Microstock PRO Image to Prompt Extension V3.
-          v3_dir = Path("advance-microstock-extension-v3")
-          if not (v3_dir / "manifest.json").is_file():
-              raise SystemExit(f"V3 extension manifest not found: {v3_dir / 'manifest.json'}")
+          # Package the newest versioned Advance Microstock PRO Image to Prompt extension.
+          prompt_candidates = [
+              path for path in Path(".").glob("advance-microstock-extension-*")
+              if path.is_dir() and (path / "manifest.json").is_file()
+          ]
+          if not prompt_candidates:
+              raise SystemExit("No Image to Prompt extension folder with manifest.json was found.")
 
-          v3_guide = Path("Advance Microstock PRO Image to Prompt V3 - Installation Guide.txt")
-          v3_guide.write_text("""ADVANCE MICROSTOCK PRO – IMAGE TO PROMPT
-          Version 3.0.0
+          def prompt_version_key(folder):
+              data = json.loads((folder / "manifest.json").read_text(encoding="utf-8"))
+              try:
+                  return tuple(int(part) for part in str(data.get("version", "0")).split("."))
+              except ValueError:
+                  return (0,)
+
+          prompt_dir = max(prompt_candidates, key=prompt_version_key)
+          prompt_manifest = json.loads((prompt_dir / "manifest.json").read_text(encoding="utf-8"))
+          prompt_version = str(prompt_manifest.get("version", "latest"))
+          prompt_name = "Advance Microstock PRO Image to Prompt"
+          prompt_guide = Path(prompt_name + " - Installation Guide.txt")
+          prompt_guide.write_text("""ADVANCE MICROSTOCK PRO – IMAGE TO PROMPT
+          Version {version}
           INSTALLATION GUIDE (WINDOWS / GOOGLE CHROME)
           ============================================================
 
@@ -138,10 +156,10 @@ jobs:
           ============================================================
           STEP 1 - DOWNLOAD AND EXTRACT
           ============================================================
-          1. Download "Advance Microstock PRO Image to Prompt V3.zip".
+          1. Download "Advance Microstock PRO Image to Prompt.zip".
           2. In Windows, right-click the ZIP file and choose "Extract All...".
           3. Extract it to a location you can find, for example:
-             Desktop\\Advance Microstock PRO Image to Prompt V3
+             Desktop/Advance Microstock PRO Image to Prompt
           4. Open the extracted folder. Confirm manifest.json and the icons
              folder are directly inside it.
 
@@ -152,7 +170,7 @@ jobs:
           2. Enter chrome://extensions in the address bar and press Enter.
           3. Turn ON "Developer mode" (top-right).
           4. Click "Load unpacked".
-          5. Select the extracted "Advance Microstock PRO Image to Prompt V3"
+          5. Select the extracted "Advance Microstock PRO Image to Prompt"
              folder — the folder that directly contains manifest.json.
           6. Click "Select Folder". The extension should appear in Chrome.
           7. Optionally pin it from Chrome's Extensions puzzle-piece menu.
@@ -210,21 +228,23 @@ jobs:
           NO IMAGE ICON: Make sure "Icon on website images" is ON and refresh the page.
           Some browser-internal pages and restricted sites do not allow extensions.
 
-          TO UPDATE: Extract the new version, open chrome://extensions, click Reload
+          TO UPDATE: Extract the latest ZIP, open chrome://extensions, click Reload
           on Advance Microstock PRO, then refresh the webpage. If the extension is
           installed from a different folder, use "Load unpacked" for that folder.
 
           ============================================================
           END OF GUIDE
           ============================================================
-          """, encoding="utf-8")
+          """.format(version=prompt_version), encoding="utf-8")
 
-          v3_zip = Path("Advance Microstock PRO Image to Prompt V3.zip")
-          with zipfile.ZipFile(v3_zip, "w", compression=zipfile.ZIP_DEFLATED) as archive:
-              for path in sorted(v3_dir.rglob("*")):
+          prompt_zip = Path(prompt_name + ".zip")
+          with zipfile.ZipFile(prompt_zip, "w", compression=zipfile.ZIP_DEFLATED) as archive:
+              for path in sorted(prompt_dir.rglob("*")):
                   if path.is_file():
-                      add_stable_file(archive, path, path.relative_to(v3_dir))
-              add_stable_file(archive, v3_guide, "INSTALLATION GUIDE.txt")
+                      add_stable_file(archive, path, path.relative_to(prompt_dir))
+              add_stable_file(archive, prompt_guide, "INSTALLATION GUIDE.txt")
+
+          print(f"Packaged Image to Prompt version {prompt_version} from: {prompt_dir}")
 
           # Package the newest Advance Microstock Batch BG Eraser extension.
           batch_candidates = [
