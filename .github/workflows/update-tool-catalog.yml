@@ -85,6 +85,8 @@ jobs:
                   return (0,)
 
           extension_dir = max(candidates, key=version_key)
+          whisk_manifest = json.loads((extension_dir / "manifest.json").read_text(encoding="utf-8"))
+          whisk_version = str(whisk_manifest.get("version", ""))
           guide = Path("Advance Microstock Whisk Flow Automation - Installation Guide.txt")
           zip_path = Path("Advance Microstock Whisk Flow Automation.zip")
 
@@ -247,6 +249,7 @@ jobs:
           print(f"Packaged Image to Prompt version {prompt_version} from: {prompt_dir}")
 
           # Package the newest Advance Microstock Batch BG Eraser extension.
+          batch_version = None
           batch_candidates = [
               path for path in Path(".").glob("advance-microstock-batch-bg-eraser-*")
               if path.is_dir() and (path / "manifest.json").is_file()
@@ -286,7 +289,19 @@ jobs:
               print(f"Packaged Batch BG Eraser version {batch_version} from: {batch_dir}")
           else:
               print("No Batch BG Eraser extension folder found; skipping its package.")
-          
+
+          # Publish the real manifest versions for the homepage download cards.
+          download_versions = {
+              "image-to-prompt": prompt_version,
+              "batch-bg-eraser": batch_version,
+              "whisk-flow": whisk_version
+          }
+          Path("download-versions.json").write_text(
+              json.dumps(download_versions, ensure_ascii=False, indent=2) + "\\n",
+              encoding="utf-8"
+          )
+          print(f"Published extension versions: {download_versions}")
+
           # Remove the earlier version-specific package and guide.
           Path("Advance Microstock Whisk Flow Automation 5.3.0.zip").unlink(missing_ok=True)
           Path("Advance Microstock Whisk Flow Automation 5.3.0 - Installation Guide.txt").unlink(missing_ok=True)
