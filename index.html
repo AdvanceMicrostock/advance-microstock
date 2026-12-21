@@ -1036,19 +1036,19 @@ footer{margin-top:32px;padding-top:16px;font-size:7px}
 <script>
 (() => {
   const gear = document.getElementById('ams-settings-gear');
-  let taps = [];
-  let pending = null;
+  let count = 0;
+  let timer = null;
   gear.addEventListener('click', () => {
-    const now = Date.now();
-    taps = taps.filter(t => now - t < 1600);
-    taps.push(now);
-    if (pending) { clearTimeout(pending); pending = null; }
-    if (taps.length === 3) {
-      // Exactly 3 taps: wait briefly; a 4th tap cancels.
-      pending = setTimeout(() => { taps = []; window.location.href = '/admin/'; }, 650);
-    } else if (taps.length > 3) {
-      taps = [];
+    if (!timer) {
+      // First tap starts a fixed 1.6s gesture window.
+      count = 0;
+      timer = setTimeout(() => {
+        const c = count;
+        count = 0; timer = null;
+        if (c === 3) window.location.href = '/admin/';
+      }, 1600);
     }
+    count += 1; // 1-2: nothing, exactly 3 at window end: open, 4+: cancelled
   });
 })();
 </script>
