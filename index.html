@@ -622,6 +622,17 @@ footer{margin-top:32px;padding-top:16px;font-size:7px}
   footer{align-items:flex-start;flex-direction:column;gap:8px;margin-top:27px}
 }
 </style>
+<!-- Google Analytics 4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-3EZS6ZXN1F"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-3EZS6ZXN1F', {
+    send_page_view: true,
+    anonymize_ip: true
+  });
+</script>
 </head>
 <body>
 <main class="site-shell">
@@ -986,6 +997,20 @@ footer{margin-top:32px;padding-top:16px;font-size:7px}
     }
   }
   loadExtensionVersions();
+  // Track workspace launches and download clicks in GA4 without collecting personal data.
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a");
+    if (!link || typeof gtag !== "function") return;
+    const href = link.getAttribute("href") || "";
+    if (link.classList.contains("app-launch") || link.closest("#appList")) {
+      const toolName = (link.closest(".app")?.querySelector("h3")?.textContent || link.textContent || "Unknown tool").trim();
+      gtag("event", "workspace_open", { tool_name: toolName, link_url: link.href });
+    }
+    if (link.closest(".download-actions") && /\.zip(?:$|\?)/i.test(href)) {
+      const downloadName = (link.getAttribute("download") || link.textContent || "download").trim();
+      gtag("event", "file_download", { file_name: downloadName, link_url: link.href });
+    }
+  });
   loadTools();
 })();
 </script>
