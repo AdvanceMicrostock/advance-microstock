@@ -1029,5 +1029,28 @@ footer{margin-top:32px;padding-top:16px;font-size:7px}
     });
   })();
 </script>
+
+<!-- Advance Microstock: hidden admin entry (triple-tap settings) + analytics -->
+<script src="/analytics.js" defer></script>
+<button id="ams-settings-gear" type="button" aria-label="Settings" title="Settings" style="position:fixed;top:14px;right:14px;z-index:9999;width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(15,23,42,.72);color:#e5e7eb;font-size:20px;line-height:1;cursor:pointer;backdrop-filter:blur(6px)">&#9881;</button>
+<script>
+(() => {
+  const gear = document.getElementById('ams-settings-gear');
+  let taps = [];
+  let pending = null;
+  gear.addEventListener('click', () => {
+    const now = Date.now();
+    taps = taps.filter(t => now - t < 1600);
+    taps.push(now);
+    if (pending) { clearTimeout(pending); pending = null; }
+    if (taps.length === 3) {
+      // Exactly 3 taps: wait briefly; a 4th tap cancels.
+      pending = setTimeout(() => { taps = []; window.location.href = '/admin/'; }, 650);
+    } else if (taps.length > 3) {
+      taps = [];
+    }
+  });
+})();
+</script>
 </body>
 </html>
