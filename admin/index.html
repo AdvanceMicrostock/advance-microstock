@@ -6,166 +6,162 @@
 <meta name="robots" content="noindex,nofollow">
 <title>Advance Microstock Analytics</title>
 <style>
-  :root {
-    color-scheme: dark;
-    --bg: #0b1220;
-    --panel: #111a2e;
-    --panel-2: #16223c;
-    --text: #eef2ff;
-    --muted: #a8b3c7;
-    --accent: #38bdf8;
-    --accent-2: #34d399;
-    --border: rgba(148, 163, 184, .22);
+  :root{
+    color-scheme:dark;
+    --bg:#0B1120; --card:#111827; --secondary:#172333; --border:#273449;
+    --accent:#2DD4BF; --sky:#38BDF8; --text:#F1F5F9; --muted:#94A3B8;
+    --success:#34D399; --warning:#FBBF24;
   }
-  * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-    background: radial-gradient(circle at top left, #172554 0, var(--bg) 42rem);
-    color: var(--text);
+  *{box-sizing:border-box}
+  html,body{overflow-x:hidden}
+  body{
+    margin:0;background:var(--bg);color:var(--text);
+    font-family:Inter,Manrope,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    -webkit-font-smoothing:antialiased;
   }
-  main { width: min(1180px, calc(100% - 32px)); margin: 0 auto; padding: 32px 0 56px; }
-  header { display: flex; flex-wrap: wrap; gap: 18px; align-items: flex-end; justify-content: space-between; }
-  h1 { margin: 0; font-size: clamp(30px, 5vw, 52px); letter-spacing: -.04em; }
-  h2 { margin: 0 0 16px; font-size: 20px; }
-  p { color: var(--muted); line-height: 1.6; }
-  .subtitle { max-width: 760px; margin: 10px 0 0; }
-  .actions { display: flex; flex-wrap: wrap; gap: 10px; }
-  button, .button {
-    appearance: none;
-    border: 1px solid var(--border);
-    border-radius: 999px;
-    background: var(--panel-2);
-    color: var(--text);
-    cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    min-height: 42px;
-    padding: 0 16px;
-    font: inherit;
-    font-weight: 650;
-    text-decoration: none;
+  main{width:min(1440px,calc(100% - 40px));margin:0 auto;padding:28px 0 56px}
+  header{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;padding:20px 22px;background:var(--card);border:1px solid var(--border);border-radius:16px}
+  .brand{display:flex;gap:14px;align-items:center;min-width:0}
+  .logo{width:44px;height:44px;flex:0 0 44px;border-radius:12px;background:var(--secondary);border:1px solid var(--border);display:grid;place-items:center;color:var(--accent)}
+  h1{margin:0;font-size:clamp(22px,3.4vw,32px);letter-spacing:-.02em;line-height:1.15}
+  .subheading{margin:3px 0 0;color:var(--muted);font-size:14px}
+  .meta{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:8px;color:var(--muted);font-size:13px}
+  .live-status{display:inline-flex;align-items:center;gap:7px;color:var(--success);font-weight:650}
+  .pulse{width:9px;height:9px;border-radius:50%;background:var(--success);animation:pulse 1.8s ease-in-out infinite}
+  @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(52,211,153,.45)}50%{box-shadow:0 0 0 6px rgba(52,211,153,0)}}
+  .actions{display:flex;flex-wrap:wrap;gap:10px}
+  button,.button{
+    appearance:none;border:1px solid var(--border);border-radius:10px;background:var(--secondary);
+    color:var(--text);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    min-height:42px;padding:0 16px;font:inherit;font-size:14px;font-weight:650;text-decoration:none;
+    transition:border-color .15s ease,background .15s ease;
   }
-  button:hover, .button:hover { border-color: var(--accent); }
-  .button.primary { background: var(--accent); border-color: var(--accent); color: #082f49; }
-  .status { min-height: 24px; margin: 18px 0 0; }
-  .cards {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 14px;
-    margin: 24px 0;
+  button:hover,.button:hover{border-color:var(--accent)}
+  button:disabled{opacity:.55;cursor:wait}
+  .button.primary{background:var(--accent);border-color:var(--accent);color:#04211c}
+  .button.primary:hover{background:#5eead4}
+  .status{min-height:22px;margin:16px 2px 0;color:var(--muted);font-size:14px}
+  .cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:18px 0}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:18px;transition:border-color .15s ease}
+  .card:hover{border-color:var(--accent)}
+  .card-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .label{color:var(--muted);font-size:12.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+  .icon{width:34px;height:34px;flex:0 0 34px;border-radius:9px;background:var(--secondary);border:1px solid var(--border);display:grid;place-items:center;color:var(--sky)}
+  .icon.teal{color:var(--accent)} .icon.green{color:var(--success)} .icon.amber{color:var(--warning)}
+  .value{margin-top:12px;font-size:30px;font-weight:800;letter-spacing:-.03em;line-height:1.1;font-variant-numeric:tabular-nums}
+  .detail{margin-top:6px;color:var(--muted);font-size:13px;line-height:1.45}
+  .grid{display:grid;grid-template-columns:1.4fr .85fr;gap:14px;align-items:start}
+  section{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:20px;margin-bottom:14px;overflow:hidden}
+  h2{margin:0 0 4px;font-size:18px;letter-spacing:-.01em}
+  .section-note{margin:0 0 14px;color:var(--muted);font-size:13.5px;line-height:1.55}
+  .table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  table{width:100%;border-collapse:collapse;min-width:560px;font-variant-numeric:tabular-nums}
+  th,td{padding:11px 10px;border-bottom:1px solid var(--border);text-align:right;white-space:nowrap;font-size:14px}
+  th{color:var(--muted);font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;background:var(--secondary)}
+  th:first-child,td:first-child{text-align:left}
+  tbody tr{transition:background .12s ease}
+  tbody tr:hover{background:var(--secondary)}
+  tbody tr:last-child td{border-bottom:0}
+  .rank{display:inline-grid;place-items:center;width:24px;height:24px;margin-right:8px;border-radius:7px;background:var(--secondary);border:1px solid var(--border);color:var(--accent);font-size:12px;font-weight:750;vertical-align:middle}
+  .empty{color:var(--muted);text-align:left!important}
+  .pill{display:inline-block;margin:0 6px 8px 0;padding:6px 11px;border:1px solid var(--border);border-radius:999px;background:var(--secondary);color:var(--text);font-size:13.5px}
+  .unused-heading{margin:16px 0 8px;color:var(--muted);font-size:13px;font-weight:700;letter-spacing:.05em;text-transform:uppercase}
+  .notes{margin:0;padding-left:18px;color:var(--muted);line-height:1.65;font-size:14px}
+  footer{margin-top:6px;color:var(--muted);font-size:13px;line-height:1.6}
+  @media (max-width:1020px){.grid{grid-template-columns:1fr}}
+  @media (max-width:860px){
+    main{width:calc(100% - 24px);padding-top:16px}
+    .cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+    .value{font-size:25px}
+    .card{padding:15px;border-radius:14px}
+    section{padding:16px;border-radius:14px}
+    header{padding:16px;border-radius:14px}
   }
-  .card, section {
-    background: rgba(17, 26, 46, .92);
-    border: 1px solid var(--border);
-    border-radius: 20px;
-    box-shadow: 0 18px 50px rgba(0,0,0,.22);
-  }
-  .card { padding: 20px; }
-  .card .label { color: var(--muted); font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
-  .card .value { margin-top: 8px; font-size: clamp(30px, 4vw, 44px); font-weight: 800; letter-spacing: -.04em; }
-  .card .detail { margin-top: 6px; color: var(--muted); font-size: 14px; }
-  .grid { display: grid; grid-template-columns: 1.35fr .85fr; gap: 14px; align-items: start; }
-  section { padding: 22px; margin-bottom: 14px; overflow: hidden; }
-  .table-wrap { overflow-x: auto; }
-  table { width: 100%; border-collapse: collapse; min-width: 560px; }
-  th, td { padding: 11px 10px; border-bottom: 1px solid var(--border); text-align: right; white-space: nowrap; }
-  th { color: var(--muted); font-size: 12px; letter-spacing: .05em; text-transform: uppercase; }
-  th:first-child, td:first-child { text-align: left; }
-  tbody tr:last-child td { border-bottom: 0; }
-  .empty { color: var(--muted); padding: 8px 0; }
-  .pill {
-    display: inline-block;
-    margin: 0 6px 8px 0;
-    padding: 6px 10px;
-    border: 1px solid var(--border);
-    border-radius: 999px;
-    background: var(--panel-2);
-    color: var(--text);
-    font-size: 14px;
-  }
-  .notes { margin: 0; padding-left: 20px; color: var(--muted); line-height: 1.65; }
-  .live-dot {
-    display: inline-block; width: 9px; height: 9px; margin-right: 7px;
-    border-radius: 50%; background: var(--accent-2);
-    box-shadow: 0 0 0 5px rgba(52,211,153,.14);
-  }
-  @media (max-width: 900px) {
-    .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .grid { grid-template-columns: 1fr; }
-  }
-  @media (max-width: 540px) {
-    main { width: calc(100% - 20px); padding-top: 22px; }
-    .cards { grid-template-columns: 1fr; }
-    section, .card { border-radius: 16px; padding: 17px; }
-    .actions, .actions > * { width: 100%; justify-content: center; }
+  @media (max-width:380px){
+    .cards{grid-template-columns:1fr}
+    .actions,.actions>*{width:100%}
   }
 </style>
 </head>
 <body>
 <main>
   <header>
-    <div>
-      <h1>Advance Microstock Analytics</h1>
-      <p class="subtitle">
-        Public, read-only statistics for visitors, tools, and downloads.
-        No account is needed. IP addresses and individual visitor history
-        are not shown.
-      </p>
+    <div class="brand">
+      <div class="logo" aria-hidden="true">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-8"/><path d="M22 20H2"/></svg>
+      </div>
+      <div>
+        <h1>Advance Microstock Analytics</h1>
+        <p class="subheading">Website Performance Overview</p>
+        <div class="meta">
+          <span class="live-status"><span class="pulse"></span>Live</span>
+          <span>Bangladesh Time (UTC+6)</span>
+          <span>Public read-only &middot; no IP shown</span>
+        </div>
+      </div>
     </div>
     <div class="actions">
-      <button id="refresh" type="button">Refresh</button>
-      <a class="button primary" href="/api/public/export.csv">Download CSV</a>
+      <button id="refresh" type="button">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
+        Refresh
+      </button>
+      <a class="button primary" href="/api/public/export.csv">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 21h16"/></svg>
+        Download CSV
+      </a>
     </div>
   </header>
 
-  <p id="status" class="status" role="status">Loading statistics…</p>
+  <p id="status" class="status" role="status">Loading statistics&hellip;</p>
 
   <div class="cards" aria-label="Visitor summary">
     <article class="card">
-      <div class="label"><span class="live-dot"></span>Live visitors</div>
-      <div class="value" id="liveVisitors">—</div>
+      <div class="card-top"><div class="label">Live Visitors</div>
+        <div class="icon green" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></div></div>
+      <div class="value" id="liveVisitors">&mdash;</div>
       <div class="detail">Seen in the last 30 minutes</div>
     </article>
     <article class="card">
-      <div class="label">Visitors today</div>
-      <div class="value" id="dailyVisitors">—</div>
+      <div class="card-top"><div class="label">Visitors Today</div>
+        <div class="icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg></div></div>
+      <div class="value" id="dailyVisitors">&mdash;</div>
       <div class="detail">Unique visitors, last 24 hours</div>
     </article>
     <article class="card">
-      <div class="label">Visitors this week</div>
-      <div class="value" id="weeklyVisitors">—</div>
+      <div class="card-top"><div class="label">Visitors This Week</div>
+        <div class="icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></div></div>
+      <div class="value" id="weeklyVisitors">&mdash;</div>
       <div class="detail">Unique visitors, last 7 days</div>
     </article>
     <article class="card">
-      <div class="label">Visitors this month</div>
-      <div class="value" id="monthlyVisitors">—</div>
+      <div class="card-top"><div class="label">Visitors This Month</div>
+        <div class="icon teal" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg></div></div>
+      <div class="value" id="monthlyVisitors">&mdash;</div>
       <div class="detail">Unique visitors, last 30 days</div>
     </article>
     <article class="card">
-      <div class="label">Lifetime total visitors</div>
-      <div class="value" id="totalVisitors">—</div>
-      <div class="detail">Shuru theke mot — all time</div>
+      <div class="card-top"><div class="label">Lifetime Total Visitors</div>
+        <div class="icon teal" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-5.5 6.5-5.5s6.5 1.9 6.5 5.5"/><path d="M16 5.2a3.5 3.5 0 0 1 0 5.9M18.6 14.9c1.8.8 2.9 2.5 2.9 5.1"/></svg></div></div>
+      <div class="value" id="totalVisitors">&mdash;</div>
+      <div class="detail">Shuru theke mot &mdash; all time</div>
     </article>
     <article class="card">
-      <div class="label">Pageviews</div>
-      <div class="value" id="pageviewsTotal">—</div>
-      <div class="detail" id="pageviewsDaily">Last 24 hours: —</div>
+      <div class="card-top"><div class="label">Pageviews</div>
+        <div class="icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6Z"/><circle cx="12" cy="12" r="3"/></svg></div></div>
+      <div class="value" id="pageviewsTotal">&mdash;</div>
+      <div class="detail" id="pageviewsDaily">Last 24 hours: &mdash;</div>
     </article>
     <article class="card">
-      <div class="label">Download clicks</div>
-      <div class="value" id="downloadsTotal">—</div>
-      <div class="detail" id="downloadsDaily">Last 24 hours: —</div>
+      <div class="card-top"><div class="label">Download Clicks</div>
+        <div class="icon amber" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 21h16"/></svg></div></div>
+      <div class="value" id="downloadsTotal">&mdash;</div>
+      <div class="detail" id="downloadsDaily">Last 24 hours: &mdash;</div>
     </article>
     <article class="card">
-      <div class="label">Estimated active time</div>
-      <div class="value" id="activeTime">—</div>
+      <div class="card-top"><div class="label">Estimated Active Time</div>
+        <div class="icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div></div>
+      <div class="value" id="activeTime">&mdash;</div>
       <div class="detail">From visible-tab heartbeats</div>
-    </article>
-    <article class="card">
-      <div class="label">Total events</div>
-      <div class="value" id="eventsTotal">—</div>
-      <div class="detail" id="eventsDaily">Last 24 hours: —</div>
     </article>
   </div>
 
@@ -173,6 +169,7 @@
     <div>
       <section>
         <h2>Last 14 days</h2>
+        <p class="section-note">Daily visitors, pageviews, tool opens and downloads &mdash; latest day first.</p>
         <div class="table-wrap">
           <table>
             <thead>
@@ -188,6 +185,7 @@
 
       <section>
         <h2>Tool popularity</h2>
+        <p class="section-note">Most popular first &mdash; which tool or download package people use most.</p>
         <div class="table-wrap">
           <table>
             <thead>
@@ -206,13 +204,13 @@
     <div>
       <section>
         <h2>Visitors by country</h2>
+        <p class="section-note">Country groups with fewer than 3 visitors are combined as &ldquo;Other&rdquo;.</p>
         <div class="table-wrap">
-          <table style="min-width:280px">
-            <thead><tr><th>Country</th><th>Visitors</th></tr></thead>
+          <table style="min-width:300px">
+            <thead><tr><th>Country</th><th>Visitors</th><th>Share</th></tr></thead>
             <tbody id="countryRows"></tbody>
           </table>
         </div>
-        <p>Country groups with fewer than 3 visitors are combined as “Other”.</p>
       </section>
 
       <section>
@@ -221,6 +219,8 @@
       </section>
     </div>
   </div>
+
+  <footer>Advance Microstock Analytics &middot; Public aggregate statistics only. IP addresses and individual visitor history are never stored or shown.</footer>
 </main>
 
 <script>
@@ -249,6 +249,7 @@
     var td = document.createElement("td");
     td.textContent = value;
     row.appendChild(td);
+    return td;
   }
   function emptyRow(tbody, columns, message) {
     var row = document.createElement("tr");
@@ -264,15 +265,13 @@
     text("liveVisitors", fmt(data.visitors.live30min));
     text("dailyVisitors", fmt(data.visitors.daily));
     text("weeklyVisitors", fmt(data.visitors.weekly));
-    text("totalVisitors", fmt(data.visitors.total));
     text("monthlyVisitors", fmt(data.visitors.monthly));
+    text("totalVisitors", fmt(data.visitors.total));
     text("pageviewsTotal", fmt(data.pageviews.total));
     text("pageviewsDaily", "Last 24 hours: " + fmt(data.pageviews.daily));
     text("downloadsTotal", fmt(data.downloads.total));
     text("downloadsDaily", "Last 24 hours: " + fmt(data.downloads.daily));
     text("activeTime", duration(data.activeSecondsEstimate));
-    text("eventsTotal", fmt(data.events.total));
-    text("eventsDaily", "Last 24 hours: " + fmt(data.events.daily));
 
     var dailyRows = document.getElementById("dailyRows");
     dailyRows.textContent = "";
@@ -288,11 +287,21 @@
     });
     if (!dailyRows.children.length) emptyRow(dailyRows, 6, "No daily data yet.");
 
+    var tools = (data.tools || []).slice().sort(function (a, b) {
+      return ((Number(b.opens) || 0) + (Number(b.downloads) || 0)) -
+             ((Number(a.opens) || 0) + (Number(a.downloads) || 0));
+    });
     var toolRows = document.getElementById("toolRows");
     toolRows.textContent = "";
-    (data.tools || []).forEach(function (tool) {
+    tools.forEach(function (tool, index) {
       var row = document.createElement("tr");
-      cell(row, tool.tool);
+      var nameCell = document.createElement("td");
+      var rank = document.createElement("span");
+      rank.className = "rank";
+      rank.textContent = index + 1;
+      nameCell.appendChild(rank);
+      nameCell.appendChild(document.createTextNode(tool.tool));
+      row.appendChild(nameCell);
       cell(row, fmt(tool.visitors));
       cell(row, fmt(tool.opens));
       cell(row, fmt(tool.actions));
@@ -306,6 +315,7 @@
     unused.textContent = "";
     if (data.unusedTools && data.unusedTools.length) {
       var heading = document.createElement("p");
+      heading.className = "unused-heading";
       heading.textContent = "Unused tools";
       unused.appendChild(heading);
       data.unusedTools.forEach(function (tool) {
@@ -316,15 +326,23 @@
       });
     }
 
+    var countries = data.byCountry || [];
+    var countryTotal = countries.reduce(function (sum, c) {
+      return sum + (Number(c.visitors) || 0);
+    }, 0);
     var countryRows = document.getElementById("countryRows");
     countryRows.textContent = "";
-    (data.byCountry || []).forEach(function (country) {
+    countries.forEach(function (country) {
       var row = document.createElement("tr");
       cell(row, country.country);
       cell(row, fmt(country.visitors));
+      var share = countryTotal > 0
+        ? Math.round(((Number(country.visitors) || 0) / countryTotal) * 100) + "%"
+        : "—";
+      cell(row, share);
       countryRows.appendChild(row);
     });
-    if (!countryRows.children.length) emptyRow(countryRows, 2, "No country data yet.");
+    if (!countryRows.children.length) emptyRow(countryRows, 3, "No country data yet.");
 
     var notes = document.getElementById("notes");
     notes.textContent = "";
@@ -335,8 +353,9 @@
     });
 
     var updated = new Date((Number(data.generatedAt) || 0) * 1000);
-    status.textContent = "Updated " + updated.toLocaleString() +
-      ". Statistics may be cached for up to 60 seconds.";
+    status.textContent = "Updated " + updated.toLocaleString("en-GB", {
+      timeZone: "Asia/Dhaka", dateStyle: "medium", timeStyle: "short"
+    }) + " (Bangladesh Time). Statistics may be cached for up to 60 seconds.";
   }
 
   function load() {
