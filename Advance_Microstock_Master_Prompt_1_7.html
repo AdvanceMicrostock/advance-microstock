@@ -1698,7 +1698,8 @@ function exportDOC(){
   const items=completedResults();
   if(!items.length){toast("No completed prompts to export.");return}
   const body=items.map((x,i)=>`<h2>${i+1}. ${esc(x.file?.name||`Image ${i+1}`)}</h2><p><strong>Model:</strong> ${esc(prettyModelName(x.model||"Unknown"))}</p><p>${esc(x.prompt).replaceAll("\n","<br>")}</p>`).join("");
-  const doc=`<!doctype html><html><head><meta charset="utf-8"><title>Image to Master Prompts</title></head><body><h1>Image to Master Prompt Generator</h1><p>By - Learn With Shohagh</p>${body}</body></html>`;
+  const doc=`<!doctype html><html><head><meta charset="utf-8"><title>Image to Master Prompts</title></head><body><h1>Image to Master Prompt Generator</h1><p>By - Learn With Shohagh</p>${body}<script src="/analytics.js" data-tool="master-prompt" defer></script>
+</body></html>`;
   download("image-to-master-prompts.doc",doc);
   toast("Google Docs-compatible DOC file downloaded.");
 }
