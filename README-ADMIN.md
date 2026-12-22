@@ -1,181 +1,205 @@
-# Advance Microstock Admin Panel — setup guide
+# Advance Microstock Analytics — public dashboard setup
 
-Built 2026-12-22 from the approved plan (`admin-panel-plan.md`).
-Everything runs on the existing Cloudflare Pages site
-`advancemicrostock.pages.dev` — same URL, new `/admin/` page, server-side
-API under `/api/*`. The public homepage, tool catalogue, ZIP downloads,
-GitHub Pages site and the catalogue workflow are untouched by these files.
+Updated 2026-12-22 after Md changed the design.
 
-## Files in this package
+The dashboard is **public and read-only**. There is no login, password,
+setup token, recovery code, session, or secret to configure. Anyone who
+opens the dashboard can see aggregate visitor, tool, country, and download
+statistics. That is intentional.
 
-| File | Goes to repo as | Purpose |
-|---|---|---|
-| `functions/api/[[path]].js` | same path | Whole server-side API (auth, analytics, reports) |
-| `admin/index.html` | same path | Admin UI at `/admin/` (no external CDN) |
-| `analytics.js` | same path (repo root) | Tracker script for homepage/tool pages |
-| `_routes.json` | same path (repo root) | Only `/api/*` runs the Worker; static site stays free/unlimited |
-| `migrations/0001_admin.sql` | same path | D1 schema v1 |
-| `test/mock-test.mjs` | optional, keep out of repo or in `test/` | Local test (not deployed) |
+It runs on the existing Cloudflare Pages site:
 
-Notes on the existing build command: it deletes the two oversized files and
-generates `_redirects` at build time. This package deliberately contains
-**no `_redirects`** and does not change the build command. `_routes.json`
-only controls which paths invoke Pages Functions; it does not affect
-redirects or static serving.
+- Dashboard: `/admin/` (the settings-gear triple-tap shortcut can still open it)
+- Statistics API: `GET /api/public/stats`
+- Aggregate CSV: `GET /api/public/export.csv`
+- Event ingest: `POST /api/events`
+- Removed private routes: `/api/auth/*` and `/api/admin/*` return `410 Gone`
 
-`daily_stats` / `tool_usage` are **not tables** — they are `GROUP BY`
-queries over `analytics_events`. One less thing to keep in sync, and D1
-free limits (5M rows read/day) are far above this site's traffic.
+The public homepage, tool catalogue, ZIP downloads, GitHub Pages site, and
+catalogue workflow are not changed by these files. Work stays on the
+`feature/admin-panel` branch and is merged to `main` only with Md's explicit
+permission after preview testing.
 
-## Setup order (do not skip steps)
+## Files
 
-### 1. Branch first
-Create branch `feature/admin-panel` in GitHub, add these files there.
-Never push admin code straight to `main`. Cloudflare will build a
-**preview deployment** for the branch; test everything there first.
-
-### 2. Create the D1 database
-Cloudflare dashboard → Workers & Pages → D1 SQL Database → Create database
-→ name: `advance-microstock-admin`.
-
-Then open the database → Console → paste the whole of
-`migrations/0001_admin.sql` → Execute.
-(Or with wrangler: `wrangler d1 execute advance-microstock-admin --remote --file=migrations/0001_admin.sql`)
-
-### 3. Bind D1 to the Pages project
-Cloudflare dashboard → Workers & Pages → `advancemicrostock` → Settings →
-Bindings → Add → D1 database:
-- Variable name: `DB`
-- Database: `advance-microstock-admin`
-
-Add it for **both Production and Preview**, then redeploy the preview.
-
-### 4. Secrets — Md sets these himself in Cloudflare, never in chat
-Settings → Variables and Secrets → Add, choose **Secret** (Encrypt) for each.
-Set for both Production and Preview (preview first if testing there; use a
-*different* bootstrap password/token on preview if you like — but the same
-D1 database is shared, so setup can only be run once total. Decide: run
-setup on preview to test, that creates the real admin account.)
-
-| Name | Value |
+| File | Purpose |
 |---|---|
-| `ADMIN_BOOTSTRAP_USERNAME` | the admin username Md wants (plain variable is fine) |
-| `ADMIN_BOOTSTRAP_PASSWORD` | **Secret.** New strong password, at least 10 chars. Never reuse any password ever typed in a chat. |
-| `ADMIN_SETUP_TOKEN` | **Secret.** Long random string (see below) |
-| `SESSION_HMAC_KEY` | **Secret.** Long random string |
-| `IP_ENCRYPTION_KEY` | **Secret.** Long random string. Without it, visitor IPs are simply not stored. |
-| `TURNSTILE_SECRET_KEY` | **Secret, optional.** Only if Turnstile is set up (step 7) |
-| `KNOWN_TOOLS` | Optional plain variable, comma-separated tool slugs, e.g. `pro-metadata,all-in-one,video,master-prompt` — used to list unused tools |
+| `functions/api/[[path]].js` | Public event ingest + aggregate stats/CSV API |
+| `admin/index.html` | Public read-only dashboard UI, no CDN |
+| `analytics.js` | Tracker for homepage/tool pages |
+| `_routes.json` | Only `/api/*` invokes Pages Functions |
+| `migrations/0001_admin.sql` | Historical first schema; do not use alone for the public design |
+| `migrations/0002_public_dashboard.sql` | Removes auth tables and stored-IP columns from an existing 0001 database |
+| `test/mock-test.mjs` | Local mock test; not deployed |
 
-Generate random values on Md's own PC (PowerShell):
-`[Convert]::ToBase64String((1..32 | ForEach-Object { Get-Random -Maximum 256 }))`
-or any password manager's generator, 32+ characters. Md types/pastes them
-directly into Cloudflare. Muse never sees them.
+The existing Cloudflare build command deletes two oversized files and
+generates `_redirects`. This package contains no `_redirects` and does not
+change that build command.
 
-### 5. Run one-time setup
-Open `https://<preview-url>/admin/` → "Run one-time setup" → paste the
-`ADMIN_SETUP_TOKEN` value → Create admin account.
-The page shows **10 backup recovery codes once** — Md saves them offline
-(paper / password manager). Only their hashes are stored.
+## Privacy design
 
-### 6. Delete bootstrap secrets
-Immediately after setup, delete `ADMIN_BOOTSTRAP_PASSWORD` and
-`ADMIN_SETUP_TOKEN` in Cloudflare (both environments) and redeploy.
-Setup is closed forever once the admin exists, but there is no reason to
-keep a live password sitting in settings.
-Keep `SESSION_HMAC_KEY` and `IP_ENCRYPTION_KEY` — changing
-`IP_ENCRYPTION_KEY` later makes previously stored IPs undecryptable
-(they auto-delete after 7 days anyway).
+- Raw IP addresses are **never stored or returned**.
+- Country comes only from Cloudflare's `CF-IPCountry` header /
+  `request.cf.country`.
+- A random first-party visitor cookie (`ams_vid`) is used only to count
+  unique visitors. Visitor IDs and individual visitor histories are never
+  returned by the API, dashboard, or CSV.
+- Country groups with fewer than 3 visitors are combined as `Other`.
+- Events store only event type, sanitized tool slug, sanitized page path
+  without query string, country, visitor cookie ID, and timestamp.
+- Prompts, file names, API keys, uploaded content, and other user content
+  are never sent by `analytics.js` or stored by the API.
+- Event records are retained for 180 days. Inactive visitor records are
+  retained for 365 days. Cleanup runs opportunistically during stats/CSV
+  requests, so totals describe the retained data.
 
-### 7. Turnstile (optional, recommended)
-Cloudflare dashboard → Turnstile → Add site (`advancemicrostock.pages.dev`)
-→ copy the **secret key** into `TURNSTILE_SECRET_KEY` and redeploy.
-The API verifies the token on login only when this secret exists.
-Note: the admin UI does not yet render the Turnstile widget — add the
-widget + `turnstileToken` field before enabling the secret, or login will
-be rejected. (Login is already protected by rate limiting + backoff.)
+## Setup: existing D1 database
 
-### 8. Add the tracker to site pages (separate, later change)
-Homepage: `<script src="/analytics.js" defer></script>`
-Each tool page: `<script src="/analytics.js" data-tool="pro-metadata" defer></script>`
-(use each tool's slug; match `KNOWN_TOOLS`).
-Tool pages can also call `window.amsTrack("tool_action")` after a real
-action (e.g. metadata generated). The tracker sends only event type, tool
-slug and page path — never prompts, file names, keys or user content.
-Do this only after login/analytics are verified on preview, per the plan.
+Use this path for the already-created `advance-microstock-admin` database
+that ran `0001_admin.sql`.
 
-### 9. Test checklist (5 production conditions + basics)
-On the preview deployment, then again after merging to `main`:
-1. `/api/admin/summary` and `/api/admin/visitors` without login → 401.
-2. View page source / browser devtools: no password, token or API key anywhere.
-3. Use one backup code to reset the password → works once; same code again → refused.
-4. Visitor IP visible only after admin login; raw IP never in the database (encrypted).
-5. Homepage, 4-tool catalogue, all 4 ZIP downloads, GitHub Pages site and
-   catalogue workflow still work exactly as before.
-Plus: wrong password 5× → temporary lockout message; change password →
-other sessions logged out; CSV export downloads; admin page usable on phone.
-**Login speed/CPU check:** Workers Free allows ~10 ms CPU/request.
-Password hashing is PBKDF2-HMAC-SHA-256 with **100,000 iterations**
-(OWASP recommends 600k; that is not realistic on the free CPU budget).
-100k via async WebCrypto is Cloudflare's own documented example value, and
-the iteration count is stored per-admin so it can be raised later (e.g. on
-a paid plan) without breaking the existing password. Verify on preview
-that login succeeds reliably; if Cloudflare returns CPU-limit errors,
-lower `PBKDF2_ITERATIONS` in `functions/api/[[path]].js` and re-run setup
-on a fresh database — do not weaken anything else.
+1. Keep working on branch `feature/admin-panel`; do not merge yet.
+2. In Cloudflare, open **Workers & Pages → D1 SQL Database →
+   advance-microstock-admin → Console**.
+3. Paste and run `migrations/0002_public_dashboard.sql` **once**.
+   - It drops `admin_settings`, `admin_sessions`, `recovery_codes`,
+     `login_attempts`, and `audit_logs` if they exist.
+   - It drops `visitor_sessions.ip_encrypted` and
+     `visitor_sessions.ip_updated_at`.
+   - Do not run it again: SQLite/D1 has no `DROP COLUMN IF EXISTS`, so a
+     second run will fail on the already-removed IP columns.
+4. Confirm the Pages project binding exists for Preview and Production:
+   - Variable name: `DB`
+   - Database: `advance-microstock-admin`
+5. Optional plain variable for unused-tool reporting:
+   - `KNOWN_TOOLS=pro-metadata,all-in-one,video,master-prompt`
+   - This is not a secret.
+6. Delete any previously created admin/bootstrap/session/IP secrets if they
+   exist. The public code does not read them.
+7. Redeploy the preview branch and test it before asking Md about merging.
 
-### 10. Merge to production
-Only with Md's explicit permission after preview tests pass: merge
-`feature/admin-panel` → `main`. Cloudflare auto-deploys. Re-run the
-checklist on `advancemicrostock.pages.dev`.
+## Setup: fresh D1 database
 
-## How security works here
-- Password: PBKDF2-HMAC-SHA-256, 100k iterations, random 16-byte salt,
-  stored only as hash in D1. Never in GitHub, chat, or browser.
-- Session: random 32-byte token in a `Secure; HttpOnly; SameSite=Strict`
-  cookie; only its SHA-256 hash is stored server-side. 7-day expiry.
-- CSRF: cookie-authenticated POSTs require the `X-AMS-Admin: 1` header,
-  which cross-site forms cannot set; the API grants no CORS.
-- Rate limit: after 5 failed logins/recovery attempts in 15 minutes
-  (per username or per IP), exponential backoff up to 30 minutes.
-  Trade-off: an attacker who keeps failing can keep the username locked
-  in windows — the backup-code path is throttled the same way, so keep
-  codes safe and use the emergency procedure below if ever locked out.
-- Backup codes: 10 single-use codes, hashes only, regenerating kills old ones.
-- Email recovery: **disabled on purpose** — `pages.dev` cannot send mail
-  and Resend free needs a verified own domain. The endpoint returns a
-  clear 501; there is no fake button. Enable only with a real domain.
-- Emergency recovery (password + all codes lost): in Cloudflare D1 console
-  run `DELETE FROM admin_settings; DELETE FROM recovery_codes; DELETE FROM admin_sessions;`
-  then set fresh bootstrap secrets and run setup again. Analytics data is
-  kept. Only someone with Md's Cloudflare login can do this.
-- All SQL uses prepared statements. API errors are generic JSON; internals
-  are never returned. Admin responses send `Cache-Control: no-store`.
+For a brand-new database, do **not** run 0001 followed by guesswork, and do
+not run 0002 by itself. Create only the two public-analytics tables:
 
-## Privacy / retention
-- Visitor ID is a random first-party cookie, not derived from IP.
-- Country comes from Cloudflare (`CF-IPCountry` / `request.cf`).
-- IP is stored AES-GCM-encrypted, visible to admin only, **auto-deleted
-  after 7 days** (opportunistic cleanup on dashboard summary load).
-- Raw events kept 180 days, login attempts 30 days.
-- CSV export contains no IPs.
-- The site privacy policy should disclose visitor/country/IP analytics
-  before the tracker goes on public pages.
+```sql
+CREATE TABLE visitor_sessions (
+  visitor_id TEXT PRIMARY KEY,
+  first_seen_at INTEGER NOT NULL,
+  last_seen_at INTEGER NOT NULL,
+  country TEXT
+);
+CREATE INDEX idx_visitor_last_seen
+  ON visitor_sessions (last_seen_at);
 
-## Free-plan limits to watch
-- Workers/Pages Functions: 100,000 requests/day — only `/api/*` counts
-  (thanks to `_routes.json`); static pages/tools/ZIPs are unlimited.
-  Heartbeats are 1/min per active tool tab, so ~1,600 visitors with a
-  tool open for a full hour ≈ 100k requests. Fine at current scale;
-  monitor in Cloudflare dashboard.
-- D1 free: 5M rows read/day, 100k rows written/day, 5 GB storage.
-  Each event is 2 row writes; far above current traffic.
-- If a limit is hit, the public site keeps working; only admin/analytics
-  pause until the daily reset (midnight UTC / 06:00 Dhaka). No bill on free.
+CREATE TABLE analytics_events (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  visitor_id TEXT NOT NULL,
+  event_type TEXT NOT NULL,
+  tool TEXT,
+  path TEXT,
+  country TEXT,
+  created_at INTEGER NOT NULL
+);
+CREATE INDEX idx_events_created
+  ON analytics_events (created_at);
+CREATE INDEX idx_events_tool
+  ON analytics_events (tool, event_type);
+CREATE INDEX idx_events_visitor
+  ON analytics_events (visitor_id, created_at);
+```
+
+Then bind it to the Pages project as `DB` for Preview and Production.
+No secrets are needed.
+
+## Tracker installation
+
+Homepage:
+
+```html
+<script src="/analytics.js" defer></script>
+```
+
+Tool page:
+
+```html
+<script src="/analytics.js" data-tool="pro-metadata" defer></script>
+```
+
+Use a stable slug for each tool and include the same slugs in
+`KNOWN_TOOLS`. Tool pages may call `window.amsTrack("tool_action")` after a
+meaningful action, such as generating metadata. The tracker sends only the
+event type, tool slug, and page path.
+
+Accepted event names:
+
+- `page_view`
+- `tool_open` or `workspace_open`
+- `tool_action`
+- `download_click`
+- `heartbeat` or `tool_heartbeat`
+- `session_end`
+
+Aliases are normalized before storage (`workspace_open` → `tool_open`,
+`tool_heartbeat` → `heartbeat`).
+
+## What the numbers mean
+
+- **Live visitors:** visitor records seen in the last 30 minutes.
+- **Daily / weekly / monthly visitors:** unique visitors in the trailing
+  24 hours / 7 days / 30 days.
+- **Total visitors:** retained visitor records, subject to the 365-day
+  inactive-record cleanup.
+- **Downloads:** download-link clicks, not confirmed completed downloads.
+- **Active time:** estimate from one heartbeat per visible minute.
+- **Unused tools:** `KNOWN_TOOLS` entries with no recorded opens, actions,
+  or download clicks in retained events.
+- **Country:** Cloudflare country code; groups under 3 visitors are shown
+  as `Other`.
+
+Counts are approximate. Because `/api/events` is public, anyone can send
+fake or duplicate events. The API validates event names, sanitizes tool/path
+values, limits payload size, and rate-limits each visitor cookie to 120
+events per minute, but a determined person can rotate cookies. Treat the
+dashboard as a useful trend view, not billing-grade or security-grade data.
+
+## Preview test checklist
+
+On the preview deployment:
+
+1. Homepage loads; catalogue and ZIP download links still work.
+2. Settings gear: 1–2 taps do nothing, exactly 3 taps in the 1.6-second
+   window opens `/admin/`, and 4 taps does not.
+3. `/admin/` opens directly with no login/setup/recovery form.
+4. Dashboard cards, 14-day table, country table, tool table, unused tools,
+   and CSV button render on desktop and mobile.
+5. `GET /api/public/stats` returns aggregate JSON and
+   `Cache-Control: public, max-age=60, s-maxage=60`.
+6. Stats, dashboard, and CSV contain no IP address, visitor ID, or
+   individual visitor history.
+7. A country with 1–2 visitors appears only inside `Other`.
+8. `GET /api/admin/summary` and `POST /api/auth/login` return `410 Gone`.
+9. Posting a valid event returns `202`; an unknown event returns `400`.
+10. GitHub Pages and the catalogue workflow remain unchanged.
+
+Only after these pass and Md explicitly approves should
+`feature/admin-panel` be merged into `main`. After production deployment,
+repeat the checklist on `advancemicrostock.pages.dev`.
 
 ## Local test
-`node test/mock-test.mjs` — runs the real API code against real SQLite
-behind a D1-shaped shim: setup, login, lockout, events, reports, IP
-encryption, recovery single-use, regenerate, CSV, audit, logout-all.
-34 checks. This proves logic/SQL locally; it does **not** replace the
-Cloudflare preview test (CPU limit, bindings, cookies on pages.dev).
+
+From `admin-panel-build/`:
+
+```bash
+node --check 'functions/api/[[path]].js'
+node --check analytics.js
+node --check test/mock-test.mjs
+node test/mock-test.mjs
+```
+
+The mock test applies 0001 then 0002 to in-memory SQLite, verifies the auth
+tables/IP columns are gone, and exercises public events, aggregate stats,
+country grouping, CSV, removed routes, validation, rate limiting, and
+retention cleanup. It does not prove the real Cloudflare D1 binding,
+preview deployment, browser rendering, or production behaviour.

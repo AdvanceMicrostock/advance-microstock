@@ -4,7 +4,8 @@
    data-tool is optional on the homepage; on a tool page it records tool_open.
    Sends only: event type, tool slug, page path. Never prompts, file names,
    API keys, or any user content. Visitor ID is a random first-party cookie
-   set by the server; country/IP are read server-side by Cloudflare. */
+   set by the server and used only for unique counting. Country is read
+   server-side from Cloudflare; raw IP addresses are never stored or shown. */
 (function () {
   "use strict";
   var script = document.currentScript;
