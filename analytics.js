@@ -47,8 +47,17 @@
     var a = ev.target && ev.target.closest ? ev.target.closest("a[href]") : null;
     if (!a) return;
     var href = a.getAttribute("href") || "";
-    if (a.hasAttribute("download") || /\.zip($|\?)/i.test(href)) {
-      send("download_click", a.getAttribute("data-tool") || tool);
+    if (a.hasAttribute("download") || /\.(zip|exe)($|\?)/i.test(href)) {
+      // Name the package so the dashboard shows which extension/app was
+      // downloaded most (slug from the file name, no user content).
+      var name = "";
+      try {
+        name = decodeURIComponent(href.split("/").pop().split("?")[0])
+          .replace(/\.(zip|exe)$/i, "")
+          .toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")
+          .slice(0, 48);
+      } catch (e) { name = ""; }
+      send("download_click", a.getAttribute("data-tool") || name || tool);
     }
   }, true);
 
