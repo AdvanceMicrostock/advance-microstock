@@ -138,9 +138,14 @@
       <div class="detail">Unique visitors, last 7 days</div>
     </article>
     <article class="card">
-      <div class="label">Total visitors</div>
+      <div class="label">Visitors this month</div>
+      <div class="value" id="monthlyVisitors">—</div>
+      <div class="detail">Unique visitors, last 30 days</div>
+    </article>
+    <article class="card">
+      <div class="label">Lifetime total visitors</div>
       <div class="value" id="totalVisitors">—</div>
-      <div class="detail" id="monthlyVisitors">Last 30 days: —</div>
+      <div class="detail">Shuru theke mot — all time</div>
     </article>
     <article class="card">
       <div class="label">Pageviews</div>
@@ -260,7 +265,7 @@
     text("dailyVisitors", fmt(data.visitors.daily));
     text("weeklyVisitors", fmt(data.visitors.weekly));
     text("totalVisitors", fmt(data.visitors.total));
-    text("monthlyVisitors", "Last 30 days: " + fmt(data.visitors.monthly));
+    text("monthlyVisitors", fmt(data.visitors.monthly));
     text("pageviewsTotal", fmt(data.pageviews.total));
     text("pageviewsDaily", "Last 24 hours: " + fmt(data.pageviews.daily));
     text("downloadsTotal", fmt(data.downloads.total));
