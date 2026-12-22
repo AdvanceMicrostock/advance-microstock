@@ -3,412 +3,355 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex, nofollow">
-<title>Advance Microstock — Admin</title>
+<meta name="robots" content="noindex,nofollow">
+<title>Advance Microstock Analytics</title>
 <style>
-  :root{
-    --bg:#0b0f17; --panel:#121826; --panel2:#171f31; --line:#232d45;
-    --text:#e8edf7; --muted:#93a1bb; --accent:#f5b53f; --accent2:#3ec6a7;
-    --danger:#f26d6d; --radius:14px;
+  :root {
+    color-scheme: dark;
+    --bg: #0b1220;
+    --panel: #111a2e;
+    --panel-2: #16223c;
+    --text: #eef2ff;
+    --muted: #a8b3c7;
+    --accent: #38bdf8;
+    --accent-2: #34d399;
+    --border: rgba(148, 163, 184, .22);
   }
-  *{box-sizing:border-box}
-  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text)}
-  a{color:var(--accent)}
-  .wrap{max-width:1120px;margin:0 auto;padding:20px 16px 60px}
-  header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0 20px;flex-wrap:wrap}
-  .brand{display:flex;align-items:center;gap:12px}
-  .logo{width:42px;height:42px;border-radius:11px;background:linear-gradient(135deg,var(--accent),#e07b2a);
-    display:flex;align-items:center;justify-content:center;font-weight:800;color:#1a1206;font-size:19px}
-  .brand h1{font-size:19px;margin:0}
-  .brand p{margin:2px 0 0;color:var(--muted);font-size:13px}
-  .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:20px;margin-bottom:18px}
-  .auth{max-width:430px;margin:6vh auto 0}
-  h2{font-size:16px;margin:0 0 14px}
-  label{display:block;font-size:13px;color:var(--muted);margin:12px 0 5px}
-  input{width:100%;padding:11px 12px;border-radius:10px;border:1px solid var(--line);
-    background:var(--panel2);color:var(--text);font-size:15px}
-  input:focus{outline:2px solid var(--accent);outline-offset:1px}
-  button{cursor:pointer;border:0;border-radius:10px;padding:11px 18px;font-size:14px;font-weight:600;
-    background:var(--accent);color:#1a1206}
-  button.secondary{background:var(--panel2);color:var(--text);border:1px solid var(--line)}
-  button.danger{background:transparent;color:var(--danger);border:1px solid var(--danger)}
-  button:disabled{opacity:.55;cursor:wait}
-  .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-  .mt{margin-top:16px}
-  .msg{border-radius:10px;padding:11px 13px;font-size:14px;margin-top:14px;display:none;white-space:pre-wrap}
-  .msg.err{display:block;background:rgba(242,109,109,.12);border:1px solid var(--danger);color:#ffb4b4}
-  .msg.ok{display:block;background:rgba(62,198,167,.12);border:1px solid var(--accent2);color:#a7ecd9}
-  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
-  .stat{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:15px}
-  .stat .n{font-size:27px;font-weight:800}
-  .stat .l{color:var(--muted);font-size:12.5px;margin-top:3px}
-  .stat.live .n{color:var(--accent2)}
-  table{width:100%;border-collapse:collapse;font-size:13.5px}
-  th,td{text-align:left;padding:8px 9px;border-bottom:1px solid var(--line);vertical-align:top}
-  th{color:var(--muted);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.04em}
-  .scroll{overflow-x:auto}
-  .muted{color:var(--muted);font-size:13px}
-  .codes{font-family:ui-monospace,Consolas,monospace;font-size:16px;line-height:1.9;background:var(--panel2);
-    border:1px dashed var(--accent);border-radius:12px;padding:16px;text-align:center}
-  .hidden{display:none!important}
-  .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
-  .tabs button{background:var(--panel2);color:var(--muted);border:1px solid var(--line);padding:8px 14px}
-  .tabs button.active{background:var(--accent);color:#1a1206;border-color:var(--accent)}
-  @media(max-width:560px){.stat .n{font-size:22px}th,td{padding:7px 6px}}
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background: radial-gradient(circle at top left, #172554 0, var(--bg) 42rem);
+    color: var(--text);
+  }
+  main { width: min(1180px, calc(100% - 32px)); margin: 0 auto; padding: 32px 0 56px; }
+  header { display: flex; flex-wrap: wrap; gap: 18px; align-items: flex-end; justify-content: space-between; }
+  h1 { margin: 0; font-size: clamp(30px, 5vw, 52px); letter-spacing: -.04em; }
+  h2 { margin: 0 0 16px; font-size: 20px; }
+  p { color: var(--muted); line-height: 1.6; }
+  .subtitle { max-width: 760px; margin: 10px 0 0; }
+  .actions { display: flex; flex-wrap: wrap; gap: 10px; }
+  button, .button {
+    appearance: none;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: var(--panel-2);
+    color: var(--text);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    min-height: 42px;
+    padding: 0 16px;
+    font: inherit;
+    font-weight: 650;
+    text-decoration: none;
+  }
+  button:hover, .button:hover { border-color: var(--accent); }
+  .button.primary { background: var(--accent); border-color: var(--accent); color: #082f49; }
+  .status { min-height: 24px; margin: 18px 0 0; }
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+    margin: 24px 0;
+  }
+  .card, section {
+    background: rgba(17, 26, 46, .92);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    box-shadow: 0 18px 50px rgba(0,0,0,.22);
+  }
+  .card { padding: 20px; }
+  .card .label { color: var(--muted); font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+  .card .value { margin-top: 8px; font-size: clamp(30px, 4vw, 44px); font-weight: 800; letter-spacing: -.04em; }
+  .card .detail { margin-top: 6px; color: var(--muted); font-size: 14px; }
+  .grid { display: grid; grid-template-columns: 1.35fr .85fr; gap: 14px; align-items: start; }
+  section { padding: 22px; margin-bottom: 14px; overflow: hidden; }
+  .table-wrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; min-width: 560px; }
+  th, td { padding: 11px 10px; border-bottom: 1px solid var(--border); text-align: right; white-space: nowrap; }
+  th { color: var(--muted); font-size: 12px; letter-spacing: .05em; text-transform: uppercase; }
+  th:first-child, td:first-child { text-align: left; }
+  tbody tr:last-child td { border-bottom: 0; }
+  .empty { color: var(--muted); padding: 8px 0; }
+  .pill {
+    display: inline-block;
+    margin: 0 6px 8px 0;
+    padding: 6px 10px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: var(--panel-2);
+    color: var(--text);
+    font-size: 14px;
+  }
+  .notes { margin: 0; padding-left: 20px; color: var(--muted); line-height: 1.65; }
+  .live-dot {
+    display: inline-block; width: 9px; height: 9px; margin-right: 7px;
+    border-radius: 50%; background: var(--accent-2);
+    box-shadow: 0 0 0 5px rgba(52,211,153,.14);
+  }
+  @media (max-width: 900px) {
+    .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 540px) {
+    main { width: calc(100% - 20px); padding-top: 22px; }
+    .cards { grid-template-columns: 1fr; }
+    section, .card { border-radius: 16px; padding: 17px; }
+    .actions, .actions > * { width: 100%; justify-content: center; }
+  }
 </style>
 </head>
 <body>
-<div class="wrap">
+<main>
   <header>
-    <div class="brand">
-      <div class="logo">A</div>
-      <div><h1>Advance Microstock</h1><p>Admin Panel</p></div>
+    <div>
+      <h1>Advance Microstock Analytics</h1>
+      <p class="subtitle">
+        Public, read-only statistics for visitors, tools, and downloads.
+        No account is needed. IP addresses and individual visitor history
+        are not shown.
+      </p>
     </div>
-    <div class="row hidden" id="topbar">
-      <span class="muted" id="whoami"></span>
-      <button class="secondary" id="btn-refresh">Refresh</button>
-      <button class="secondary" id="btn-logout">Logout</button>
+    <div class="actions">
+      <button id="refresh" type="button">Refresh</button>
+      <a class="button primary" href="/api/public/export.csv">Download CSV</a>
     </div>
   </header>
 
-  <!-- LOGIN -->
-  <section class="card auth" id="view-login">
-    <h2>Admin login</h2>
-    <label for="login-user">Username</label>
-    <input id="login-user" autocomplete="username">
-    <label for="login-pass">Password</label>
-    <input id="login-pass" type="password" autocomplete="current-password">
-    <div class="mt"><button id="btn-login" style="width:100%">Login</button></div>
-    <div class="msg" id="login-msg"></div>
-    <p class="muted mt">
-      Forgot password? <a href="#" id="link-recovery">Use a backup recovery code</a><br>
-      First time? <a href="#" id="link-setup">Run one-time setup</a>
-    </p>
-  </section>
+  <p id="status" class="status" role="status">Loading statistics…</p>
 
-  <!-- SETUP -->
-  <section class="card auth hidden" id="view-setup">
-    <h2>One-time setup</h2>
-    <p class="muted">Creates the admin account from the Cloudflare bootstrap secrets.
-      Enter the setup token you saved as <b>ADMIN_SETUP_TOKEN</b>. This works only once.</p>
-    <label for="setup-token">Setup token</label>
-    <input id="setup-token" type="password" autocomplete="off">
-    <div class="mt"><button id="btn-setup" style="width:100%">Create admin account</button></div>
-    <div class="msg" id="setup-msg"></div>
-    <div id="setup-codes" class="hidden">
-      <p class="muted">Backup recovery codes — save offline now, shown only once:</p>
-      <div class="codes" id="setup-codes-list"></div>
-      <p class="muted">Then delete the ADMIN_BOOTSTRAP_PASSWORD and ADMIN_SETUP_TOKEN
-        secrets in Cloudflare, and log in.</p>
-    </div>
-    <p class="muted mt"><a href="#" class="link-back-login">Back to login</a></p>
-  </section>
+  <div class="cards" aria-label="Visitor summary">
+    <article class="card">
+      <div class="label"><span class="live-dot"></span>Live visitors</div>
+      <div class="value" id="liveVisitors">—</div>
+      <div class="detail">Seen in the last 30 minutes</div>
+    </article>
+    <article class="card">
+      <div class="label">Visitors today</div>
+      <div class="value" id="dailyVisitors">—</div>
+      <div class="detail">Unique visitors, last 24 hours</div>
+    </article>
+    <article class="card">
+      <div class="label">Visitors this week</div>
+      <div class="value" id="weeklyVisitors">—</div>
+      <div class="detail">Unique visitors, last 7 days</div>
+    </article>
+    <article class="card">
+      <div class="label">Total visitors</div>
+      <div class="value" id="totalVisitors">—</div>
+      <div class="detail" id="monthlyVisitors">Last 30 days: —</div>
+    </article>
+    <article class="card">
+      <div class="label">Pageviews</div>
+      <div class="value" id="pageviewsTotal">—</div>
+      <div class="detail" id="pageviewsDaily">Last 24 hours: —</div>
+    </article>
+    <article class="card">
+      <div class="label">Download clicks</div>
+      <div class="value" id="downloadsTotal">—</div>
+      <div class="detail" id="downloadsDaily">Last 24 hours: —</div>
+    </article>
+    <article class="card">
+      <div class="label">Estimated active time</div>
+      <div class="value" id="activeTime">—</div>
+      <div class="detail">From visible-tab heartbeats</div>
+    </article>
+    <article class="card">
+      <div class="label">Total events</div>
+      <div class="value" id="eventsTotal">—</div>
+      <div class="detail" id="eventsDaily">Last 24 hours: —</div>
+    </article>
+  </div>
 
-  <!-- RECOVERY -->
-  <section class="card auth hidden" id="view-recovery">
-    <h2>Recover with backup code</h2>
-    <label for="rec-user">Username</label>
-    <input id="rec-user" autocomplete="username">
-    <label for="rec-code">Backup code (XXXX-XXXX-XXXX)</label>
-    <input id="rec-code" autocomplete="off" style="text-transform:uppercase">
-    <label for="rec-pass">New password (at least 10 characters)</label>
-    <input id="rec-pass" type="password" autocomplete="new-password">
-    <div class="mt"><button id="btn-recovery" style="width:100%">Reset password</button></div>
-    <div class="msg" id="rec-msg"></div>
-    <p class="muted mt">Email recovery is not enabled yet (needs a verified sending domain).
-      <br><a href="#" class="link-back-login">Back to login</a></p>
-  </section>
-
-  <!-- DASHBOARD -->
-  <main id="view-dash" class="hidden">
-    <nav class="tabs">
-      <button data-tab="overview" class="active">Overview</button>
-      <button data-tab="visitors">Visitors</button>
-      <button data-tab="tools">Tools</button>
-      <button data-tab="audit">Activity log</button>
-      <button data-tab="settings">Account</button>
-    </nav>
-
-    <section data-panel="overview">
-      <div class="card">
-        <h2>Visitors &amp; usage</h2>
-        <div class="grid" id="stats"></div>
-        <p class="muted" id="stats-note"></p>
-      </div>
-      <div class="card">
+  <div class="grid">
+    <div>
+      <section>
         <h2>Last 14 days</h2>
-        <div class="scroll"><table id="tbl-days">
-          <thead><tr><th>Day (UTC)</th><th>Visitors</th><th>Pageviews</th><th>Download clicks</th></tr></thead>
-          <tbody></tbody></table></div>
-      </div>
-      <div class="card">
-        <h2>Visitors by country</h2>
-        <div class="scroll"><table id="tbl-country">
-          <thead><tr><th>Country</th><th>Visitors</th></tr></thead><tbody></tbody></table></div>
-      </div>
-    </section>
-
-    <section data-panel="visitors" class="hidden">
-      <div class="card">
-        <h2>Recent visitors</h2>
-        <p class="muted">IP is shown to admin only and auto-deleted after 7 days.</p>
-        <div class="scroll"><table id="tbl-visitors">
-          <thead><tr><th>Last seen</th><th>Country</th><th>IP</th><th>Last tool / page</th><th>Events</th></tr></thead>
-          <tbody></tbody></table></div>
-      </div>
-    </section>
-
-    <section data-panel="tools" class="hidden">
-      <div class="card">
-        <h2>Tool usage</h2>
-        <div class="scroll"><table id="tbl-tools">
-          <thead><tr><th>Tool</th><th>Opens</th><th>Actions</th><th>Downloads</th><th>Visitors</th><th>Active time (est.)</th><th>Last used</th></tr></thead>
-          <tbody></tbody></table></div>
-        <p class="muted" id="tools-note"></p>
-        <div class="mt"><button class="secondary" id="btn-export">Download CSV (last 90 days)</button></div>
-      </div>
-    </section>
-
-    <section data-panel="audit" class="hidden">
-      <div class="card">
-        <h2>Admin activity log</h2>
-        <div class="scroll"><table id="tbl-audit">
-          <thead><tr><th>Time</th><th>Action</th><th>Detail</th></tr></thead><tbody></tbody></table></div>
-      </div>
-    </section>
-
-    <section data-panel="settings" class="hidden">
-      <div class="card">
-        <h2>Change password</h2>
-        <label for="cp-current">Current password</label>
-        <input id="cp-current" type="password" autocomplete="current-password">
-        <label for="cp-new">New password (at least 10 characters)</label>
-        <input id="cp-new" type="password" autocomplete="new-password">
-        <div class="mt"><button id="btn-change-pass">Change password</button></div>
-        <div class="msg" id="cp-msg"></div>
-      </div>
-      <div class="card">
-        <h2>Change username</h2>
-        <label for="cu-new">New username</label>
-        <input id="cu-new" autocomplete="username">
-        <label for="cu-current">Current password</label>
-        <input id="cu-current" type="password" autocomplete="current-password">
-        <div class="mt"><button id="btn-change-user">Change username</button></div>
-        <div class="msg" id="cu-msg"></div>
-      </div>
-      <div class="card">
-        <h2>Backup recovery codes</h2>
-        <p class="muted" id="codes-left"></p>
-        <button class="secondary" id="btn-regen">Generate new codes (old unused codes stop working)</button>
-        <div id="regen-box" class="hidden">
-          <p class="muted">Save offline now — shown only once:</p>
-          <div class="codes" id="regen-list"></div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Date (UTC)</th><th>Visitors</th><th>Pageviews</th>
+                <th>Tool opens</th><th>Downloads</th><th>Active time</th>
+              </tr>
+            </thead>
+            <tbody id="dailyRows"></tbody>
+          </table>
         </div>
-        <div class="msg" id="regen-msg"></div>
-      </div>
-      <div class="card">
-        <h2>Sessions</h2>
-        <p class="muted">Log out every device, including this one.</p>
-        <button class="danger" id="btn-logout-all">Logout all sessions</button>
-        <div class="msg" id="la-msg"></div>
-      </div>
-    </section>
-  </main>
-</div>
+      </section>
+
+      <section>
+        <h2>Tool popularity</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Tool</th><th>Visitors</th><th>Opens</th><th>Actions</th>
+                <th>Downloads</th><th>Active time</th>
+              </tr>
+            </thead>
+            <tbody id="toolRows"></tbody>
+          </table>
+        </div>
+        <div id="unusedTools"></div>
+      </section>
+    </div>
+
+    <div>
+      <section>
+        <h2>Visitors by country</h2>
+        <div class="table-wrap">
+          <table style="min-width:280px">
+            <thead><tr><th>Country</th><th>Visitors</th></tr></thead>
+            <tbody id="countryRows"></tbody>
+          </table>
+        </div>
+        <p>Country groups with fewer than 3 visitors are combined as “Other”.</p>
+      </section>
+
+      <section>
+        <h2>About these numbers</h2>
+        <ul class="notes" id="notes"></ul>
+      </section>
+    </div>
+  </div>
+</main>
 
 <script>
-"use strict";
-const $ = (id) => document.getElementById(id);
-const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) =>
-  ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-const fmtTime = (sec) => sec ? new Date(sec * 1000).toLocaleString() : "—";
-const fmtDur = (sec) => {
-  if (!sec) return "0m";
-  const h = Math.floor(sec / 3600), m = Math.round((sec % 3600) / 60);
-  return h ? h + "h " + m + "m" : m + "m";
-};
+(function () {
+  "use strict";
+  var status = document.getElementById("status");
+  var refresh = document.getElementById("refresh");
+  var number = new Intl.NumberFormat();
 
-async function api(path, options = {}) {
-  const res = await fetch(path, {
-    method: options.method || "GET",
-    credentials: "same-origin",
-    headers: { "Content-Type": "application/json", "X-AMS-Admin": "1" },
-    body: options.body ? JSON.stringify(options.body) : undefined,
-  });
-  let data = {};
-  try { data = await res.json(); } catch (e) {}
-  if (!res.ok) throw new Error(data.message || ("Request failed (" + res.status + ")"));
-  return data;
-}
-function showMsg(id, text, ok) {
-  const el = $(id);
-  el.textContent = text;
-  el.className = "msg " + (ok ? "ok" : "err");
-}
-function showView(name) {
-  for (const v of ["login", "setup", "recovery", "dash"]) {
-    $("view-" + v).classList.toggle("hidden", v !== name);
+  function text(id, value) {
+    document.getElementById(id).textContent = value;
   }
-  $("topbar").classList.toggle("hidden", name !== "dash");
-}
-async function busy(btn, fn) {
-  btn.disabled = true;
-  try { await fn(); } finally { btn.disabled = false; }
-}
+  function fmt(value) {
+    return number.format(Number(value) || 0);
+  }
+  function duration(seconds) {
+    seconds = Number(seconds) || 0;
+    if (seconds < 60) return seconds + " sec";
+    var minutes = Math.round(seconds / 60);
+    if (minutes < 60) return minutes + " min";
+    var hours = Math.floor(minutes / 60);
+    var rest = minutes % 60;
+    return rest ? hours + " hr " + rest + " min" : hours + " hr";
+  }
+  function cell(row, value) {
+    var td = document.createElement("td");
+    td.textContent = value;
+    row.appendChild(td);
+  }
+  function emptyRow(tbody, columns, message) {
+    var row = document.createElement("tr");
+    var td = document.createElement("td");
+    td.colSpan = columns;
+    td.className = "empty";
+    td.textContent = message;
+    row.appendChild(td);
+    tbody.appendChild(row);
+  }
 
-// ----- auth -----
-$("btn-login").addEventListener("click", (e) => busy(e.target, async () => {
-  try {
-    await api("/api/auth/login", { method: "POST",
-      body: { username: $("login-user").value.trim(), password: $("login-pass").value } });
-    $("login-pass").value = "";
-    await enterDashboard();
-  } catch (err) { showMsg("login-msg", err.message); }
-}));
-$("login-pass").addEventListener("keydown", (e) => { if (e.key === "Enter") $("btn-login").click(); });
-$("link-setup").addEventListener("click", (e) => { e.preventDefault(); showView("setup"); });
-$("link-recovery").addEventListener("click", (e) => { e.preventDefault(); showView("recovery"); });
-document.querySelectorAll(".link-back-login").forEach((a) =>
-  a.addEventListener("click", (e) => { e.preventDefault(); showView("login"); }));
+  function render(data) {
+    text("liveVisitors", fmt(data.visitors.live30min));
+    text("dailyVisitors", fmt(data.visitors.daily));
+    text("weeklyVisitors", fmt(data.visitors.weekly));
+    text("totalVisitors", fmt(data.visitors.total));
+    text("monthlyVisitors", "Last 30 days: " + fmt(data.visitors.monthly));
+    text("pageviewsTotal", fmt(data.pageviews.total));
+    text("pageviewsDaily", "Last 24 hours: " + fmt(data.pageviews.daily));
+    text("downloadsTotal", fmt(data.downloads.total));
+    text("downloadsDaily", "Last 24 hours: " + fmt(data.downloads.daily));
+    text("activeTime", duration(data.activeSecondsEstimate));
+    text("eventsTotal", fmt(data.events.total));
+    text("eventsDaily", "Last 24 hours: " + fmt(data.events.daily));
 
-$("btn-setup").addEventListener("click", (e) => busy(e.target, async () => {
-  try {
-    const data = await api("/api/auth/setup", { method: "POST",
-      body: { setupToken: $("setup-token").value.trim() } });
-    $("setup-codes-list").innerHTML = data.backupCodes.map(esc).join("<br>");
-    $("setup-codes").classList.remove("hidden");
-    showMsg("setup-msg", "Admin account created for " + data.username + ". " + data.next, true);
-  } catch (err) { showMsg("setup-msg", err.message); }
-}));
+    var dailyRows = document.getElementById("dailyRows");
+    dailyRows.textContent = "";
+    (data.last14Days || []).slice().reverse().forEach(function (day) {
+      var row = document.createElement("tr");
+      cell(row, day.day);
+      cell(row, fmt(day.visitors));
+      cell(row, fmt(day.pageviews));
+      cell(row, fmt(day.toolOpens));
+      cell(row, fmt(day.downloads));
+      cell(row, duration(day.activeSecondsEstimate));
+      dailyRows.appendChild(row);
+    });
+    if (!dailyRows.children.length) emptyRow(dailyRows, 6, "No daily data yet.");
 
-$("btn-recovery").addEventListener("click", (e) => busy(e.target, async () => {
-  try {
-    const data = await api("/api/auth/recovery/backup", { method: "POST", body: {
-      username: $("rec-user").value.trim(),
-      code: $("rec-code").value.trim(),
-      newPassword: $("rec-pass").value,
-    }});
-    showMsg("rec-msg", data.message, true);
-    $("rec-code").value = ""; $("rec-pass").value = "";
-  } catch (err) { showMsg("rec-msg", err.message); }
-}));
+    var toolRows = document.getElementById("toolRows");
+    toolRows.textContent = "";
+    (data.tools || []).forEach(function (tool) {
+      var row = document.createElement("tr");
+      cell(row, tool.tool);
+      cell(row, fmt(tool.visitors));
+      cell(row, fmt(tool.opens));
+      cell(row, fmt(tool.actions));
+      cell(row, fmt(tool.downloads));
+      cell(row, duration(tool.activeSecondsEstimate));
+      toolRows.appendChild(row);
+    });
+    if (!toolRows.children.length) emptyRow(toolRows, 6, "No tool usage recorded yet.");
 
-$("btn-logout").addEventListener("click", async () => {
-  try { await api("/api/auth/logout", { method: "POST" }); } catch (e) {}
-  showView("login");
-});
-$("btn-refresh").addEventListener("click", () => loadDashboard().catch(() => showView("login")));
+    var unused = document.getElementById("unusedTools");
+    unused.textContent = "";
+    if (data.unusedTools && data.unusedTools.length) {
+      var heading = document.createElement("p");
+      heading.textContent = "Unused tools";
+      unused.appendChild(heading);
+      data.unusedTools.forEach(function (tool) {
+        var pill = document.createElement("span");
+        pill.className = "pill";
+        pill.textContent = tool;
+        unused.appendChild(pill);
+      });
+    }
 
-// ----- tabs -----
-document.querySelectorAll(".tabs button").forEach((btn) =>
-  btn.addEventListener("click", () => {
-    document.querySelectorAll(".tabs button").forEach((b) => b.classList.toggle("active", b === btn));
-    document.querySelectorAll("[data-panel]").forEach((p) =>
-      p.classList.toggle("hidden", p.dataset.panel !== btn.dataset.tab));
-  }));
+    var countryRows = document.getElementById("countryRows");
+    countryRows.textContent = "";
+    (data.byCountry || []).forEach(function (country) {
+      var row = document.createElement("tr");
+      cell(row, country.country);
+      cell(row, fmt(country.visitors));
+      countryRows.appendChild(row);
+    });
+    if (!countryRows.children.length) emptyRow(countryRows, 2, "No country data yet.");
 
-// ----- dashboard -----
-function stat(label, value, live) {
-  return '<div class="stat' + (live ? " live" : "") + '"><div class="n">' +
-    esc(value) + '</div><div class="l">' + esc(label) + "</div></div>";
-}
-async function loadDashboard() {
-  const me = await api("/api/auth/me");
-  $("whoami").textContent = me.username;
-  $("codes-left").textContent = me.backupCodesRemaining + " unused backup code(s) remaining.";
-  const [summary, visitors, tools, audit] = await Promise.all([
-    api("/api/admin/summary"), api("/api/admin/visitors?limit=50"),
-    api("/api/admin/tools"), api("/api/admin/audit"),
-  ]);
-  $("stats").innerHTML =
-    stat("Live visitors (30 min)", summary.visitors.live30min, true) +
-    stat("Visitors today", summary.visitors.daily) +
-    stat("Visitors 7 days", summary.visitors.weekly) +
-    stat("Visitors 30 days", summary.visitors.monthly) +
-    stat("Total visitors", summary.visitors.total) +
-    stat("Pageviews today", summary.pageviews.today) +
-    stat("Pageviews total", summary.pageviews.total) +
-    stat("Download clicks today", summary.downloads.today) +
-    stat("Download clicks total", summary.downloads.total);
-  $("stats-note").textContent = summary.note;
-  $("tbl-days").querySelector("tbody").innerHTML = summary.last14Days.map((r) =>
-    "<tr><td>" + esc(r.day) + "</td><td>" + esc(r.visitors) + "</td><td>" +
-    esc(r.pageviews) + "</td><td>" + esc(r.downloads) + "</td></tr>").join("") ||
-    '<tr><td colspan="4" class="muted">No data yet. Add analytics.js to the site pages.</td></tr>';
-  $("tbl-country").querySelector("tbody").innerHTML = summary.byCountry.map((r) =>
-    "<tr><td>" + esc(r.country) + "</td><td>" + esc(r.visitors) + "</td></tr>").join("") ||
-    '<tr><td colspan="2" class="muted">No data yet.</td></tr>';
-  $("tbl-visitors").querySelector("tbody").innerHTML = visitors.visitors.map((v) =>
-    "<tr><td>" + esc(fmtTime(v.lastSeen)) + "</td><td>" + esc(v.country || "—") +
-    "</td><td>" + esc(v.ip || "—") + "</td><td>" + esc(v.lastTool || v.lastPath || "—") +
-    "</td><td>" + esc(v.events) + "</td></tr>").join("") ||
-    '<tr><td colspan="5" class="muted">No visitors recorded yet.</td></tr>';
-  $("tbl-tools").querySelector("tbody").innerHTML = tools.tools.map((t) =>
-    "<tr><td>" + esc(t.tool) + "</td><td>" + esc(t.opens) + "</td><td>" + esc(t.actions) +
-    "</td><td>" + esc(t.downloads) + "</td><td>" + esc(t.visitors) + "</td><td>" +
-    esc(fmtDur(t.activeSecondsEstimate)) + "</td><td>" + esc(fmtTime(t.lastUsed)) + "</td></tr>").join("") ||
-    '<tr><td colspan="7" class="muted">No tool usage recorded yet.</td></tr>';
-  $("tools-note").textContent = tools.note +
-    (tools.unusedTools.length ? " Unused: " + tools.unusedTools.join(", ") : "");
-  $("tbl-audit").querySelector("tbody").innerHTML = audit.audit.map((r) =>
-    "<tr><td>" + esc(fmtTime(r.created_at)) + "</td><td>" + esc(r.action) +
-    "</td><td>" + esc(r.detail || "—") + "</td></tr>").join("") ||
-    '<tr><td colspan="3" class="muted">No activity yet.</td></tr>';
-}
-async function enterDashboard() {
-  showView("dash");
-  await loadDashboard();
-}
+    var notes = document.getElementById("notes");
+    notes.textContent = "";
+    (data.notes || []).forEach(function (note) {
+      var li = document.createElement("li");
+      li.textContent = note;
+      notes.appendChild(li);
+    });
 
-// ----- settings -----
-$("btn-change-pass").addEventListener("click", (e) => busy(e.target, async () => {
-  try {
-    const data = await api("/api/auth/change-password", { method: "POST", body: {
-      currentPassword: $("cp-current").value, newPassword: $("cp-new").value } });
-    $("cp-current").value = ""; $("cp-new").value = "";
-    showMsg("cp-msg", data.message, true);
-  } catch (err) { showMsg("cp-msg", err.message); }
-}));
-$("btn-change-user").addEventListener("click", (e) => busy(e.target, async () => {
-  try {
-    const data = await api("/api/auth/change-username", { method: "POST", body: {
-      newUsername: $("cu-new").value.trim(), currentPassword: $("cu-current").value } });
-    $("cu-current").value = "";
-    $("whoami").textContent = data.username;
-    showMsg("cu-msg", "Username changed to " + data.username, true);
-  } catch (err) { showMsg("cu-msg", err.message); }
-}));
-$("btn-regen").addEventListener("click", (e) => busy(e.target, async () => {
-  if (!confirm("Old unused backup codes will stop working. Continue?")) return;
-  try {
-    const data = await api("/api/admin/recovery/regenerate", { method: "POST" });
-    $("regen-list").innerHTML = data.backupCodes.map(esc).join("<br>");
-    $("regen-box").classList.remove("hidden");
-    showMsg("regen-msg", data.message, true);
-    loadDashboard().catch(() => {});
-  } catch (err) { showMsg("regen-msg", err.message); }
-}));
-$("btn-logout-all").addEventListener("click", (e) => busy(e.target, async () => {
-  if (!confirm("Log out all sessions, including this one?")) return;
-  try {
-    await api("/api/admin/sessions/logout-all", { method: "POST" });
-    showView("login");
-    showMsg("login-msg", "All sessions logged out.", true);
-  } catch (err) { showMsg("la-msg", err.message); }
-}));
-$("btn-export").addEventListener("click", (e) => busy(e.target, async () => {
-  const res = await fetch("/api/admin/export.csv", { credentials: "same-origin" });
-  if (!res.ok) { alert("Export failed. Are you still logged in?"); return; }
-  const blob = await res.blob();
-  const a = document.createElement("a");
-  a.href = URL.createObjectURL(blob);
-  a.download = "advance-microstock-analytics.csv";
-  a.click();
-  URL.revokeObjectURL(a.href);
-}));
+    var updated = new Date((Number(data.generatedAt) || 0) * 1000);
+    status.textContent = "Updated " + updated.toLocaleString() +
+      ". Statistics may be cached for up to 60 seconds.";
+  }
 
-// ----- boot -----
-api("/api/auth/me").then(() => enterDashboard()).catch(() => showView("login"));
+  function load() {
+    refresh.disabled = true;
+    status.textContent = "Loading statistics…";
+    fetch("/api/public/stats", { headers: { "Accept": "application/json" } })
+      .then(function (response) {
+        if (!response.ok) throw new Error("Statistics request failed (" + response.status + ")");
+        return response.json();
+      })
+      .then(render)
+      .catch(function (error) {
+        status.textContent = error.message + ". Please try Refresh.";
+      })
+      .finally(function () { refresh.disabled = false; });
+  }
+
+  refresh.addEventListener("click", load);
+  load();
+})();
 </script>
 </body>
 </html>
