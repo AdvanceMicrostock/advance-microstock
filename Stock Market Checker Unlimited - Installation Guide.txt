@@ -1,0 +1,47 @@
+STOCK MARKET CHECKER UNLIMITED
+CHROME EXTENSION INSTALLATION GUIDE
+============================================================
+
+INSTALLATION
+
+1. Download "stock_market_checker_unlimited.zip" from the Advance Microstock
+   website.
+2. In Windows, right-click the ZIP file and choose "Extract All...".
+3. Open Google Chrome and enter chrome://extensions in the address bar.
+4. Turn ON "Developer mode" in the top-right corner.
+5. Click "Load unpacked".
+6. Select the extracted extension folder that directly contains manifest.json.
+   Do not select the ZIP file itself.
+7. Chrome should add the extension to your extensions list.
+8. Open Chrome's Extensions menu and optionally pin the extension to the
+   toolbar for easier access.
+
+IMPORTANT
+
+- This package is installed as an unpacked Chrome extension.
+- Keep the extracted extension folder in a permanent location. Do not delete
+  or move that folder while the extension is installed.
+- Review Chrome's permission prompt before approving it.
+- Only install an extension from a source you trust.
+
+UPDATING
+
+1. Download and extract the latest ZIP.
+2. Open chrome://extensions.
+3. If you replace the files in the same installed folder, click Reload on the
+   extension card.
+4. If you use a different folder, load the new folder with "Load unpacked".
+   Remove the previous installation only after confirming the new one works.
+
+TROUBLESHOOTING
+
+- If Chrome says manifest.json is missing, select the inner folder that
+  directly contains manifest.json.
+- If the extension does not appear, check that Developer mode is enabled and
+  that Chrome accepted the selected folder.
+- If an extension feature does not work, review the extension's permissions
+  and Chrome's extension error details.
+
+============================================================
+END OF GUIDE
+============================================================
