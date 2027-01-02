@@ -1,0 +1,84 @@
+ADVANCE MICROSTOCK FLOW DOWNLOADER
+Version 2.0.0
+INSTALLATION GUIDE (WINDOWS / GOOGLE CHROME)
+============================================================
+
+WHAT THIS EXTENSION DOES
+- Helps download images from Google Flow in 1K, 2K or 4K quality.
+- Includes batch download controls, progress messages and download history.
+- Works on Google Flow pages covered by the extension's site permissions.
+
+IMPORTANT PERMISSION NOTICE
+- This is a Manifest V3 Chrome extension.
+- It requests the Chrome debugger permission to send the mouse and keyboard
+  interactions needed to operate Flow's page controls.
+- Chrome may show a prominent debugger / developer-tools permission warning.
+  Read the full warning and review the extension files before approving it.
+- Its declared website access is limited to flow.google.com and labs.google.com.
+- Do not install it if you do not trust this source. It is not affiliated
+  with or endorsed by Google.
+
+============================================================
+STEP 1 - DOWNLOAD AND EXTRACT
+============================================================
+1. Download "Advance Microstock Flow Downloader.zip".
+2. In Windows, right-click the ZIP and choose "Extract All...".
+3. Extract it to a permanent folder you can easily find.
+4. Open the extracted folder and confirm that manifest.json,
+   background.js, content.js and the icons folder are directly inside it.
+
+============================================================
+STEP 2 - INSTALL IN GOOGLE CHROME
+============================================================
+1. Open Google Chrome.
+2. Enter chrome://extensions in the address bar and press Enter.
+3. Turn ON "Developer mode" in the top-right corner.
+4. Click "Load unpacked".
+5. Select the extracted "Advance Microstock Flow Downloader" folder,
+   the folder that directly contains manifest.json.
+6. Review the permissions Chrome displays. The debugger permission is
+   required for the extension's Flow page automation.
+7. Continue only if you understand and accept those permissions.
+
+============================================================
+STEP 3 - OPEN GOOGLE FLOW
+============================================================
+1. Open https://flow.google.com/ in Chrome.
+2. Open a Flow project containing images you are allowed to download.
+3. The extension panel appears on supported Flow pages.
+4. The Chrome extension icon can open or minimize the panel.
+5. Use the panel's Quality selector to choose 1K, 2K or 4K.
+6. Review the delay / parallel settings, then use "Download All".
+7. Use Stop when needed. Check Chrome Downloads and the extension's
+   progress/history messages.
+
+QUALITY NOTES
+- 1K is marked as Original in the extension.
+- 2K is the default selection.
+- 4K may require an eligible Google Flow plan. If enabled, the fallback
+  option can use 2K when 4K is locked.
+- Availability and output quality are controlled by Google Flow and
+  your account. The extension cannot unlock paid features.
+
+============================================================
+UPDATING OR REMOVING
+============================================================
+- To update, extract the new package and load its folder, or replace the
+  files in the existing folder and click Reload on chrome://extensions.
+- Keep the extracted folder in place while the extension is installed.
+- To remove it, open chrome://extensions and click Remove on its card.
+
+============================================================
+TROUBLESHOOTING
+============================================================
+- If the panel does not appear, confirm you are on flow.google.com or
+  labs.google.com, then refresh the page.
+- If Chrome reports an extension error, open chrome://extensions and
+  inspect the error details.
+- If an image or quality option is unavailable, check your Flow account
+  and that image's available options.
+- If downloads do not start, check Chrome's Downloads page.
+
+============================================================
+END OF GUIDE
+============================================================
